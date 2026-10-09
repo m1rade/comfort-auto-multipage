@@ -1,0 +1,15 @@
+/* Barrel компонентов. Самих правил здесь нет — только порядок подключения:
+   сначала базовые блоки, затем составные, затем каркас страницы.
+   Vite инлайнит эти @import, в билде получается один файл без @import.
+
+   Стили компонента лежат рядом с его шаблоном: src/components/<имя>/<имя>.css.
+   Правило живёт там, если переезжает вместе с разметкой; внешние отступы
+   блока описывают его место на странице и уезжают в styles/pages/<page>.css. */
+
+@import "../components/button/button.css";
+@import "../components/logo/logo.css";
+@import "../components/filter/filter.css";
+@import "../components/car-card/car-card.css";
+@import "../components/lead-form/lead-form.css";
+@import "../components/header/header.css";
+@import "../components/footer/footer.css";

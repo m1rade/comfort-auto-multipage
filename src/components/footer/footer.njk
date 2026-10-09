@@ -1,0 +1,73 @@
+{% from 'components/logo/logo.njk' import logo %}
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__logo">
+      {{ logo('gradient', 'md') }}
+    </div>
+
+    <div class="footer__grid">
+      <div class="footer__stack">
+        <div class="footer__group footer__group--buy">
+          <h2 class="footer__heading">Купить</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="/cars-new">Новые авто</a></li>
+            <li><a class="footer__link" href="/cars-used">Авто с пробегом</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__group footer__group--sell">
+          <h2 class="footer__heading">Продать</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="/trade-in">Выкуп</a></li>
+            <li><a class="footer__link" href="/trade-in">Обмен / Trade-in</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__group footer__group--brands">
+        <h2 class="footer__heading">Бренды</h2>
+        <ul class="footer__list">
+          {% for brand in ["Все бренды", "Chery", "Changan", "Jetour", "EXEED", "Jac", "Geely", "TENET", "Toyota"] %}
+          <li><a class="footer__link" href="/cars-new?brand={{ brand }}">{{ brand }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="footer__group footer__group--services">
+        <h2 class="footer__heading">Услуги</h2>
+        <ul class="footer__list">
+          <li><a class="footer__link" href="/cars-new">Подбор авто</a></li>
+          <li><a class="footer__link" href="/cars-new">Покупка онлайн с доставкой</a></li>
+          <li><a class="footer__link" href="/credit">Кредит</a></li>
+          <li><a class="footer__link" href="/trade-in">Онлайн-оценка и выкуп авто</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__group footer__group--contacts">
+        <h2 class="footer__heading">Контакты</h2>
+        <ul class="footer__list">
+          <li><a class="footer__link" href="tel:+78633201569">+7 863 320-15-69</a></li>
+          <li><p class="footer__link">Ежедневно, с 09:00 до 20:00</p></li>
+          <li><address class="footer__link">г. Ростов‑на-Дону, ул. Малиновского, д. 54А/1</address></li>
+        </ul>
+      </div>
+
+      <div class="footer__bottom">
+        <ul class="footer__legal">
+          <li><a class="footer__link" href="/#">Политика обработки персональных данных</a></li>
+          <li><a class="footer__link" href="/#">Правила оказания услуг для юридических лиц</a></li>
+        </ul>
+
+        <p class="footer__copyright">© 2026 Комфорт Авто</p>
+
+        <ul class="footer__partners">
+          <li><img src="/src/assets/img/haval-logo.png" alt="Haval" width="57" height="40" /></li>
+          <li><img src="/src/assets/img/jetour-logo.svg" alt="Jetour" width="80" height="40" /></li>
+          <li><img src="/src/assets/img/jac-logo.svg" alt="Jac" width="55" height="40" /></li>
+          <li><img src="/src/assets/img/tenet-logo.png" alt="Tenet" width="60" height="40" /></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>

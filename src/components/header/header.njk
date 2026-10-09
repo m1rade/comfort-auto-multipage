@@ -1,0 +1,33 @@
+{# Хедер лежит поверх героя: фон полупрозрачный, текст белый.
+   Адрес и телефон — Ростов-на-Дону (макет, фрейм 176:5027). #}
+<header class="header">
+  <div class="container">
+    <div class="header__top">
+      <div class="header__contacts">
+        <address>
+          г. Ростов-на-Дону,<br />
+          ул. Малиновского, д. 54А/1
+        </address>
+        <a class="header__phone" href="tel:+78632094631">+7 (863) 209-46-31</a>
+      </div>
+
+      <a class="header__brand" href="/">Комфорт Авто</a>
+
+      <div class="header__search">
+        <svg class="icon" aria-hidden="true">
+          <use href="/assets/icons/sprite.svg#icon-search"></use>
+        </svg>
+        <span>Поиск</span>
+      </div>
+    </div>
+
+    <nav class="header__nav" aria-label="Основная навигация">
+      <a href="/cars-new">Автомобили</a>
+      <a href="/credit">Автокредит</a>
+      <a href="/trade-in">Трейд—ин</a>
+      <a href="/promotions">Акции</a>
+      <a href="/contacts">Контакты</a>
+      <a href="/favorites">Избранное</a>
+    </nav>
+  </div>
+</header>

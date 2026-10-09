@@ -1,0 +1,15 @@
+{
+  "name": "comfort-auto-multi",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@vituum/vite-plugin-nunjucks": "^2.0.1",
+    "vite": "^8.3.0"
+  }
+}

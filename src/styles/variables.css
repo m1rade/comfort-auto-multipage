@@ -1,0 +1,101 @@
+:root {
+  /* --- Цвет ------------------------------------------------------------- */
+  --color-primary: #db282b; /* кнопки, акценты, цена в рассрочку */
+  --color-text-dark: #000;
+  --color-text-light: #fff;
+  --color-surface: #fff;
+  --color-text-muted: #666; /* плейсхолдеры, неактивные табы */
+  --color-text-inverse: #fff;
+
+  --color-surface-muted: #f2f3f5; /* подложка фильтра */
+  --color-surface-chip: #dadde2; /* плашка бренда */
+  --color-surface-search: #f4f4f4; /* поле поиска в хедере */
+
+  --color-header-bg: rgba(255, 255, 255, 0.2); /* хедер поверх героя */
+  --color-scrim: rgba(0, 0, 0, 0.3); /* подложка формы на фото */
+
+  --color-black: #000;
+  --color-white: #fff;
+
+  /* --- Шрифты ----------------------------------------------------------- */
+  --font-base: 'Gilroy', 'Arial', sans-serif;
+  --font-display: 'Bebas Neue Cyrillic', 'Oswald', sans-serif;
+  --font-brand: 'AKONY', var(--font-display);
+  --font-rating: 'Halvar Breit XBd', var(--font-base);
+
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* --- Кегли ------------------------------------------------------------ */
+  --font-size-8: 0.5rem;
+  --font-size-12: 0.75rem;
+  --font-size-14: 0.875rem;
+  --font-size-16: 1rem;
+  --font-size-18: 1.125rem;
+  --font-size-20: 1.25rem;
+  --font-size-24: 1.5rem;
+  --font-size-26: 1.625rem;
+  --font-size-32: 2rem;
+  --font-size-36: 2.25rem;
+  --font-size-40: 2.5rem;
+  --font-size-64: 4rem;
+  --font-size-144: 9rem;
+
+  --line-height-tight: 1.1;
+  --line-height-snug: 1.2;
+  --line-height-loose: 1.4;
+
+  /* Кириллица в браузере шире, чем в Figma. На крупных кеглях трекинг
+     визуально незаметен, но спасает заголовок от переноса на вторую строку. */
+  --letter-spacing-display: -0.03em;
+  --letter-spacing-tight: -0.04em;
+
+  /* --- Геометрия и отступы --------------------------------------------- */
+  --spacing-5: 5px;
+  --spacing-10: 10px;
+  --spacing-12: 12px;
+  --spacing-15: 15px;
+  --spacing-16: 16px;
+  --spacing-18: 18px;
+  --spacing-20: 20px;
+  --spacing-22: 22px;
+  --spacing-24: 24px;
+  --spacing-30: 30px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-60: 60px;
+  --spacing-100: 100px;
+  --spacing-120: 120px;
+
+  --radius-8: 8px;
+  --radius-10: 10px;
+  --radius-20: 20px;
+  --radius-30: 30px;
+  --radius-40: 40px;
+
+  --shadow-primary: 0 4px 20.2px 0 var(--color-primary);
+
+  /* --- Адаптивные токены ------------------------------------------------ */
+
+  --container-width: 1800px; /* работает только на десктопе: на узких экранах min() в .container всё равно берёт 100% */
+  --container-padding: var(--spacing-20);
+  --header-height: auto; /* на мобилке высоту задаёт содержимое */
+  --nav-gap: var(--spacing-20);
+
+  --card-width: 435px;
+  --grid-gap: 20px;
+
+  --icon-size: 24px;
+}
+
+/* Всё, что может тянуться без
+   переключателя (контейнер, сетка карточек), тянется через min()/auto-fill. */
+@media (min-width: 1024px) {
+  :root {
+    --container-padding: var(--spacing-60);
+    --header-height: 157px;
+    --nav-gap: var(--spacing-120);
+  }
+}

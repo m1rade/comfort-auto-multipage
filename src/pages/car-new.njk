@@ -1,0 +1,15 @@
+{% extends "layouts/base.njk" %}
+
+{% block title %}Карточка автомобиля — Комфорт Авто{% endblock %}
+
+{% block pageStyles %}
+  <link rel="stylesheet" href="/src/styles/pages/car-new.css" />
+{% endblock %}
+
+{% block content %}
+  {# Макет: десктоп 360:22738, мобилка 369:23538
+     Варианты: 71:2645 (спец), 83:3842 (GAC GS8), 283:13000 (моб. спец) #}
+  <h1 class="section-title container">Карточка автомобиля</h1>
+
+  {% include "components/lead-form/lead-form.njk" %}
+{% endblock %}

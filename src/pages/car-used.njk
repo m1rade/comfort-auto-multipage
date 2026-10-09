@@ -1,0 +1,15 @@
+{% extends "layouts/base.njk" %}
+
+{% block title %}Карточка с пробегом — Комфорт Авто{% endblock %}
+
+{% block pageStyles %}
+  <link rel="stylesheet" href="/src/styles/pages/car-used.css" />
+{% endblock %}
+
+{% block content %}
+  {# Макет: десктоп —, мобилка 315:16657
+     Десктопного фрейма в макете нет #}
+  <h1 class="section-title container">Карточка с пробегом</h1>
+
+  {% include "components/lead-form/lead-form.njk" %}
+{% endblock %}

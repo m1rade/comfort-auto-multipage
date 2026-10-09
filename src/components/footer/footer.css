@@ -1,0 +1,170 @@
+.footer {
+  padding: var(--spacing-22) var(--spacing-20) var(--spacing-10);
+  background-color: var(--color-black);
+  color: var(--color-white);
+  border-radius: var(--radius-20) var(--radius-20) 0 0;
+}
+
+.footer__logo {
+  margin-bottom: var(--spacing-22);
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: var(--spacing-20) var(--spacing-16);
+  align-items: start;
+}
+
+.footer__stack {
+  display: contents;
+}
+
+.footer__group {
+  min-width: 0;
+}
+
+.footer__group--contacts {
+  grid-column: 1 / 4;
+}
+
+.footer__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-5);
+  /* Кегль задаётся на списке, а не на ссылке: иначе <li> остаётся с
+     размером от body, и его распорка держит строку высотой 22px
+     вместо 8.8px — зазор между ссылками выходит вдвое больше макета. */
+  font-size: var(--font-size-8);
+  line-height: var(--line-height-tight);
+}
+
+.footer__heading {
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-loose);
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: var(--spacing-5);
+}
+
+.footer__link {
+  font-size: inherit;
+  font-weight: var(--font-weight-light);
+  line-height: inherit;
+}
+
+.footer__bottom {
+  display: contents;
+}
+
+/* Юридических ссылок в мобильном макете нет. */
+.footer__legal {
+  display: none;
+}
+
+.footer__copyright {
+  grid-column: 4;
+  justify-self: end;
+  align-self: end;
+  font-size: var(--font-size-8);
+  font-weight: var(--font-weight-light);
+  line-height: var(--line-height-tight);
+}
+
+.footer__partners {
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-24);
+}
+
+.footer__partners img {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}
+
+@media (min-width: 1024px) {
+  /* Контент футера в макете уже общего контейнера сайта: 1496 против 1800,
+     а нижняя полоса ещё на 64px уже колонок. Это так в макете, не опечатка. */
+  .footer {
+    --footer-width: 1496px;
+
+    padding: var(--spacing-40) 0 0;
+    border-radius: var(--radius-40) var(--radius-40) 0 0;
+  }
+
+  .footer__inner {
+    width: min(100% - var(--container-padding) * 2, var(--footer-width));
+    margin-inline: auto;
+  }
+
+  .footer__logo {
+    margin-bottom: var(--spacing-18);
+  }
+
+  .footer__grid {
+    grid-template-columns: repeat(4, 202px);
+    justify-content: space-between;
+    column-gap: 0;
+    font-size: var(--font-size-14);
+  }
+
+  /* «Купить» и «Продать» — стопкой в первой колонке. Строками грида это
+     не выразить: соседние колонки выше, и вторая строка уезжает под них. */
+  .footer__stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-32);
+  }
+
+  .footer__group--contacts {
+    grid-column: auto;
+  }
+
+  .footer__list {
+    gap: var(--spacing-12);
+    font-size: inherit;
+  }
+
+  .footer__heading {
+    margin-bottom: var(--spacing-12);
+    font-size: inherit;
+    line-height: var(--line-height-snug);
+  }
+
+  /* Нижняя полоса: ссылки на первой строке, копирайт и логотипы на второй.
+     Перенос делает flex-basis: 100% у .footer__legal — отдельной обёртки
+     под вторую строку в макете нет. */
+  .footer__bottom {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-24);
+    margin-top: 51px;
+    margin-inline: var(--spacing-24);
+    padding: var(--spacing-30) var(--spacing-40);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .footer__legal {
+    display: flex;
+    flex-basis: 100%;
+    gap: var(--spacing-24);
+  }
+
+  .footer__copyright {
+    grid-column: auto;
+    justify-self: auto;
+    align-self: auto;
+    font-size: inherit;
+  }
+
+  .footer__partners {
+    grid-column: auto;
+    justify-self: auto;
+    margin-top: 0;
+  }
+}

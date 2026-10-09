@@ -1,0 +1,39 @@
+/* Фильтр по типу и бренду. Сетка брендов в макете 9 колонок. */
+
+.filter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-30);
+  padding: var(--spacing-20);
+  border-radius: var(--radius-30);
+  background-color: var(--color-surface-muted);
+}
+
+.filter__tabs {
+  display: flex;
+  gap: var(--spacing-10);
+  align-self: start;
+  padding: var(--spacing-10);
+  border-radius: var(--radius-30);
+  background-color: var(--color-surface);
+}
+
+.filter__tab {
+  width: 200px;
+  padding: var(--spacing-10);
+  border-radius: var(--radius-30);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-24);
+  text-align: center;
+}
+
+.filter__tab[aria-selected="true"] {
+  background-color: var(--color-text);
+  color: var(--color-text-inverse);
+}
+
+.filter__brands {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: var(--spacing-20) var(--spacing-30);
+}

@@ -1,0 +1,15 @@
+{% extends "layouts/base.njk" %}
+
+{% block title %}Избранное — Комфорт Авто{% endblock %}
+
+{% block pageStyles %}
+  <link rel="stylesheet" href="/src/styles/pages/favorites.css" />
+{% endblock %}
+
+{% block content %}
+  {# Макет: десктоп 128:9358, мобилка 393:28366
+     Два состояния: 128:9358 пустое, 135:9728 заполненное #}
+  <h1 class="section-title container">Избранное</h1>
+
+  {% include "components/lead-form/lead-form.njk" %}
+{% endblock %}

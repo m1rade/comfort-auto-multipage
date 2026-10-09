@@ -1,0 +1,15 @@
+{% extends "layouts/base.njk" %}
+
+{% block title %}Трейд-ин — Комфорт Авто{% endblock %}
+
+{% block pageStyles %}
+  <link rel="stylesheet" href="/src/styles/pages/trade-in.css" />
+{% endblock %}
+
+{% block content %}
+  {# Макет: десктоп 108:7572, мобилка 331:20274
+      #}
+  <h1 class="section-title container">Трейд-ин</h1>
+
+  {% include "components/lead-form/lead-form.njk" %}
+{% endblock %}

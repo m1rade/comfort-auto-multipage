@@ -1,0 +1,15 @@
+{% extends "layouts/base.njk" %}
+
+{% block title %}Автомобили новые — Комфорт Авто{% endblock %}
+
+{% block pageStyles %}
+  <link rel="stylesheet" href="/src/styles/pages/cars-new.css" />
+{% endblock %}
+
+{% block content %}
+  {# Макет: десктоп 50:9915, мобилка 229:9070
+     Фрагменты: 372:24660 (пагинация), 90:5588 #}
+  <h1 class="section-title container">Автомобили новые</h1>
+
+  {% include "components/lead-form/lead-form.njk" %}
+{% endblock %}

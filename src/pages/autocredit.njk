@@ -1,0 +1,15 @@
+{% extends "layouts/base.njk" %}
+
+{% block title %}Автокредит — Комфорт Авто{% endblock %}
+
+{% block pageStyles %}
+  <link rel="stylesheet" href="/src/styles/pages/credit.css" />
+{% endblock %}
+
+{% block content %}
+  {# Макет: десктоп 55:24842, мобилка 315:18011
+      #}
+  <h1 class="section-title container">Автокредит</h1>
+
+  {% include "components/lead-form/lead-form.njk" %}
+{% endblock %}

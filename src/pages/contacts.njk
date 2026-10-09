@@ -1,0 +1,15 @@
+{% extends "layouts/base.njk" %}
+
+{% block title %}Контакты — Комфорт Авто{% endblock %}
+
+{% block pageStyles %}
+  <link rel="stylesheet" href="/src/styles/pages/contacts.css" />
+{% endblock %}
+
+{% block content %}
+  {# Макет: десктоп 128:9099, мобилка 393:28060
+      #}
+  <h1 class="section-title container">Контакты</h1>
+
+  {% include "components/lead-form/lead-form.njk" %}
+{% endblock %}

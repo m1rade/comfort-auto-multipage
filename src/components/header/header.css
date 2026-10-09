@@ -1,0 +1,57 @@
+/* Хедер. Лежит поверх героя, поэтому фон полупрозрачный, а не белый,
+   и текст белый — на странице без героя он будет невидим, это ожидаемо. */
+
+.header {
+  position: relative;
+  z-index: 1;
+  min-height: var(--header-height);
+  background-color: var(--color-header-bg);
+  border-bottom: 1px solid var(--color-surface);
+  color: var(--color-text-inverse);
+}
+
+.header__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header__contacts {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-40);
+}
+
+.header__phone {
+  font-size: var(--font-size-24);
+  text-decoration: underline;
+}
+
+.header__brand {
+  font-family: var(--font-brand);
+  font-size: var(--font-size-32);
+  font-weight: var(--font-weight-bold);
+}
+
+.header__search {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-20);
+  width: 303px;
+  padding: var(--spacing-10);
+  border-radius: var(--radius-20);
+  background-color: var(--color-surface-search);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-24);
+}
+
+.header__search .icon {
+  --icon-size: 35px;
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--nav-gap);
+  font-size: var(--font-size-24);
+}

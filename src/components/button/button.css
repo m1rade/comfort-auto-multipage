@@ -1,0 +1,29 @@
+/* Кнопка. Базовый блок: используется и самостоятельно, и внутри форм
+   и карточек, поэтому в barrel идёт раньше остальных. */
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-10);
+  padding: var(--spacing-20);
+  border-radius: var(--radius-20);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-20);
+}
+
+.button--primary {
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.button--outline {
+  border: 1px solid var(--color-primary);
+  color: var(--color-text);
+  font-weight: var(--font-weight-light);
+}
+
+.button--block {
+  justify-content: space-between;
+  width: 100%;
+}

@@ -1,0 +1,15 @@
+{% extends "layouts/base.njk" %}
+
+{% block title %}Акции — Комфорт Авто{% endblock %}
+
+{% block pageStyles %}
+  <link rel="stylesheet" href="/src/styles/pages/promotions.css" />
+{% endblock %}
+
+{% block content %}
+  {# Макет: десктоп 120:8546, мобилка 360:21644
+      #}
+  <h1 class="section-title container">Акции</h1>
+
+  {% include "components/lead-form/lead-form.njk" %}
+{% endblock %}

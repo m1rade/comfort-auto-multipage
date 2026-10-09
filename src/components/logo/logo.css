@@ -1,0 +1,32 @@
+.brand-logo {
+  display: inline-block;
+  font-family: var(--font-brand);
+  line-height: var(--line-height-tight);
+  font-style: normal;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: calc(-1 * var(--letter-spacing-tight));
+}
+
+.brand-logo--base {
+  color: var(--color-text-light);
+}
+
+
+.brand-logo--gradient {
+  background: linear-gradient(180deg, #ffffff 0%, #666666 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-logo--sm {
+  font-size: var(--font-size-14);
+}
+
+.brand-logo--md {
+  font-size: var(--font-size-20);
+}
+
+.brand-logo--lg {
+  font-size: var(--font-size-32);
+}

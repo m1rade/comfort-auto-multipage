@@ -1,0 +1,15 @@
+{% extends "layouts/base.njk" %}
+
+{% block title %}Главная — Комфорт Авто{% endblock %}
+
+{% block pageStyles %}
+  <link rel="stylesheet" href="/src/styles/pages/index.css" />
+{% endblock %}
+
+{% block content %}
+  {# Макет: десктоп 3:121, мобилка 201:7217
+     Слайды героя: 38:8324, 38:8828, 419:10321, 396:30206 (поиск) #}
+  <h1 class="section-title container">Главная</h1>
+
+  {% include "components/lead-form/lead-form.njk" %}
+{% endblock %}
