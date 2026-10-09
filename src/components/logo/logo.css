@@ -7,13 +7,20 @@
   letter-spacing: calc(-1 * var(--letter-spacing-tight));
 }
 
-.brand-logo--base {
-  color: var(--color-text-light);
+.brand-logo--light {
+  color: var(--color-white);
 }
 
 
-.brand-logo--gradient {
+.brand-logo--gradient-light {
   background: linear-gradient(180deg, #ffffff 0%, #666666 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-logo--gradient-dark {
+  background: linear-gradient(180deg, #000 0%, #666 100%);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;

@@ -120,7 +120,7 @@ body {
   font-size: var(--font-size-20);
   font-weight: var(--font-weight-light);
   line-height: var(--line-height-tight);
-  color: var(--color-text);
+  color: var(--color-text-dark);
   background-color: var(--color-surface);
 }
 
