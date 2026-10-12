@@ -1,0 +1,16 @@
+{% macro chip(text, variant="solid", size, fontWeight="bold", button=false, pressed=none,
+              id=none, class="", attrs="") %}
+
+{%- set cls = "chip chip--" ~ variant ~ " chip--" ~ size -%}
+{%- if button %}{% set cls = cls ~ " chip--interactive" %}{% endif -%}
+{%- if fontWeight %}{% set cls = cls ~ " chip--" ~ fontWeight %}{% endif -%}
+{%- if class %}{% set cls = cls ~ " " ~ class %}{% endif -%}
+
+{%- if button %}
+<button class="{{ cls }}" type="button" {% if id %} id="{{ id }}" {% endif %} {%- if pressed != none %}
+  aria-pressed="{{ 'true' if pressed else 'false' }}" {% endif %} {{ attrs | safe }}>{{ text }}</button>
+{%- else %}
+{#- Ярлык без действия: обычный текст, роль ему не нужна. -#}
+<span class="{{ cls }}" {% if id %} id="{{ id }}" {% endif %} {{ attrs | safe }}>{{ text }}</span>
+{%- endif %}
+{% endmacro %}

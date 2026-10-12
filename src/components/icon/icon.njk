@@ -1,0 +1,11 @@
+{% macro icon(name, label=none, class="") %}
+  {#- Без label иконка декоративная: смысл несёт соседний текст, и
+      скринридеру её читать незачем. С label становится самостоятельным
+      изображением — так у кнопок без надписи появляется имя.
+      focusable="false" — иначе svg попадает в таб-порядок в IE/Edge. -#}
+  <svg class="icon{% if class %} {{ class }}{% endif %}"
+       {% if label %}role="img" aria-label="{{ label }}"{% else %}aria-hidden="true"{% endif %}
+       focusable="false">
+    <use href="/assets/icons/sprite.svg#icon-{{ name }}"></use>
+  </svg>
+{% endmacro %}

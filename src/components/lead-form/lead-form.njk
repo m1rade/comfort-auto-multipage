@@ -1,3 +1,12 @@
+{% from 'components/button/button.njk' import button %}
+{% from 'components/input/input.njk' import input %}
+{% from 'components/input/input.njk' import inputRange %}
+{% from 'components/checkbox/checkbox.njk' import checkbox %}
+{% from 'components/select/select.njk' import select %}
+{% from 'components/switcher/switcher.njk' import switcher %}
+{% from 'components/range/range.njk' import range %}
+{% from 'components/chip/chip.njk' import chip %}
+
 {# Форма заявки. Повторяется почти на каждой странице, меняются только
    заголовок и подзаголовок — поэтому они параметры, а не текст в разметке. #}
 <section class="lead-section">
@@ -8,19 +17,68 @@
     </p>
 
     <div class="lead-form__fields">
-      <input class="lead-form__input" type="text" name="name" placeholder="Имя" required />
-      <input class="lead-form__input" type="tel" name="phone" placeholder="+7 999 999-99-99" required />
-      <button class="button button--primary lead-form__submit" type="submit">
-        Отправить заявку
-      </button>
+      {{ input(
+        name="name",
+        label="Имя",
+        placeholder="Имя",
+        variant="bordered",
+        autocomplete="name",
+        required=true,
+        hideLabel=false,
+        class="lead-form__input"
+      ) }}
+      {{ input(
+        name="phone",
+        label="Телефон",
+        type="tel",
+        placeholder="+7 999 999-99-99",
+        variant="bordered",
+        autocomplete="tel",
+        inputmode="tel",
+        required=true,
+        hideLabel=false,
+        class="lead-form__input"
+      ) }}
+      {{
+        inputRange(
+
+        )
+       }}
+      {{ button(
+        text="Отправить заявку",
+        type="submit",
+        variant="primary",
+        size="md",
+        block=true,
+        class="lead-form__submit"
+      ) }}
     </div>
 
-    <label class="lead-form__agreement">
-      <input class="lead-form__checkbox" type="checkbox" name="agreement" required />
-      <span>
-        Я соглашаюсь с обработкой персональных данных и принимаю условия
-        пользовательского соглашения
-      </span>
-    </label>
+    {{ select('model', 'Модель', [{value: 'Ф1', label: 'Ф1'}, {value: 'Ф2', label: 'Ф2'}, {value: 'Ф3', label: 'Ф3'}], 'Авто', 'bordered', none, false, true, 'roomy') }}
+
+    {{ switcher('switcher', 'Тип автомобиля', [{value: 'Все', label: 'Все'}, {value: 'Новые', label: 'Новые'}, {value: 'С пробегом', label: 'С пробегом'}], 'Новые') }}
+
+    {{ range('price', 'Цена', "1", "5000000", 1, 1, "1 ₽", "5 000 000 ₽") }}
+    {{ range('term', 'Срок кредита', 1, 8, 1, 1, "1 год", "8 лет", 'filled', true, 'year') }}
+    {{ range('downpayment', 'Первоначальный взнос', 100000, 1793000, 1, 1000000, "100 000 ₽", "1 793 000 ₽", 'plain', true, 'rub') }}
+
+    <div style="width: 490px">
+      {{ chip('В наличии', 'solid', 'sm') }}
+      {{ chip('Год выпуска', 'bordered', 'sm', button=true, pressed=false) }}
+      {{ chip('Гарантия до 5 лет', 'dark', 'md') }}
+      {{ chip('КАСКО в подарок', 'dark-inverted', 'md', 'bold') }}
+      {{ chip('Хит продаж', 'soft', 'lg', 'light') }}
+      {{ chip('Скидки до 40%', 'dark-soft', 'lg', 'light') }}
+      {{ chip('Новое', 'outline', 'sm') }}
+      {{ chip('Все марки', 'solid', 'xs') }}
+    </div>
+
+    {{ checkbox(
+      name="agreement",
+      label="Я соглашаюсь с обработкой персональных данных и принимаю условия
+             пользовательского соглашения",
+      required=true,
+      class="lead-form__agreement"
+    ) }}
   </form>
 </section>

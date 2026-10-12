@@ -28,37 +28,8 @@
   gap: var(--spacing-10);
 }
 
-.lead-form__input {
-  padding: var(--spacing-20);
-  border: none;
-  border-radius: var(--radius-10);
-  background-color: var(--color-surface);
-  color: var(--color-text);
-  font-size: var(--font-size-24);
-}
-
-.lead-form__input::placeholder {
-  color: var(--color-text-muted);
-}
-
 .lead-form__submit {
   border-radius: var(--radius-10);
   font-size: var(--font-size-24);
 }
 
-.lead-form__agreement {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-10);
-  font-size: var(--font-size-14);
-}
-
-.lead-form__checkbox {
-  flex-shrink: 0;
-  width: 30px;
-  height: 30px;
-  border: 1px solid var(--color-primary);
-  border-radius: var(--radius-8);
-  background-color: var(--color-surface);
-  appearance: none;
-}

@@ -1,0 +1,28 @@
+{% macro range(name, label, min=0, max=100, step=1, value=0, refMin="", refMax="", variant="plain",
+                withInput=false, unit=none, hint=none, disabled=false,
+                id=none, class="", attrs="") %}
+
+{%- set fieldId = id or ("range-" ~ name) -%}
+{%- set cls = "range range--" ~ variant -%}
+{%- if withInput %}{% set cls = cls ~ " range--with-input" %}{% endif -%}
+{%- if class %}{% set cls = cls ~ " " ~ class %}{% endif -%}
+
+<div class="{{ cls }}"{% if unit %} data-unit="{{ unit }}"{% endif %}>
+  {%- if withInput %}
+  <div class="range__field">
+    <label class="range__label input__label" for="{{ fieldId }}">{{ label }}</label>
+    <div class="range__container">
+      <span class="range__input">{{ value }}</span>
+    </div>
+  </div>
+  {%- endif %}
+
+  <wa-slider class="range__slider" id="{{ fieldId }}" name="{{ name }}" label="{{ label }}" min="{{ min }}"
+    max="{{ max }}" step="{{ step }}" value="{{ value }}" {%- if hint %} hint="{{ hint }}" {% endif %}
+    {%- if disabled %} disabled{% endif %} {{ attrs | safe }}>
+
+    <span slot="reference" class="range__value">{{ refMin }}</span>
+    <span slot="reference" class="range__value">{{ refMax }}</span>
+  </wa-slider>
+</div>
+{% endmacro %}

@@ -1,0 +1,36 @@
+{% macro switcher(name, label, options=[], value=none, variant="default", fullWidth=true,
+                  id=none, class="", attrs="") %}
+
+{%- set cls = "switcher switcher--" ~ variant -%}
+{%- if class %}{% set cls = cls ~ " " ~ class %}{% endif -%}
+{%- if fullWidth %}{% set cls = cls ~ " switcher--full" %}{% endif -%}
+{%- set links = options | selectattr('href') | list -%}
+
+{%- if links | length %}
+<nav class="{{ cls }}" {% if id %} id="{{ id }}" {% endif %} aria-label="{{ label }}" {{ attrs | safe }}>
+  <ul class="switcher__list">
+    {%- for option in options %}
+    {%- set current = (option.value | default(option)) == value %}
+    <li>
+      <a class="switcher__option" href="{{ option.href }}" {%- if current %} aria-current="page"
+        {% endif %}>{{ option.label | default(option) }}</a>
+    </li>
+    {%- endfor %}
+  </ul>
+</nav>
+{%- else %}
+<fieldset class="{{ cls }}" {% if id %} id="{{ id }}" {% endif %} {{ attrs | safe }}>
+  <legend class="visually-hidden">{{ label }}</legend>
+  <div class="switcher__list">
+    {%- for option in options %}
+    <label class="switcher__option">
+      <input class="switcher__control visually-hidden" type="radio" name="{{ name }}"
+        value="{{ option.value | default(option) }}" {%- if (option.value | default(option)) === value %}
+        checked{% endif %} {%- if option.disabled %} disabled{% endif %} />
+      <span>{{ option.label | default(option) }}</span>
+    </label>
+    {%- endfor %}
+  </div>
+</fieldset>
+{%- endif %}
+{% endmacro %}

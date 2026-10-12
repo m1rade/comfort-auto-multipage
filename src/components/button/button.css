@@ -1,15 +1,37 @@
-/* Кнопка. Базовый блок: используется и самостоятельно, и внутри форм
-   и карточек, поэтому в barrel идёт раньше остальных. */
-
 .button {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--spacing-10);
-  padding: var(--spacing-20);
+  min-height: var(--form-field-min-height);
+  border: 1px solid transparent;
   border-radius: var(--radius-20);
+  font-family: inherit;
   font-weight: var(--font-weight-bold);
-  font-size: var(--font-size-20);
+  line-height: var(--line-height-tight);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    box-shadow 0.2s;
+}
+
+.button--sm {
+  padding: var(--spacing-10) var(--spacing-20);
+  font-size: var(--font-size-18);
+  font-weight: var(--font-weight-light);
+}
+
+.button--md {
+  padding: var(--spacing-15) var(--spacing-20);
+  font-size: var(--font-size-24);
+}
+
+.button--lg {
+  padding: var(--spacing-20) var(--spacing-30);
+  font-size: var(--font-size-26);
 }
 
 .button--primary {
@@ -17,13 +39,91 @@
   color: var(--color-text-inverse);
 }
 
+.button--dark {
+  background-color: var(--color-black);
+  color: var(--color-text-inverse);
+}
+
+.button--light {
+  background-color: var(--color-white);
+  color: var(--color-text-dark);
+}
+
+.button--muted {
+  background-color: var(--color-surface-muted);
+  color: var(--color-text-dark);
+}
+
 .button--outline {
-  border: 1px solid var(--color-primary);
-  color: var(--color-text);
+  border-color: var(--color-primary);
+  color: var(--color-text-dark);
   font-weight: var(--font-weight-light);
 }
 
+/* Единственный экземпляр в макете, поэтому радиус и кегль
+   не из общей шкалы. */
+.button--glow {
+  padding: var(--spacing-20);
+  border-radius: var(--radius-10);
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-size: var(--font-size-20);
+  box-shadow: var(--shadow-glow);
+}
+
 .button--block {
-  justify-content: space-between;
   width: 100%;
+}
+
+.button--with-icon {
+  justify-content: space-between;
+}
+
+.button__icon {
+  width: 23px;
+  height: 13px;
+  flex-shrink: 0;
+  rotate: -90deg; /* в спрайте шеврон смотрит вниз */
+}
+
+.button--primary:hover:not(:disabled, [aria-disabled='true']),
+.button--glow:hover:not(:disabled, [aria-disabled='true']) {
+  background-color: color-mix(in srgb, var(--color-primary) 88%, #000);
+}
+
+.button--dark:hover:not(:disabled, [aria-disabled='true']) {
+  background-color: color-mix(in srgb, var(--color-black) 88%, #fff);
+}
+
+.button--light:hover:not(:disabled, [aria-disabled='true']),
+.button--muted:hover:not(:disabled, [aria-disabled='true']) {
+  background-color: color-mix(in srgb, var(--color-surface-muted) 92%, #000);
+}
+
+.button--outline:hover:not(:disabled, [aria-disabled='true']) {
+  background-color: color-mix(in srgb, var(--color-primary) 8%, transparent);
+}
+
+.button:active:not(:disabled, [aria-disabled='true']) {
+  transform: translateY(1px);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Красное кольцо по красной заливке не видно. */
+.button--primary:focus-visible,
+.button--glow:focus-visible,
+.button--dark:focus-visible {
+  outline-color: var(--color-primary);
+  outline-offset: 3px;
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
 }

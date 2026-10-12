@@ -1,0 +1,160 @@
+/* Дорожка, заливка и ползунок живут в shadow DOM <wa-slider>: снаружи до
+   них достают только ::part() и переменные. Токены --wa-* компонент берёт
+   из темы Web Awesome, а она в проект не подключена — всё, на что он
+   ссылается, объявлено здесь. */
+
+.range {
+  --range-font-size: clamp(var(--font-size-14), 1.9vw, var(--font-size-18));
+  --range-track-size: 8px;
+  --range-thumb-size: 20px;
+
+  --wa-focus-ring: 2px solid var(--color-primary);
+  --wa-font-size-smaller: var(--font-size-12);
+  --wa-form-control-label-color: var(--color-text-dark);
+  --wa-form-control-label-font-weight: var(--font-weight-bold);
+  --wa-form-control-label-line-height: var(--line-height-tight);
+  --wa-form-control-hint-color: var(--color-text-muted);
+  --wa-form-control-hint-font-weight: var(--font-weight-light);
+  --wa-form-control-hint-line-height: var(--line-height-tight);
+
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-base);
+  font-size: var(--range-font-size);
+}
+
+.range__container {
+  margin-top: 4px;
+}
+
+.range__input {
+  font-size: var(--font-size-20);
+  line-height: var(--line-height-tight);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-dark);
+}
+
+.range__slider {
+  --track-size: var(--range-track-size);
+  --thumb-width: var(--range-thumb-size);
+  --thumb-height: var(--range-thumb-size);
+
+  width: 100%;
+  font-size: var(--range-font-size);
+}
+
+/* Высота ползунка больше дорожки, поэтому место занимает он. */
+.range__slider:not(:defined) {
+  content-visibility: hidden;
+  min-height: var(--range-thumb-size);
+}
+
+.range__slider::part(slider) {
+  margin-block-start: 0.2em;
+}
+
+.range__slider::part(track) {
+  background-color: var(--color-border-subtle);
+}
+
+.range__slider::part(indicator) {
+  background-color: var(--color-primary);
+}
+
+.range__slider::part(thumb) {
+  border: 1px solid var(--color-border-muted);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.range__value {
+  font-size: inherit;
+  color: var(--color-text-dark);
+  font-weight: var(--font-weight-light);
+  line-height: var(--line-height-tight);
+}
+
+/* --- Поле рядом со слайдером ------------------------------------------- */
+.range--with-input .range__slider::part(label) {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --- Закрашенный ползунок ---------------------------------------------- */
+.range--filled {
+  --range-track-size: 2.8px;
+}
+
+.range--filled .range__slider::part(track) {
+  background-color: var(--color-border-muted);
+}
+
+.range--filled .range__slider::part(thumb) {
+  border: 6px solid var(--color-primary);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-thumb);
+}
+
+/* --- Состояния --------------------------------------------------------- */
+.range__slider:not(:state(disabled)):hover::part(thumb) {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-thumb);
+}
+
+.range__slider:state(dragging)::part(thumb) {
+  box-shadow: var(--shadow-thumb);
+}
+
+.range:has(.range__slider:state(disabled)) .range__field {
+  opacity: 0.5;
+}
+
+@media (--lg) {
+  .range:is(.range--with-input) {
+    & {
+      gap: 0;
+      align-items: center;
+    }
+  }
+
+  .range__field {
+    width: 100%;
+  }
+
+  .range__label {
+    font-weight: var(--font-weight-light);
+  }
+
+  .range__container {
+    margin-top: var(--spacing-10);
+    border: 1px solid var(--color-border-light);
+    border-bottom: 0;
+    border-radius: var(--radius-20);
+    padding: var(--spacing-18);
+    padding-bottom: var(--spacing-12);
+  }
+
+  .range__input {
+    font-size: var(--font-size-20);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.205px;
+  }
+
+  .range--with-input .range__slider {
+    width: 95%;
+  }
+
+  .range__slider::part(slider) {
+    margin-block-start: 0;
+  }
+}

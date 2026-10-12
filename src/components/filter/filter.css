@@ -28,7 +28,7 @@
 }
 
 .filter__tab[aria-selected="true"] {
-  background-color: var(--color-text);
+  background-color: var(--color-black);
   color: var(--color-text-inverse);
 }
 

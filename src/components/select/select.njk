@@ -1,0 +1,33 @@
+{% from 'components/icon/icon.njk' import icon as iconSvg %}
+
+{% macro select(name, label, options=[], placeholder=none, variant="pill",
+                icon=none, strong=false, bright=false, roomy=false,
+                required=false, disabled=false, error=none, selected="",
+                hideLabel=false, id=none, class="", attrs="") %}
+
+{%- set fieldId = id or ("select-" ~ name) -%}
+{%- set cls = "select select--" ~ variant -%}
+{%- if strong %}{% set cls = cls ~ " select--strong" %}{% endif -%}
+{%- if bright %}{% set cls = cls ~ " select--bright" %}{% endif -%}
+{%- if roomy %}{% set cls = cls ~ " select--roomy" %}{% endif -%}
+{%- if error %}{% set cls = cls ~ " select--invalid" %}{% endif -%}
+{%- if hideLabel %}{% set cls = cls ~ " select--hide-label" %}{% endif -%}
+{%- if class %}{% set cls = cls ~ " " ~ class %}{% endif -%}
+
+<wa-select class="{{ cls }}" id="{{ fieldId }}" name="{{ name }}" label="{{ label }}" {%- if placeholder %}
+  placeholder="{{ placeholder }}" {% endif %} {%- if required %} required{% endif %} {%- if disabled %}
+  disabled{% endif %} {{ attrs | safe }}>
+  {%- if icon %}
+  <span class="select__start" slot="start">{{ iconSvg(icon, class="select__icon") }}</span>
+  {%- endif %}
+  <span class="select__expand" slot="expand-icon">{{ iconSvg('chevron', class="select__chevron") }}</span>
+  {%- if error %}
+  <span class="select__error" slot="hint" role="alert">{{ error }}</span>
+  {%- endif %}
+  {%- for option in options %}
+  <wa-option class="select__option" value="{{ option.value | default(option) }}"
+    {%- if (option.value | default(option)) === selected %}
+    selected{% endif %}>{{ option.label | default(option) }}</wa-option>
+  {%- endfor %}
+</wa-select>
+{% endmacro %}

@@ -1,0 +1,67 @@
+{% from 'components/icon/icon.njk' import icon as iconSvg %}
+
+{% macro input(name, label, type="text", placeholder="", value="", variant="",
+               icon=none, suffix=none, hint=none, error=none, required=false,
+               disabled=false, readonly=false, autocomplete=none, inputmode=none,
+               hideLabel=false, id=none, class="", attrs="") %}
+
+  {%- set fieldId = id or ("field-" ~ name) -%}
+  {%- set hintId = fieldId ~ "-hint" -%}
+  {%- set errorId = fieldId ~ "-error" -%}
+  {%- set described = [] -%}
+  {%- if hint %}{% set described = described.concat([hintId]) %}{% endif -%}
+  {%- if error %}{% set described = described.concat([errorId]) %}{% endif -%}
+  {%- set boxed = icon or suffix -%}
+
+  <div class="input{% if variant %} input--{{ variant }}{% endif %}{% if class %} {{ class }}{% endif %}">
+    <label class="input__label{% if hideLabel %} visually-hidden{% endif %}" for="{{ fieldId }}">
+      {{ label }}{% if required %}<span class="input__required" aria-hidden="true"> *</span>{% endif %}
+    </label>
+
+    {%- if boxed %}<div class="input__box">{% endif -%}
+
+    {%- if icon %}{{ iconSvg(icon, class="input__icon") }}{% endif -%}
+
+    <input class="input__control"
+           id="{{ fieldId }}"
+           name="{{ name }}"
+           type="{{ type }}"
+           {% if placeholder %}placeholder="{{ placeholder }}"{% endif %}
+           {% if value %}value="{{ value }}"{% endif %}
+           {% if required %}required{% endif %}
+           {% if disabled %}disabled{% endif %}
+           {% if readonly %}readonly{% endif %}
+           {% if autocomplete %}autocomplete="{{ autocomplete }}"{% endif %}
+           {% if inputmode %}inputmode="{{ inputmode }}"{% endif %}
+           {% if error %}aria-invalid="true"{% endif %}
+           {% if described | length %}aria-describedby="{{ described | join(' ') }}"{% endif %}
+           {{ attrs | safe }} />
+
+    {%- if suffix %}<span class="input__suffix">{{ suffix }}</span>{% endif -%}
+    {%- if boxed %}</div>{% endif -%}
+
+    {%- if hint %}<p class="input__hint" id="{{ hintId }}">{{ hint }}</p>{% endif -%}
+    {#- role="alert" озвучивает ошибку сразу после вставки, не дожидаясь фокуса. -#}
+    {%- if error %}<p class="input__error" id="{{ errorId }}" role="alert">{{ error }}</p>{% endif -%}
+  </div>
+{% endmacro %}
+
+{% macro inputRange(name, label, placeholderFrom="От", placeholderTo="До",
+                    variant="range", inputmode="numeric", class="") %}
+  {%- set fromId = "field-" ~ name ~ "-from" -%}
+  {%- set toId = "field-" ~ name ~ "-to" -%}
+
+  {#- Группа из двух полей: подпись группы несёт fieldset/legend, у каждой
+      половины своя скрытая подпись — «От»/«До» в плейсхолдере недоступны. -#}
+  <fieldset class="input input--{{ variant }}{% if class %} {{ class }}{% endif %}">
+    <legend class="input__label">{{ label }}</legend>
+    <div class="input__box">
+      <label class="visually-hidden" for="{{ fromId }}">{{ label }}, от</label>
+      <input class="input__control" id="{{ fromId }}" name="{{ name }}-from"
+             type="text" inputmode="{{ inputmode }}" placeholder="{{ placeholderFrom }}" />
+      <label class="visually-hidden" for="{{ toId }}">{{ label }}, до</label>
+      <input class="input__control" id="{{ toId }}" name="{{ name }}-to"
+             type="text" inputmode="{{ inputmode }}" placeholder="{{ placeholderTo }}" />
+    </div>
+  </fieldset>
+{% endmacro %}

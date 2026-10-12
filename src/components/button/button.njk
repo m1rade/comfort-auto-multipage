@@ -1,0 +1,33 @@
+{% from 'components/icon/icon.njk' import icon as iconSvg %}
+
+{% macro button(text="", href=none, type="button", variant="primary", size="md",
+                icon=none, label=none, block=false, disabled=false,
+                external=false, class="", attrs="") %}
+
+  {%- set cls = "button button--" ~ variant ~ " button--" ~ size -%}
+  {%- if icon %}{% set cls = cls ~ " button--with-icon" %}{% endif -%}
+  {%- if block %}{% set cls = cls ~ " button--block" %}{% endif -%}
+  {%- if class %}{% set cls = cls ~ " " ~ class %}{% endif -%}
+
+  {%- if href -%}
+    {#- Атрибута disabled у <a> нет: убираем href и выводим из таб-порядка. -#}
+    <a class="{{ cls }}"
+       {% if disabled %}role="link" aria-disabled="true" tabindex="-1"{% else %}href="{{ href }}"{% endif %}
+       {% if external and not disabled %}target="_blank" rel="noopener noreferrer"{% endif %}
+       {% if label %}aria-label="{{ label }}"{% endif %}
+       {{ attrs | safe }}>
+      {{ text }}
+      {%- if icon %}{{ iconSvg(icon, class='button__icon') }}{% endif -%}
+      {%- if external and not disabled %}<span class="visually-hidden">(откроется в новой вкладке)</span>{% endif -%}
+    </a>
+  {%- else -%}
+    <button class="{{ cls }}"
+            type="{{ type }}"
+            {% if disabled %}disabled{% endif %}
+            {% if label %}aria-label="{{ label }}"{% endif %}
+            {{ attrs | safe }}>
+      {{ text }}
+      {%- if icon %}{{ iconSvg(icon, class='button__icon') }}{% endif -%}
+    </button>
+  {%- endif -%}
+{% endmacro %}

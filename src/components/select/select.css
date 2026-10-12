@@ -1,0 +1,250 @@
+/* Комбобокс, список и подпись живут в shadow DOM <wa-select>, поэтому
+   геометрия задаётся его токенами --wa-form-control-*, а не нашими
+   правилами: снаружи до этих узлов достают только ::part() и токены.
+   Тема Web Awesome в проект не подключена, поэтому все --wa-*, на которые
+   ссылается shadow DOM, объявлены здесь: неизвестная переменная делает
+   объявление невалидным, и свойство молча откатывается к начальному. */
+
+.select {
+  --wa-transition-fast: 0.1s;
+  --wa-transition-normal: 0.2s;
+  --wa-transition-slow: 0.3s;
+  --wa-transition-easing: ease;
+
+  --wa-border-radius-s: var(--radius-8);
+  --wa-line-height-condensed: var(--line-height-tight);
+  --wa-font-size-smaller: var(--font-size-12);
+  --wa-font-weight-semibold: var(--font-weight-bold);
+  --wa-color-text-normal: var(--color-text-dark);
+  --wa-color-text-quiet: var(--color-text-muted);
+  --wa-color-neutral-on-quiet: var(--color-text-muted);
+  --wa-color-neutral-fill-normal: var(--color-surface-muted);
+  --wa-color-neutral-on-normal: var(--color-text-dark);
+  --wa-color-mix-hover: var(--color-black) 20%;
+  --wa-color-mix-active: var(--color-white) 20%;
+  --wa-form-control-required-content: '*';
+  --wa-form-control-required-content-offset: 0.1em;
+  --wa-form-control-hint-color: var(--color-text-muted);
+  --wa-form-control-hint-font-weight: var(--font-weight-light);
+  --wa-form-control-hint-line-height: var(--line-height-tight);
+
+  --wa-form-control-height: var(--form-field-min-height);
+  --wa-form-control-padding-inline: var(--spacing-5);
+  --wa-form-control-border-width: 1px;
+  --wa-form-control-border-style: solid;
+  --wa-form-control-border-radius: var(--radius-10);
+  --wa-form-control-border-color: transparent;
+  --wa-form-control-background-color: var(--color-white);
+  --wa-form-control-value-color: var(--color-text-muted);
+  --wa-form-control-value-font-weight: var(--font-weight-light);
+  --wa-form-control-value-line-height: var(--line-height-tight);
+  --wa-form-control-placeholder-color: var(--color-text-muted);
+  --wa-form-control-required-content-color: var(--color-primary);
+  --wa-form-control-activated-color: var(--color-surface-muted);
+
+  --wa-focus-ring-style: solid;
+  --wa-focus-ring-width: 2px;
+  --wa-focus-ring-offset: 2px;
+  --wa-color-focus: var(--color-primary);
+
+  --select-font-size: clamp(var(--font-size-12), 2vw, var(--font-size-24));
+  font-family: var(--font-base);
+  font-size: var(--select-font-size);
+}
+
+/* До апгрейда кастомного элемента браузер показал бы список опций простым
+   текстом: content-visibility снимает с детей и отрисовку, и раскладку. */
+.select:not(:defined) {
+  content-visibility: hidden;
+  min-height: var(--wa-form-control-height);
+}
+
+.select::part(form-control-label) {
+  margin-block-end: var(--spacing-5);
+  font-size: var(--select-font-size);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text-dark);
+}
+
+.select--hide-label::part(form-control-label) {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.select::part(combobox) {
+  padding-block: var(--spacing-10);
+}
+
+.select::part(hint) {
+  margin-block-start: var(--spacing-5);
+  font-size: var(--select-font-size);
+}
+
+.select__error {
+  color: var(--color-primary);
+}
+
+/* --- Иконки ------------------------------------------------------------ */
+
+.select__start,
+.select__expand {
+  display: flex;
+  align-items: center;
+}
+
+/* ::slotted(*) в shadow DOM вешает на обёртку отступ в ширину
+   --wa-form-control-padding-inline — у нас зазор и поля разные. */
+.select__start {
+  margin-inline-end: var(--spacing-10);
+}
+
+.select::part(expand-icon) {
+  margin-inline-start: var(--spacing-10);
+}
+
+.select__icon {
+  --icon-size: 13px;
+
+  color: var(--color-text-muted);
+}
+
+.select__chevron {
+  width: 12px;
+  height: 7px;
+  color: var(--color-text-dark);
+}
+
+/* --- Список ------------------------------------------------------------ */
+
+/* Обводку и тень панель берёт из --wa-border-* и --wa-shadow-m, поэтому
+   задаём их целиком, а не одним только цветом. */
+.select::part(listbox) {
+  padding: var(--spacing-5);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-10);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.select__option {
+  /* При открытии список помечает первый пункт как текущий (activedescendant).
+     Цвет текста у этого состояния по умолчанию рассчитан на фирменную
+     заливку WA — на нашей светлой он почти не виден. */
+  --current-text-color: var(--color-text-dark);
+
+  padding: var(--spacing-5);
+  border-radius: var(--radius-8);
+  font-weight: var(--font-weight-light);
+  line-height: var(--line-height-tight);
+  color: var(--color-text-dark);
+}
+
+.select--roomy .select__option {
+  padding: var(--spacing-10);
+}
+
+.select--strong .select__option {
+  font-weight: var(--font-weight-bold);
+}
+
+/* Галочку выбранного пункта макет не рисует, а её место занимает колонка
+   шириной 2em перед каждой строкой. */
+.select__option::part(checked-icon) {
+  display: none;
+}
+
+.select__option:hover {
+  background-color: var(--color-surface-muted);
+  color: var(--color-text-dark);
+}
+
+/* --- Виды -------------------------------------------------------------- */
+
+.select--bordered {
+  --wa-form-control-border-color: var(--color-surface-chip);
+  --wa-form-control-background-color: var(--color-surface-subtle);
+  --wa-form-control-value-color: var(--color-text-subtle);
+  --wa-form-control-value-font-weight: var(--font-weight-bold);
+  --wa-form-control-placeholder-color: var(--color-text-subtle);
+}
+
+/* --- Начертание и яркость текста --------------------------------------- */
+
+.select.select--strong {
+  --wa-form-control-value-font-weight: var(--font-weight-bold);
+}
+
+.select.select--bright {
+  --wa-form-control-value-color: var(--color-text-dark);
+  --wa-form-control-placeholder-color: var(--color-text-muted);
+}
+
+/* --- Состояния --------------------------------------------------------- */
+.select:not(:state(disabled)):hover {
+  --wa-form-control-border-color: var(--color-black);
+}
+
+.select:focus-within {
+  --wa-form-control-border-color: var(--color-black);
+}
+
+/* Удвоенный класс поднимает специфичность над видами, которые ниже
+   переопределяют обводку в медиазапросе. */
+.select.select--invalid,
+.select:state(user-invalid) {
+  --wa-form-control-border-color: var(--color-primary);
+}
+
+@media (--lg) {
+  .select {
+    --wa-form-control-padding-inline: var(--spacing-20);
+    --wa-form-control-border-radius: var(--radius-20);
+  }
+
+  .select::part(form-control-label) {
+    margin-block-end: var(--spacing-10);
+    /* font-size: var(--font-size-18); */
+  }
+
+  .select::part(hint) {
+    margin-block-start: var(--spacing-10);
+    /* font-size: var(--font-size-14); */
+  }
+
+  .select__icon {
+    --icon-size: 24px;
+  }
+
+  .select__chevron {
+    width: 23px;
+    height: 13px;
+    color: var(--color-text-muted);
+  }
+
+  .select::part(listbox) {
+    border-radius: var(--radius-20);
+  }
+
+  .select__option {
+    border-radius: var(--radius-10);
+  }
+
+  .select--bordered {
+    --wa-form-control-border-color: var(--color-black);
+    --wa-form-control-border-radius: var(--radius-15);
+    --wa-form-control-background-color: var(--color-white);
+    --wa-form-control-value-color: var(--color-text-dark);
+    --wa-form-control-value-font-weight: var(--font-weight-light);
+    --wa-form-control-placeholder-color: var(--color-text-dark);
+  }
+
+  .select--bordered::part(combobox) {
+    padding-block: var(--spacing-20);
+  }
+}

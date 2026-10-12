@@ -2,11 +2,19 @@
    сначала базовые блоки, затем составные, затем каркас страницы.
    Vite инлайнит эти @import, в билде получается один файл без @import.
 
-   Стили компонента лежат рядом с его шаблоном: src/components/<имя>/<имя>.css.
+   Стили компонента лежат рядом с его шаблоном.
    Правило живёт там, если переезжает вместе с разметкой; внешние отступы
    блока описывают его место на странице и уезжают в styles/pages/<page>.css. */
 
+@import "../components/icon/icon.css";
 @import "../components/button/button.css";
+@import "../components/input/input.css";
+@import "../components/checkbox/checkbox.css";
+@import "../components/select/select.css";
+@import "../components/switcher/switcher.css";
+@import "../components/range/range.css";
+@import "../components/chip/chip.css";
+@import "../components/favorite/favorite.css";
 @import "../components/logo/logo.css";
 @import "../components/filter/filter.css";
 @import "../components/car-card/car-card.css";

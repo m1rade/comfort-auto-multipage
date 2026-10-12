@@ -1,0 +1,28 @@
+{% from 'components/icon/icon.njk' import icon %}
+
+{% macro checkbox(name, label, value="", size="md", checked=false, required=false,
+                  disabled=false, error=none, id=none, class="", attrs="") %}
+
+  {%- set fieldId = id or ("checkbox-" ~ name) -%}
+  {%- set errorId = fieldId ~ "-error" -%}
+
+  <div class="checkbox checkbox--{{ size }}{% if class %} {{ class }}{% endif %}">
+    {#- Подпись оборачивает поле: клик по тексту переключает галочку,
+        и связь label↔input не зависит от совпадения id. -#}
+    <label class="checkbox__shell" for="{{ fieldId }}">
+      <input class="checkbox__control visually-hidden"
+             id="{{ fieldId }}"
+             name="{{ name }}"
+             type="checkbox"
+             {% if value %}value="{{ value }}"{% endif %}
+             {% if checked %}checked{% endif %}
+             {% if required %}required{% endif %}
+             {% if disabled %}disabled{% endif %}
+             {% if error %}aria-invalid="true" aria-describedby="{{ errorId }}"{% endif %}
+             {{ attrs | safe }} />
+      <span class="checkbox__box">{{ icon('checked', class='checkbox__icon') }}</span>
+      <span class="checkbox__label">{{ label | safe }}</span>
+    </label>
+    {%- if error %}<p class="checkbox__error" id="{{ errorId }}" role="alert">{{ error }}</p>{% endif -%}
+  </div>
+{% endmacro %}

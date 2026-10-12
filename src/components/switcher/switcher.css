@@ -1,0 +1,137 @@
+.switcher {
+  --switcher-font-size: clamp(var(--font-size-14), 1.9vw, var(--font-size-24));
+}
+
+.switcher__list {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-10);
+  padding: var(--spacing-5) var(--spacing-20);
+  border-radius: var(--radius-20);
+  background-color: var(--color-surface-muted);
+
+  --switcher-item: 1 1 0;
+}
+
+/* В режиме ссылок flex-элементом списка оказывается <li>, а не сама
+   кнопка, поэтому ширину задают оба уровня одним значением. */
+.switcher__list > * {
+  display: flex;
+  flex: var(--switcher-item);
+}
+
+.switcher__option {
+  display: flex;
+  flex: var(--switcher-item);
+  align-items: center;
+  justify-content: center;
+  min-height: 35px;
+  padding: var(--spacing-5) var(--spacing-10);
+  border-radius: var(--radius-20);
+  font-size: var(--switcher-font-size);
+  font-weight: var(--font-weight-light);
+  line-height: var(--line-height-tight);
+  text-align: center;
+  color: var(--color-text-dark);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.switcher__option:has(.switcher__control:checked),
+.switcher__option[aria-current] {
+  background-color: var(--color-black);
+  color: var(--color-text-light);
+}
+
+/* --- Состояния --------------------------------------------------------- */
+
+.switcher__option:has(.switcher__control:focus-visible),
+.switcher__option:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.switcher__option:has(.switcher__control:disabled),
+.switcher__option[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.switcher:not(.switcher--full) .switcher__list {
+  --switcher-item: 0 1 auto;
+  width: fit-content;
+}
+
+
+
+.switcher__option:hover:not(
+    :has(.switcher__control:is(:checked, :disabled)),
+    [aria-current],
+    [aria-disabled='true']
+  ) {
+  background-color: color-mix(in srgb, var(--color-black) 6%, transparent);
+}
+
+.switcher__option:hover:is(:has(.switcher__control:checked), [aria-current]) {
+  background-color: color-mix(in srgb, var(--color-black) 85%, var(--color-white));
+}
+
+@media (--lg) {
+  .switcher__list {
+    gap: var(--spacing-3);
+    padding: var(--spacing-10);
+    border-radius: var(--radius-30);
+    background-color: var(--color-white);
+  }
+
+  .switcher__option {
+    min-height: 0;
+    padding: var(--spacing-10) var(--spacing-20);
+  }
+
+  .switcher__option:has(.switcher__control:checked),
+  .switcher__option[aria-current] {
+    border-radius: var(--radius-30);
+    color: var(--color-text-light);
+  }
+}
+
+/* --- Узкие кнопки ------------------------------------------------------
+   Вид от разрешения не зависит, поэтому идёт после медиазапроса: иначе
+   десктопные правила перебили бы его при равной специфичности. */
+
+.switcher--compact .switcher__list {
+  gap: var(--spacing-10);
+  width: fit-content;
+  padding: var(--spacing-5);
+  border-radius: var(--radius-20);
+  background-color: var(--color-surface-muted);
+
+  --switcher-item: 0 1 auto;
+}
+
+.switcher--compact .switcher__option {
+  min-height: 0;
+  padding: var(--spacing-5) var(--spacing-10);
+  border-radius: var(--radius-20);
+  font-size: var(--font-size-12);
+  background-color: var(--color-white);
+  color: var(--color-text-dark);
+}
+
+.switcher--compact .switcher__option:has(.switcher__control:checked),
+.switcher--compact .switcher__option[aria-current] {
+  background-color: var(--color-black);
+  color: var(--color-text-light);
+}
+
+.switcher--compact .switcher__option:hover:not(
+    :has(.switcher__control:is(:checked, :disabled)),
+    [aria-current],
+    [aria-disabled='true']
+  ) {
+  background-color: color-mix(in srgb, var(--color-black) 5%, var(--color-white));
+  color: var(--color-text-dark);
+}

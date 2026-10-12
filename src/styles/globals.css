@@ -49,6 +49,13 @@ ol {
   font-style: normal;
 }
 
+:where(fieldset) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0; /* fieldset по умолчанию не даёт содержимому сжиматься */
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -148,12 +155,6 @@ body {
   line-height: var(--line-height-tight);
   letter-spacing: var(--letter-spacing-display);
   text-transform: uppercase;
-}
-
-.icon {
-  width: var(--icon-size);
-  height: var(--icon-size);
-  fill: none;
 }
 
 .visually-hidden {

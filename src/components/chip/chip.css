@@ -1,0 +1,148 @@
+.chip {
+  /* --chip-padding-block: var(--spacing-5);
+  --chip-padding-inline: var(--spacing-10); */
+  --chip-padding-block: 0.09em;
+  --chip-padding-inline: 0.3125em;
+  --chip-font-size: var(--font-size-16);
+  --chip-radius: var(--radius-20);
+  --chip-bg: var(--color-primary);
+  --chip-text: var(--color-text-light);
+  --chip-border: transparent;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--chip-padding-block) var(--chip-padding-inline);
+  border: 1px solid var(--chip-border);
+  border-radius: var(--chip-radius);
+  background-color: var(--chip-bg);
+  font-family: var(--font-base);
+  font-size: var(--chip-font-size);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--chip-text);
+  white-space: nowrap;
+}
+
+/* --- Размеры ----------------------------------------------------------- */
+
+.chip--xs {
+  --chip-font-size: var(--font-size-8);
+  --chip-padding-inline: 0.625em;
+  --chip-padding-block: 0.1875em;
+  --chip-radius: var(--radius-10);
+}
+
+.chip--sm {
+  --chip-font-size: var(--font-size-12);
+  --chip-padding-inline: 0.41em;
+  --chip-padding-block: 0.41em;
+  --chip-radius: var(--radius-12);
+}
+
+.chip--md {
+  --chip-font-size: var(--font-size-10);
+  --chip-padding-inline: 1em;
+  --chip-padding-block: 0.5em;
+  --chip-radius: var(--radius-10);
+}
+
+.chip--lg {
+  --chip-font-size: var(--font-size-20);
+  --chip-radius: var(--radius-20);
+  --chip-padding-inline: 0.5em;
+  --chip-padding-block: 0.5em;
+}
+
+/* --- Цветовые решения --------------------------------------------------- */
+
+.chip--outline {
+  --chip-bg: transparent;
+  --chip-border: var(--color-primary);
+  --chip-text: var(--color-primary);
+
+  font-weight: var(--font-weight-light);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+/* Чип фильтра: белая заливка нужна поверх серой подложки. */
+.chip--bordered {
+  --chip-bg: var(--color-white);
+  --chip-border: var(--color-primary);
+  --chip-text: var(--color-text-dark);
+}
+
+.chip--dark {
+  --chip-bg: var(--color-black);
+  --chip-text: var(--color-text-light);
+}
+
+.chip--dark-inverted {
+  --chip-bg: var(--color-white);
+  --chip-text: var(--color-text-dark);
+}
+
+.chip--muted {
+  --chip-bg: var(--color-surface-muted);
+}
+
+.chip--soft {
+  --chip-bg: var(--color-surface-chip-primary);
+  --chip-text: var(--color-text-dark);
+}
+
+.chip--dark-soft {
+  --chip-bg: var(--color-surface-chip);
+  --chip-text: var(--color-text-dark);
+}
+
+.chip--light {
+  font-weight: var(--font-weight-light);
+}
+
+.chip--bold {
+  font-weight: var(--font-weight-bold);
+}
+
+/* --- Состояния ---------------------------------------------------------- */
+
+.chip--interactive {
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.chip--interactive:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.chip--interactive[aria-pressed='true'] {
+  --chip-bg: var(--color-primary);
+  --chip-border: var(--color-primary);
+  --chip-text: var(--color-text-light);
+}
+
+.chip--solid.chip--interactive:hover {
+  --chip-bg: color-mix(in srgb, var(--color-primary) 85%, var(--color-black));
+}
+
+.chip--dark.chip--interactive:hover {
+  --chip-bg: color-mix(in srgb, var(--color-black) 85%, var(--color-white));
+}
+
+.chip--outline.chip--interactive:hover,
+.chip--bordered.chip--interactive:hover {
+  --chip-bg: color-mix(in srgb, var(--color-primary) 10%, var(--color-white));
+}
+
+.chip--light.chip--interactive:hover,
+.chip--soft.chip--interactive:hover {
+  --chip-bg: color-mix(in srgb, var(--color-primary) 60%, var(--color-white));
+}
+
+.chip--interactive:active {
+  transform: scale(0.98);
+}

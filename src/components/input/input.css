@@ -1,0 +1,212 @@
+.input {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  --input-font-size: clamp(var(--font-size-14), 1.9vw, var(--font-size-24));
+  --input-range-font-size: clamp(var(--font-size-14), 1.9vw, var(--font-size-18));
+  --input-font-size-label: clamp(var(--font-size-14), 1.9vw, var(--font-size-18));
+  --input-font-size-help-text: clamp(var(--font-size-12), 1.9vw, var(--font-size-14));
+}
+
+.input__label {
+  font-size: var(--input-font-size-label);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text-dark);
+}
+
+.input__required {
+  color: var(--color-primary);
+}
+
+/* Обёртка нужна только полям с иконкой, суффиксом или парой От/До:
+   у остального control сам себе коробка. */
+.input__box {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-10);
+  min-height: var(--form-field-min-height);
+  padding: var(--spacing-10);
+  border: 1px solid transparent;
+  border-radius: var(--radius-10);
+  background-color: var(--color-white);
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.input__control {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: var(--form-field-min-height);
+  padding: var(--spacing-10);
+  border: 1px solid transparent;
+  border-radius: var(--radius-10);
+  background-color: var(--color-white);
+  font-family: inherit;
+  font-size: var(--input-font-size);
+  font-weight: var(--font-weight-light);
+  line-height: var(--line-height-tight);
+  color: var(--color-text-dark);
+  transition:
+  background-color 0.2s,
+  border-color 0.2s;
+}
+
+.input--range .input__control {
+  font-size: var(--input-range-font-size);
+}
+
+/* Внутри коробки рамка и фон уже нарисованы на ней. */
+.input__box .input__control {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.input__control::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1; /* Firefox приглушает плейсхолдер своим opacity */
+}
+
+.input__icon {
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+  color: var(--color-text-dark);
+}
+
+.input__suffix {
+  flex-shrink: 0;
+  padding-inline: var(--spacing-5);
+  font-size: var(--input-font-size);
+  font-weight: var(--font-weight-light);
+  color: var(--color-text-dark);
+}
+
+.input__hint {
+  font-size: var(--input-font-size-help-text);
+  color: var(--color-text-subtle);
+}
+
+.input__error {
+  font-size: var(--input-font-size-help-text);
+  color: var(--color-primary);
+}
+
+/* --- Варианты ---------------------------------------------------------- */
+
+.input--search .input__box {
+  border-radius: var(--radius-20);
+  background-color: var(--color-surface-search);
+}
+
+/* В макете у сфокусированного поиска на мобилке радиус падает до 10,
+   а на десктопе остаётся 20 — расхождение макета, держим 20. */
+.input--search .input__box:focus-within {
+  border-color: var(--color-black);
+  background-color: var(--color-white);
+}
+
+.input--filled .input__control,
+.input--filled .input__box {
+  background-color: var(--color-surface-muted);
+}
+
+.input--bordered .input__control,
+.input--bordered .input__box {
+  border-color: var(--color-border-muted);
+}
+
+/* Пара «От / До» в одной рамке: разделитель рисует сама половина. */
+.input--range .input__box {
+  padding: 0;
+  border-color: var(--color-border-muted);
+  overflow: hidden;
+}
+
+.input--range .input__control {
+  padding: var(--spacing-10) var(--spacing-15);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-subtle);
+}
+
+.input--range .input__control:first-child {
+  border-right: 1px solid var(--color-border-subtle);
+}
+
+.input--range .input__control::placeholder {
+  color: var(--color-text-subtle);
+}
+
+/* --- Состояния --------------------------------------------------------- */
+.input__control:hover:not(:disabled, [readonly]),
+.input__box:hover:has(.input__control:not(:disabled, [readonly])) {
+  background-color: var(--color-surface-muted);
+}
+
+
+.input__control:focus-visible,
+.input__box:focus-within {
+  border-color: var(--color-black);
+  outline: none;
+}
+
+.input__control[aria-invalid='true'],
+.input__box:has([aria-invalid='true']) {
+  border-color: var(--color-primary);
+}
+
+.input__control[readonly] {
+  color: var(--color-text-subtle);
+  cursor: default;
+}
+
+.input__control:disabled,
+.input__box:has(:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Хром рисует свои стрелки у number и автозаполнению жёлтый фон. */
+.input__control[type='number'] {
+  appearance: textfield;
+}
+
+.input__control::-webkit-outer-spin-button,
+.input__control::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+@media (--lg) {
+  .input {
+    gap: var(--spacing-10);
+  }
+
+  .input__box,
+  .input__control {
+    padding: var(--spacing-20);
+  }
+
+  .input__box .input__control {
+    padding: 0;
+  }
+
+  .input__icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .input--range .input__box {
+    padding: 0;
+    border-radius: var(--radius-16);
+  }
+
+  .input--range .input__control {
+    padding: var(--spacing-20);
+  }
+}

@@ -1,3 +1,5 @@
+{% from 'components/icon/icon.njk' import icon %}
+{% from 'components/logo/logo.njk' import logo %}
 {# Хедер лежит поверх героя: фон полупрозрачный, текст белый.
    Адрес и телефон — Ростов-на-Дону (макет, фрейм 176:5027). #}
 <header class="header">
@@ -11,12 +13,12 @@
         <a class="header__phone" href="tel:+78632094631">+7 (863) 209-46-31</a>
       </div>
 
-      <a class="header__brand" href="/">Комфорт Авто</a>
+      <a class="header__brand" href="/">
+        {{ logo() }}
+      </a>
 
       <div class="header__search">
-        <svg class="icon" aria-hidden="true">
-          <use href="/assets/icons/sprite.svg#icon-search"></use>
-        </svg>
+        {{ icon('search') }}
         <span>Поиск</span>
       </div>
     </div>

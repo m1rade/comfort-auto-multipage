@@ -1,0 +1,142 @@
+.checkbox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-5);
+}
+
+.checkbox__shell {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-10);
+  cursor: pointer;
+}
+
+.checkbox__box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-4);
+  background-color: var(--color-white);
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.checkbox__icon {
+  --icon-size: 14px;
+
+  color: var(--color-white);
+  opacity: 0;
+  stroke-width: 3;
+}
+
+.checkbox__label {
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-light);
+  line-height: var(--line-height-tight);
+  color: var(--color-text-dark);
+}
+
+.checkbox__error {
+  font-size: var(--font-size-12);
+  color: var(--color-primary);
+}
+
+.checkbox--sm .checkbox__box {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-2);
+}
+
+.checkbox--sm .checkbox__icon {
+  --icon-size: 10px;
+}
+
+.checkbox--sm .checkbox__label {
+  font-size: var(--font-size-8);
+}
+
+.checkbox--filter .checkbox__shell {
+  gap: var(--spacing-16);
+}
+
+.checkbox--filter .checkbox__box {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-10);
+}
+
+.checkbox--filter .checkbox__icon {
+  --icon-size: 20px;
+}
+
+.checkbox--filter .checkbox__label {
+  font-size: var(--font-size-18);
+}
+
+.checkbox__control:checked + .checkbox__box,
+.checkbox__control:indeterminate + .checkbox__box {
+  background-color: var(--color-primary);
+}
+
+.checkbox__control:checked + .checkbox__box .checkbox__icon {
+  opacity: 1;
+}
+
+/* Промежуточное состояние в макете не нарисовано: показываем ту же
+   галочку полупрозрачной, чтобы отличалась от обоих основных. */
+.checkbox__control:indeterminate + .checkbox__box .checkbox__icon {
+  opacity: 0.5;
+}
+
+.checkbox__control:focus-visible + .checkbox__box {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.checkbox__control[aria-invalid='true'] + .checkbox__box {
+  border-width: 2px;
+}
+
+.checkbox__control:disabled + .checkbox__box {
+  border-color: var(--color-border-muted);
+}
+
+.checkbox__control:disabled ~ .checkbox__label {
+  color: var(--color-border-muted);
+}
+
+.checkbox:has(.checkbox__control:disabled) .checkbox__shell {
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  .checkbox__shell:hover .checkbox__control:not(:disabled, :checked) + .checkbox__box {
+    background-color: color-mix(in srgb, var(--color-primary) 8%, var(--color-white));
+  }
+}
+
+@media (--lg) {
+  .checkbox__box {
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-8);
+  }
+
+  .checkbox__icon {
+    --icon-size: 22px;
+  }
+
+  .checkbox__label,
+  .checkbox__error {
+    font-size: var(--font-size-14);
+  }
+
+  .checkbox--sm .checkbox__label {
+    font-size: var(--font-size-12);
+  }
+}
