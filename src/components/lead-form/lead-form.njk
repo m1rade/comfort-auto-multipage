@@ -6,6 +6,9 @@
 {% from 'components/switcher/switcher.njk' import switcher %}
 {% from 'components/range/range.njk' import range %}
 {% from 'components/chip/chip.njk' import chip %}
+{% from 'components/favorite/favorite.njk' import favorite %}
+{% from 'components/toggle/toggle.njk' import toggle %}
+{% from 'components/link/link.njk' import link %}
 
 {# Форма заявки. Повторяется почти на каждой странице, меняются только
    заголовок и подзаголовок — поэтому они параметры, а не текст в разметке. #}
@@ -17,6 +20,16 @@
     </p>
 
     <div class="lead-form__fields">
+
+      {{ favorite(size='xs') }}
+      {{ favorite(size='sm') }}
+      {{ favorite(size='md') }}
+      {{ favorite(id=none, added=true) }}
+
+      {{ toggle() }}
+
+      {{ link('#', 'Автомобили') }}
+
       {{ input(
         name="name",
         label="Имя",

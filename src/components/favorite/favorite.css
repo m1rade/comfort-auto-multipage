@@ -1,0 +1,50 @@
+.favorite {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: fit-content;
+  border-radius: 60px;
+
+  min-height: unset;
+  border: none;
+  gap: 0;
+
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+.favorite__icon {
+  width: 62%;
+  height: 61%;
+}
+
+/* Состояния */
+.favorite--default,
+.favorite--added:hover,
+.favorite--added:focus-visible {
+  color: var(--color-primary);
+  background-color: var(--color-white);
+}
+
+.favorite--added,
+.favorite:not(.favorite--added):hover,
+.favorite:not(.favorite--added):focus-visible {
+  color: var(--color-white);
+  background-color: var(--color-primary);
+}
+
+/* Размеры */
+.favorite--xs {
+  height: 39px;
+  width: 39px;
+}
+
+.favorite--sm {
+  height: 41px;
+  width: 40px;
+}
+
+.favorite--md {
+  height: 58px;
+  width: 58px;
+}

@@ -1,0 +1,55 @@
+.toggle__shell {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-10);
+  cursor: pointer;
+}
+
+.toggle__track {
+  position: relative;
+  flex-shrink: 0;
+  width: 54px;
+  height: 27px;
+  border-radius: var(--radius-30);
+  background-color: var(--color-surface-chip);
+  transition: background-color 0.2s ease-in-out;
+}
+
+.toggle__thumb {
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 100px;
+  background-color: var(--color-white);
+  box-shadow: 0 0 4px var(--color-border-muted);
+  translate: 0 -50%;
+  transition: translate 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.toggle__control:checked + .toggle__track {
+  background-color: var(--color-primary);
+}
+
+/* Ход бегунка: ширина дорожки минус бегунок и отступы по краям. */
+.toggle__control:checked + .toggle__track .toggle__thumb {
+  translate: 26px -50%;
+  box-shadow: 0 0 0 inset transparent;
+}
+
+.toggle__control:focus-visible + .toggle__track {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.toggle__shell:has(.toggle__control:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.toggle__label {
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-light);
+  line-height: var(--line-height-tight);
+}

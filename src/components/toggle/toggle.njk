@@ -1,0 +1,23 @@
+{% macro toggle(name, label, value="", checked=false, disabled=false, labelHidden=true,
+                id=none, class="", attrs="") %}
+
+  {%- set fieldId = id or ("toggle-" ~ name) -%}
+
+  <div class="toggle{% if class %} {{ class }}{% endif %}">
+    {#- Подпись оборачивает поле: клик по тексту переключает тумблер,
+        и связь label↔input не зависит от совпадения id. -#}
+    <label class="toggle__shell" for="{{ fieldId }}">
+      <input class="toggle__control visually-hidden"
+             id="{{ fieldId }}"
+             name="{{ name }}"
+             type="checkbox"
+             role="switch"
+             {% if value %}value="{{ value }}"{% endif %}
+             {% if checked %}checked{% endif %}
+             {% if disabled %}disabled{% endif %}
+             {{ attrs | safe }} />
+      <span class="toggle__track"><span class="toggle__thumb"></span></span>
+      <span class="toggle__label{% if labelHidden %} visually-hidden{% endif %}">{{ label | safe }}</span>
+    </label>
+  </div>
+{% endmacro %}
