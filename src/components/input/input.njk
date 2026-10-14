@@ -14,9 +14,11 @@
   {%- set boxed = icon or suffix -%}
 
   <div class="input{% if variant %} input--{{ variant }}{% endif %}{% if class %} {{ class }}{% endif %}">
-    <label class="input__label{% if hideLabel %} visually-hidden{% endif %}" for="{{ fieldId }}">
-      {{ label }}{% if required %}<span class="input__required" aria-hidden="true"> *</span>{% endif %}
-    </label>
+    {%- if label -%}
+      <label class="input__label{% if hideLabel %} visually-hidden{% endif %}" for="{{ fieldId }}">
+        {{ label }}{% if required %}<span class="input__required" aria-hidden="true"> *</span>{% endif %}
+      </label>
+    {%- endif -%}
 
     {%- if boxed %}<div class="input__box">{% endif -%}
 

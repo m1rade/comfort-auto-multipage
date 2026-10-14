@@ -1,17 +1,18 @@
 {% from 'components/icon/icon.njk' import icon as iconSvg %}
 {% from 'components/link/link.njk' import link %}
 
-{% macro button(text="", href=none, type="button", variant="primary", size="md",
-                icon=none, label=none, block=false, disabled=false,
+{% macro button(text="", href=none, type="button", variant="primary", bold=true,
+                icon=none, iconViewBox=none, label=none, block=false, disabled=false,
                 external=false, class="", attrs="") %}
 
-  {%- set cls = "button button--" ~ variant ~ " button--" ~ size -%}
+  {%- set cls = "button button--" ~ variant -%}
   {%- if icon %}{% set cls = cls ~ " button--with-icon" %}{% endif -%}
   {%- if block %}{% set cls = cls ~ " button--block" %}{% endif -%}
+  {%- if bold === false %}{% set cls = cls ~ " button--light-font" %}{% endif -%}
   {%- if class %}{% set cls = cls ~ " " ~ class %}{% endif -%}
 
   {%- if href -%}
-    {{ link(href=href, cls=cls, disabled=disabled, external=external, icon=icon, label=label, attrs=attrs, text=text) }}
+    {{ link(href=href, class=cls, disabled=disabled, external=external, icon=icon, iconViewBox=iconViewBox, label=label, attrs=attrs, text=text) }}
   {%- else -%}
     <button class="{{ cls }}"
             type="{{ type }}"
@@ -19,7 +20,7 @@
             {% if label %}aria-label="{{ label }}"{% endif %}
             {{ attrs | safe }}>
       {{ text }}
-      {%- if icon %}{{ iconSvg(icon, class='button__icon') }}{% endif -%}
+      {%- if icon %}{{ iconSvg(icon, class='button__icon', viewBox=iconViewBox) }}{% endif -%}
     </button>
   {%- endif -%}
 {% endmacro %}

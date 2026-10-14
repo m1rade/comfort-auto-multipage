@@ -7,7 +7,7 @@
   {% if class %}{% set cls = cls ~ " " ~ class %}{% endif %}
 
   <button {% if id %}id="{{ id }}" {% endif %} class="{{ cls }}" type="button" {{ attrs | safe }}>
-    {{ icon('heart', 'Heart icon', 'favorite__icon') }}
+    {{ icon(name="heart", label="Heart icon", class="favorite__icon") }}
   </button>
 
 {% endmacro %}

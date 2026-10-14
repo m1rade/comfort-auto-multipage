@@ -1,7 +1,7 @@
 {% from 'components/icon/icon.njk' import icon as iconSvg %}
 
 {% macro link(href, text="", external=false, label=none, disabled=false, icon=none,
-                id=none, class="", attrs="") %}
+                iconViewBox=none, id=none, class="", attrs="") %}
 
 {%- set cls = "link" -%}
 {%- if class %}{% set cls = cls ~ " " ~ class %}{% endif -%}
@@ -11,7 +11,7 @@
   {% endif %} {% if external and not disabled %}target="_blank" rel="noopener noreferrer" {% endif %}
   {% if label %}aria-label="{{ label }}" {% endif %} {{ attrs | safe }}>
   {{ text }}
-  {%- if icon %}{{ iconSvg(icon, class='link__icon') }}{% endif -%}
+  {%- if icon %}{{ iconSvg(icon, viewBox=iconViewBox, class='link__icon') }}{% endif -%}
   {%- if external and not disabled %}<span class="visually-hidden">(откроется в новой вкладке)</span>{% endif -%}
 </a>
 {% endmacro %}

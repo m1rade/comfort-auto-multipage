@@ -10,10 +10,10 @@
   &::after {
     content: "";
     position: absolute;
-    bottom: -1px;
+    bottom: 0.1em;
     left: 0;
     width: 100%;
-    height: 1px;
+    height: 2px;
     background-color: currentColor;
     transform: scaleX(0);
     transform-origin: left;
@@ -25,16 +25,18 @@
     outline-offset: 2px;
   }
 
-  &:hover::after,
-  &:focus-visible::after {
+  &[aria-disabled="true"]::after {
+    content: none;
+  }
+}
+
+@media (hover:hover) {
+  .link:hover::after,
+  .link:focus-visible::after {
     transform: scaleX(1);
   }
 
-  &:not(:hover, :focus-visible)::after {
+  .link:not(:hover, :focus-visible)::after {
     transform-origin: right;
-  }
-
-  &[aria-disabled="true"]::after {
-    content: none;
   }
 }

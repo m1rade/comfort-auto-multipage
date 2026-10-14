@@ -4,6 +4,8 @@
   justify-content: center;
   gap: var(--spacing-10);
   min-height: var(--form-field-min-height);
+  padding: clamp(0.625rem, 1.04vw, 1.25rem) clamp(1.25rem, 1.56vw, 1.875rem); /* 10 → 20, 20 → 30 */
+  font-size: clamp(var(--font-size-12), 0.559rem + 0.784vw, var(--font-size-24)); /* 12 → 24 */
   border: 1px solid transparent;
   border-radius: var(--radius-20);
   font-family: inherit;
@@ -18,30 +20,14 @@
     box-shadow 0.2s;
 }
 
-.button--sm {
-  padding: var(--spacing-10) var(--spacing-20);
-  font-size: var(--font-size-18);
-  font-weight: var(--font-weight-light);
-}
-
-.button--md {
-  padding: var(--spacing-15) var(--spacing-20);
-  font-size: var(--font-size-24);
-}
-
-.button--lg {
-  padding: var(--spacing-20) var(--spacing-30);
-  font-size: var(--font-size-26);
-}
-
 .button--primary {
   background-color: var(--color-primary);
-  color: var(--color-text-inverse);
+  color: var(--color-text-light);
 }
 
 .button--dark {
   background-color: var(--color-black);
-  color: var(--color-text-inverse);
+  color: var(--color-text-light);
 }
 
 .button--light {
@@ -60,13 +46,17 @@
   font-weight: var(--font-weight-light);
 }
 
+.button--light-font {
+  font-weight: var(--font-weight-light);
+}
+
 /* Единственный экземпляр в макете, поэтому радиус и кегль
    не из общей шкалы. */
 .button--glow {
   padding: var(--spacing-20);
   border-radius: var(--radius-10);
   background-color: var(--color-primary);
-  color: var(--color-text-inverse);
+  color: var(--color-text-light);
   font-size: var(--font-size-20);
   box-shadow: var(--shadow-glow);
 }

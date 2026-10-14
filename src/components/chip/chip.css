@@ -1,6 +1,4 @@
 .chip {
-  /* --chip-padding-block: var(--spacing-5);
-  --chip-padding-inline: var(--spacing-10); */
   --chip-padding-block: 0.09em;
   --chip-padding-inline: 0.3125em;
   --chip-font-size: var(--font-size-16);
@@ -35,7 +33,7 @@
 
 .chip--sm {
   --chip-font-size: var(--font-size-12);
-  --chip-padding-inline: 0.41em;
+  --chip-padding-inline: 0.51em;
   --chip-padding-block: 0.41em;
   --chip-radius: var(--radius-12);
 }
@@ -135,12 +133,14 @@
 
 .chip--outline.chip--interactive:hover,
 .chip--bordered.chip--interactive:hover {
-  --chip-bg: color-mix(in srgb, var(--color-primary) 10%, var(--color-white));
+  --chip-bg: var(--color-primary);
+  color: var(--color-text-light);
 }
 
 .chip--light.chip--interactive:hover,
 .chip--soft.chip--interactive:hover {
-  --chip-bg: color-mix(in srgb, var(--color-primary) 60%, var(--color-white));
+  --chip-bg: var(--color-primary);
+  color: var(--color-text-light);
 }
 
 .chip--interactive:active {

@@ -1,0 +1,14 @@
+{# controls — id контейнера меню; он же цель для .expand в globals.css. #}
+{% macro burger(controls="main-nav", label="Меню", expanded=false, id=none, class="", attrs="") %}
+<button class="burger{% if class %} {{ class }}{% endif %}"
+        {% if id %}id="{{ id }}" {% endif %}
+        type="button"
+        aria-expanded="{{ 'true' if expanded else 'false' }}"
+        aria-controls="{{ controls }}"
+        aria-label="{{ label }}"
+        {{ attrs | safe }}>
+  <span class="burger__line"></span>
+  <span class="burger__line"></span>
+  <span class="burger__line"></span>
+</button>
+{% endmacro %}

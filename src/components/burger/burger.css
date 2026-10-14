@@ -1,0 +1,60 @@
+.burger {
+  --burger-width: max(clamp(1.3125rem, 2.12vw, 2.552rem), var(--header-icon-size, 18px)); /* 21 → 41 */
+  --burger-height: calc(var(--burger-width) * 13 / 21);
+  --burger-line: calc(var(--burger-height) / 13);
+  /* Разлёт крайних полосок от центра: половина высоты минус половина полоски. */
+  --burger-shift: calc((var(--burger-height) - var(--burger-line)) / 2);
+
+  position: relative;
+  flex-shrink: 0;
+  width: var(--burger-width);
+  height: var(--burger-height);
+}
+
+/* Все три полоски висят на одном центре, а в закрытом виде крайние
+   разводятся сдвигом. Так в крестике они сходятся точно, без зависимости
+   от того, как округлятся дробные высоты и просветы. */
+.burger__line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: var(--burger-line);
+  background-color: currentcolor;
+  transform: translateY(-50%);
+  transition:
+    transform 0.25s ease,
+    opacity 0.2s ease;
+}
+
+.burger__line:nth-child(1) {
+  transform: translateY(-50%) translateY(calc(-1 * var(--burger-shift)));
+}
+
+.burger__line:nth-child(3) {
+  transform: translateY(-50%) translateY(var(--burger-shift));
+}
+
+.burger[aria-expanded='true'] .burger__line:nth-child(1) {
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.burger[aria-expanded='true'] .burger__line:nth-child(2) {
+  opacity: 0;
+}
+
+.burger[aria-expanded='true'] .burger__line:nth-child(3) {
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+.burger:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+  border-radius: var(--radius-8);
+}
+
+@media (--2xl) {
+  .burger {
+    display: none;
+  }
+}

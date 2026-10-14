@@ -7,6 +7,7 @@
   --input-range-font-size: clamp(var(--font-size-14), 1.9vw, var(--font-size-18));
   --input-font-size-label: clamp(var(--font-size-14), 1.9vw, var(--font-size-18));
   --input-font-size-help-text: clamp(var(--font-size-12), 1.9vw, var(--font-size-14));
+  --input-icon-size: clamp(0.8125rem, 1.736vw, 2rem); /* 13 → 32 */
 }
 
 .input__label {
@@ -39,7 +40,7 @@
 .input__control {
   flex: 1 1 auto;
   min-width: 0;
-  min-height: var(--form-field-min-height);
+  min-height: 100%;
   padding: var(--spacing-10);
   border: 1px solid transparent;
   border-radius: var(--radius-10);
@@ -60,7 +61,6 @@
 
 /* Внутри коробки рамка и фон уже нарисованы на ней. */
 .input__box .input__control {
-  min-height: 0;
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -68,14 +68,16 @@
 }
 
 .input__control::placeholder {
+  font-size: inherit;
+  line-height: inherit;
   color: var(--color-text-muted);
   opacity: 1; /* Firefox приглушает плейсхолдер своим opacity */
 }
 
 .input__icon {
   flex-shrink: 0;
-  width: 13px;
-  height: 13px;
+  width: var(--input-icon-size);
+  height: var(--input-icon-size);
   color: var(--color-text-dark);
 }
 
@@ -182,7 +184,7 @@
   margin: 0;
 }
 
-@media (--lg) {
+@media (--2xl) {
   .input {
     gap: var(--spacing-10);
   }
@@ -194,11 +196,6 @@
 
   .input__box .input__control {
     padding: 0;
-  }
-
-  .input__icon {
-    width: 35px;
-    height: 35px;
   }
 
   .input--range .input__box {

@@ -1,11 +1,13 @@
-{% macro icon(name, label=none, class="") %}
-  {#- Без label иконка декоративная: смысл несёт соседний текст, и
+{% macro icon(name, label=none, viewBox=none, class="", attrs="") %}
+{#- Без label иконка декоративная: смысл несёт соседний текст, и
       скринридеру её читать незачем. С label становится самостоятельным
       изображением — так у кнопок без надписи появляется имя.
+      viewBox нужен непропорциональным иконкам: он задаёт svg соотношение
+      сторон, и высота считается от ширины, а не равна ей.
       focusable="false" — иначе svg попадает в таб-порядок в IE/Edge. -#}
-  <svg class="icon{% if class %} {{ class }}{% endif %}"
-       {% if label %}role="img" aria-label="{{ label }}"{% else %}aria-hidden="true"{% endif %}
-       focusable="false">
-    <use href="/assets/icons/sprite.svg#icon-{{ name }}"></use>
-  </svg>
+<svg class="icon{% if class %} {{ class }}{% endif %}" {% if viewBox %}viewBox="{{ viewBox }}" {% endif %}
+  {% if label %}role="img" aria-label="{{ label }}" {% else %}aria-hidden="true" {% endif %} focusable="false"
+  {{ attrs | safe }}>
+  <use href="/assets/icons/sprite.svg#icon-{{ name }}"></use>
+</svg>
 {% endmacro %}

@@ -56,6 +56,11 @@ ol {
   min-inline-size: 0; /* fieldset по умолчанию не даёт содержимому сжиматься */
 }
 
+*:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -128,7 +133,8 @@ body {
   font-weight: var(--font-weight-light);
   line-height: var(--line-height-tight);
   color: var(--color-text-dark);
-  background-color: var(--color-surface);
+  /* background-color: var(--color-surface); */
+  background-color: rgb(183, 149, 86);
 }
 
 /* --- Контейнер --------------------------------------------------------- */
@@ -156,6 +162,31 @@ body {
   letter-spacing: var(--letter-spacing-display);
   text-transform: uppercase;
 }
+
+/* Анимация раскрытия Внутри .expand обязателен один элемент-обёртка —
+   именно он прячет содержимое за overflow.
+   Открытое состояние — класс .is-open, его ставит скрипт. */
+.expand {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease-in-out;
+}
+
+.expand > * {
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0.3s;
+}
+
+.expand.is-open {
+  grid-template-rows: 1fr;
+}
+
+.expand.is-open > * {
+  visibility: visible;
+}
+/* ========== */
 
 .visually-hidden {
   position: absolute;

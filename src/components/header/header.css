@@ -1,57 +1,566 @@
-/* Хедер. Лежит поверх героя, поэтому фон полупрозрачный, а не белый,
-   и текст белый — на странице без героя он будет невидим, это ожидаемо. */
-
-.header {
-  position: relative;
+.header__container {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 1;
-  min-height: var(--header-height);
-  background-color: var(--color-header-bg);
-  border-bottom: 1px solid var(--color-surface);
-  color: var(--color-text-inverse);
+  transition: translate 0.3s ease-in-out;
+}
+
+/* Прячется при скролле вниз, возвращается при скролле вверх — класс ставит
+   header.js. */
+.header__container.is-hidden {
+  translate: 0 -100%;
+}
+
+/* Все размеры тянутся между мобилкой (390) и десктопом (1920): нижняя
+   граница — текущий мобильный размер, верхняя — значение из макета. */
+.header {
+  --header-gutter: clamp(var(--font-size-20), 3.13vw, var(--font-size-60)); /* 20 → 60 px */
+  --header-icon-size: clamp(1.125rem, 1.82vw, 2.1875rem); /* 18 → 35 px */
+  --header-blur: 3px;
+
+  max-height: var(--header-height);
+  background-color: var(--header-surface, var(--color-header-bg));
+  backdrop-filter: blur(var(--header-blur));
+  -webkit-backdrop-filter: blur(var(--header-blur));
+  color: var(--header-ink, var(--color-text-light));
+
+  transition: background-color 230ms ease-in, color 230ms ease-in;
 }
 
 .header__top {
+  padding: clamp(0.625rem, 1.56vw, 1.875rem) var(--header-gutter); /* 10 → 30 px */
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--spacing-20);
+  border-bottom: 1px solid var(--color-header-border);
+
+  transition: border 150ms ease-in-out;
+}
+
+/* Инвертируем цвет хэдера */
+.header--inverted,
+.header__container:has(.expand.is-open) > .header {
+  --header-ink: var(--color-text-dark);
+  --header-surface: var(--color-surface);
+  --color-header-border: var(--color-black);
+  --header-logo-gradient: linear-gradient(180deg, var(--color-black) 0%, var(--color-text-muted) 100%);
+  --header-logo-fill: transparent;
+}
+
+@media (--lg) {
+  .header__container {
+    --color-header-border: var(--color-black);
+  }
+  @media (hover: hover) {
+    .header:hover {
+      --header-ink: var(--color-text-dark);
+      --header-surface: var(--color-surface);
+      --header-logo-gradient: linear-gradient(180deg, var(--color-black) 0%, var(--color-text-muted) 100%);
+      --header-logo-fill: transparent;
+    }
+  }
+}
+/* ============= */
+
+
+/* Адрес и телефон строкой — только на десктопе, на мобилке они в дровере. */
+.header__info {
+  display: none;
+  align-items: center;
+  gap: clamp(1.25rem, 2.08vw, 2.5rem); /* 20 → 40 */
+  font-size: clamp(var(--font-size-16), 0.936rem + 0.261vw, var(--font-size-20)); /* 16 → 20 */
+  line-height: var(--line-height-tight);
+}
+
+.header__info .header__phone {
+  font-size: clamp(var(--font-size-20), 1.186rem + 0.261vw, var(--font-size-24)); /* 20 → 24 */
+  text-decoration: underline;
+}
+
+/* Логотип и иконки идут одной группой: на мобилке она занимает всю строку,
+   на десктопе прижата к правому краю. */
+.header__right {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-20);
+}
+
+/* Логотип следует за цветом шапки: в обычном виде белый, в инверсии —
+   тёмный градиент. Классы --light/--gradient-dark тут уже не нужны. */
+.header__brand .brand-logo {
+  background-image: var(--header-logo-gradient, none);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: var(--header-logo-fill, currentcolor);
+  color: var(--header-ink, var(--color-text-light));
+
+  font-size: clamp(var(--font-size-14), 0.588rem + 1.176vw, var(--font-size-32)); /* 14 → 32 */
+}
+
+.header,
+.search {
+  position: relative;
+  z-index: 0;
+}
+
+.header > .expand,
+.search > .expand {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+}
+
+.header {
+  z-index: 1;
+}
+
+.header-drawer {
+  border-radius:  0 0 var(--radius-10) var(--radius-10);
+  background-color: var(--color-white);
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-15);
+}
+
+.header__link {
+  &:hover,
+  &:focus-visible
+  &:active {
+    color: var(--color-primary);
+  }
 }
 
 .header__contacts {
   display: flex;
-  align-items: center;
-  gap: var(--spacing-40);
+  flex-direction: column;
+  gap: var(--spacing-10);
+  border-radius: var(--radius-10);
+  border: 0.5px solid var(--color-surface-chip);
+  background: var(--color-surface-search);
+  color: var(--color-text-dark);
+  padding: var(--spacing-10);
+  margin: var(--spacing-10) var(--spacing-20) var(--spacing-20);
 }
 
-.header__phone {
-  font-size: var(--font-size-24);
+.contacts__icon {
+  --icon-size: clamp(0.8125rem, 1.15vw, 1.375rem); /* 13 → 22 */
+
+  color: var(--color-primary);
+}
+
+.contacts__link {
+  font-size: clamp(var(--font-size-12), 0.559rem + 0.784vw, var(--font-size-24)); /* 12 → 24 */
+  line-height: var(--line-height-tight);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-10);
   text-decoration: underline;
 }
 
-.header__brand {
-  font-family: var(--font-brand);
-  font-size: var(--font-size-32);
-  font-weight: var(--font-weight-bold);
+.header__cart {
+  display: none;
 }
 
-.header__search {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-20);
-  width: 303px;
-  padding: var(--spacing-10);
-  border-radius: var(--radius-20);
-  background-color: var(--color-surface-search);
-  color: var(--color-text-muted);
-  font-size: var(--font-size-24);
+/* Сжимаются не сами svg (у .icon уже flex-shrink: 0), а ссылки-обёртки:
+   на узких экранах flex режет их по ширине вместе с иконкой внутри. */
+.header__actions > * {
+  flex-shrink: 0;
 }
 
-.header__search .icon {
-  --icon-size: 35px;
+.header__icon {
+  --icon-size: var(--header-icon-size);
+
+  flex-shrink: 0;
+}
+
+/* Корзина уже остальных иконок: 27 против 35 в макете. */
+.header__cart .header__icon {
+  --icon-size: clamp(1.125rem, 1.41vw, 1.6875rem);
 }
 
 .header__nav {
+  width: 100%;
   display: flex;
   align-items: center;
   gap: var(--nav-gap);
-  font-size: var(--font-size-24);
+}
+
+.nav__list {
+  width: 100%;
+  font-size: clamp(var(--font-size-16), 0.873rem + 0.523vw, var(--font-size-24)); /* 16 → 24 */
+  line-height: var(--line-height-loose);
+  color: inherit;
+  margin: 0 var(--spacing-20) var(--spacing-10);
+}
+
+.nav__item {
+  position: relative;
+  border-bottom: 1px solid var(--color-surface-search);
+  padding: var(--spacing-5) 0;
+}
+
+.nav__item > .link {
+  position: static;
+  width: 100%;
+}
+
+.nav__item .link__icon {
+  --icon-size: 20px;
+
+  position: absolute;
+  top: 50%;
+  right: 0;
+  translate: 0 -50%;
+  opacity: 0;
+  transition: opacity 150ms ease-in;
+}
+
+.nav__item:is(:hover, :focus-within, :active) .link__icon {
+  opacity: 1;
+}
+
+/* Сбрасываем стили подчёркивания в мобилке */
+.expand.is-open .nav__item > a::after,
+.header__actions a::after,
+a.header__phone::after {
+  position: initial;
+}
+
+/* Блок поиска */
+.header__search {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-10);
+  width: 100%;
+  padding: var(--spacing-10) var(--spacing-20);
+  background-color: transparent;
+  transition: background-color 230ms ease-in-out;
+}
+
+.header__search--close-icon {
+  --icon-size: clamp(1.125rem, 1.45vw, 1.75rem);
+  display: none;
+}
+
+.header__search--input {
+  --input-font-size: clamp(var(--font-size-12), 1.5vw, var(--font-size-14));
+  display: inline-flex;
+  width: 100%;
+}
+
+.header__search--input .input__box {
+  min-height: unset;
+  height: 34px;
+  width: 100%;
+  gap: var(--spacing-20);
+  padding: 0 var(--spacing-10);
+  border-radius: var(--radius-20);
+
+  transition: border-radius 150ms cubic-bezier(0.37, 0, 0.63, 1);
+
+  &:focus-within {
+    border-radius: var(--radius-10);
+  }
+}
+
+/* Одна из двух кнопок поиска всегда скрыта: в строке шапки она появляется
+   только на десктопе, полосой под шапкой — только на мобилке. */
+.header__search--btn {
+  display: none;
+}
+
+/* Полоса и панель — соседи, панель идёт следом. Поэтому условие вешается на
+   саму полосу: :has(+ …) смотрит на следующий за ней элемент. */
+.header__search--bar:has(+ .expand.is-open) {
+  background-color: var(--color-surface);
+}
+/* ====== */
+
+/* Секция поиска */
+.search__container {
+  padding: clamp(0rem, 1.307vw - 0.319rem, 1.25rem)
+           clamp(1.25rem, 3.13vw, 3.75rem)
+           clamp(1.25rem, 3.13vw, 3.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-20);
+}
+
+.search__left,
+.search__right {
+  flex: 1 1 50%;
+}
+
+.search__block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-5);
+}
+
+.search__block-input {
+  display: none;
+  gap: var(--spacing-10);
+  margin-bottom: var(--spacing-10);
+}
+
+.block-input__container {
+  display: flex;
+  gap: var(--spacing-20);
+
+  & > * {
+    flex: 1 0 auto;
+  }
+
+  & button {
+    padding: 14px var(--spacing-10);
+  }
+}
+
+.search__title {
+  font-size: clamp(var(--font-size-16), 0.873rem + 0.523vw, var(--font-size-24)); /* 16 → 24 */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-snug);
+  letter-spacing: -0.04em;
+}
+
+.hints__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-10);
+}
+
+.search__input .input__box {
+  gap: var(--spacing-20);
+  padding: 10.5px;
+  border-radius: var(--radius-20);
+}
+
+.search__tags {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-10);
+  flex-wrap: wrap;
+  margin-bottom: var(--spacing-20);
+}
+
+.search__tag {
+  --chip-font-size: clamp(var(--font-size-12), 0.623rem + 0.523vw, var(--font-size-20));
+}
+
+
+.hint__item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  font-size: clamp(var(--font-size-12), 0.559rem + 0.784vw, var(--font-size-24));
+  line-height: var(--line-height-snug);
+  letter-spacing: -0.04em;
+
+  & .icon {
+    --icon-size: clamp(0.875rem, 1.25vw, 1.5rem); /* 14 → 24 */
+  }
+}
+
+@media (--sm) {
+  .header__search--bar .header__search--input {
+      width: 50%
+    }
+  }
+
+@media (--lg) {
+  .header__top {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    border: none;
+  }
+
+  .header__brand {
+    grid-column: 1;
+  }
+
+  .header__right {
+    grid-column: 2;
+    justify-self: end;
+  }
+
+  .expand.is-open {
+    border-top: 1px solid var(--color-header-border);
+  }
+
+  .header__search--bar {
+    display: none;
+  }
+
+  .header__search--inline {
+    display: flex;
+    padding: 0;
+    background: unset;
+    width: fit-content;
+  }
+  
+  .header__search--btn {
+    width: clamp(12rem, 15.78vw, 18.9375rem); /* 192 → 303 */
+    min-height: clamp(2.375rem, 1.161rem + 1.897vw, 3.4375rem); /* 38 → 55 */
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-20);
+    color: var(--color-text-dark);
+    background-color: var(--color-surface-search);
+    padding: var(--spacing-10);
+    border-radius: var(--radius-20);
+    
+    font-size: clamp(var(--font-size-18), 0.696rem + 0.67vw, var(--font-size-24)); /* 18 → 24 */
+    line-height: var(--line-height-tight);
+
+    transition: background-color 150ms ease-in-out, width 0.2s ease-in-out;;
+
+    & > .icon:first-child {
+      --icon-size: clamp(1.625rem, 0.982rem + 1.004vw, 2.1875rem); /* 26 → 35 */
+    }
+
+    & > span {
+      color: var(--color-text-muted);
+    }
+  }
+
+  .header__container:has(.search .expand.is-open) {
+    & .header__search--btn {
+      width: fit-content;
+      background-color: transparent;
+
+      & > .icon:first-child,
+      & > span {
+        display: none;
+      }
+    }
+
+    & .header__search--close-icon {
+      display: block;
+
+      &:hover,
+      &:focus-visible {
+        color: var(--color-text-subtle);
+      }
+    }
+  }
+
+  .search__container {
+    flex-direction: row;
+  }
+
+  .search__block-input {
+    display: flex;
+  }
+
+  .block-input__container {
+    max-height: 44px;
+  }
+
+  .search__tag {
+    --chip-radius: var(--radius-20);
+  }
+}
+
+@media (--2xl) {
+  /* Появляются контакты, колонок становится три. Боковые равны по ширине,
+     поэтому логотип в средней стоит ровно по центру строки. */
+  .header__top {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .header__info {
+    display: flex;
+    grid-column: 1;
+  }
+
+  .header__brand {
+    grid-column: 2;
+  }
+
+  .header__right {
+    grid-column: 3;
+    flex: 0 1 auto;
+    gap: var(--spacing-20);
+  }
+
+  .header__actions {
+    gap: var(--spacing-20);
+  }
+
+  .header__actions .header__phone--icon {
+    order: 3;
+  }
+
+  .header__cart {
+    display: inline-flex;
+  }
+
+  /* Меню всегда раскрыто, поэтому .expand отключается целиком. Строка
+     навигации — часть шапки, значит и место в потоке занимает. */
+  .header > .expand {
+    position: static;
+    grid-template-rows: 1fr;
+  }
+
+  .header .expand > * {
+    overflow: visible;
+    visibility: visible;
+  }
+
+  .header .header-drawer {
+    background: none;
+    border-radius: 0;
+  }
+
+  .header .header__contacts {
+    display: none;
+  }
+
+  .nav__list {
+    display: flex;
+    justify-content: center;
+    gap: var(--nav-gap);
+    margin: 0;
+    padding: 0 var(--header-gutter) clamp(0.625rem, 0.94vw, 1rem);
+  }
+
+  .nav__item {
+    border-bottom: none;
+    padding: 0;
+  }
+
+  .nav__item > .link {
+    width: auto;
+  }
+
+  /* Стрелка — приём мобильного меню: в строке она сбивает ритм. */
+  .nav__item .link__icon {
+    display: none;
+  }
+
+  .block-input__container {
+    max-height: unset;
+  }
+
+  .search__block {
+    gap: var(--spacing-10);
+  }
+
+  .hints__list {
+    margin-left: 2.375rem;
+  }
 }

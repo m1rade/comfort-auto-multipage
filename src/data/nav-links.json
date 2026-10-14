@@ -1,0 +1,24 @@
+{
+  "navLinks": [
+    { "href": "/cars-new", "text": "Автомобили" },
+    { "href": "/credit", "text": "Автокредит" },
+    { "href": "/trade-in", "text": "Трейд—ин" },
+    { "href": "/promotions", "text": "Акции" },
+    { "href": "/contacts", "text": "Контакты" },
+    { "href": "/favorites", "text": "Избранное" }
+  ],
+
+  "searchTags": [
+    {"text": "Новое", "variant": "outline", "size": "sm", "fontWeight": "light", "button": true},
+    {"text": "Haval", "variant": "outline", "size": "sm", "fontWeight": "light", "button": true},
+    {"text": "Авто с пробегом", "variant": "outline", "size": "sm", "fontWeight": "light", "button": true},
+    {"text": "Автокредит", "variant": "outline", "size": "sm", "fontWeight": "light", "button": true}
+  ],
+
+  "searchHints": [
+    { "href": "#?search=Haval", "text": "Haval" },
+    { "href": "#?search=Kia", "text": "KIA" },
+    { "href": "#?search=Ford", "text": "Ford" },
+    { "href": "#?search=Geely", "text": "Geely" }
+  ]
+}

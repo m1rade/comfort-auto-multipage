@@ -1,4 +1,6 @@
 // Точка входа. Остальной интерактив (слайдер героя, табы фильтра, модалки,
 // калькулятор кредита) появится вместе с секциями.
 
+import './expand.js';
+import '../components/header/header.js';
 import '../components/range/range.js';
