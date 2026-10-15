@@ -1,5 +1,5 @@
 .header__container {
-  position: sticky;
+  position: absolute;
   top: 0;
   left: 0;
   right: 0;
@@ -18,7 +18,7 @@
 .header {
   --header-gutter: clamp(var(--font-size-20), 3.13vw, var(--font-size-60)); /* 20 → 60 px */
   --header-icon-size: clamp(1.125rem, 1.82vw, 2.1875rem); /* 18 → 35 px */
-  --header-blur: 3px;
+  --header-blur: 4px;
 
   max-height: var(--header-height);
   background-color: var(--header-surface, var(--color-header-bg));
@@ -110,7 +110,6 @@
 
 .header > .expand,
 .search > .expand {
-  position: absolute;
   top: 100%;
   left: 0;
   right: 0;

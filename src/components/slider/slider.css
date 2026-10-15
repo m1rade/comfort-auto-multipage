@@ -1,0 +1,105 @@
+/* Листание — нативный горизонтальный скролл с привязкой. Свайп, инерция,
+   колесо и клавиатура достаются бесплатно, скрипт нужен только для буллетов,
+   стрелок и видео.
+
+   Виды слайдера различаются ручками, а не своими правилами:
+     --slider-slide      ширина слайда; меньше 100% — виден край соседнего
+     --slider-snap       mandatory прижимает всегда, proximity отпускает
+     --slider-snap-stop  always запрещает проскочить слайд одним махом
+     --slider-scroll-padding  отступ точки привязки от края трека */
+.slider {
+  --slider-slide: 100%;
+  --slider-gap: 0px;
+  --slider-snap: mandatory;
+  --slider-snap-stop: always;
+  --slider-scroll-padding: 0px;
+  --slider-bullet-size: 11px;
+  --slider-bullet-gap: 10px;
+
+  position: relative;
+  height: 100%;
+}
+
+.slider__track {
+  display: flex;
+  gap: var(--slider-gap);
+  height: 100%;
+
+  overflow-x: auto;
+  scroll-snap-type: x var(--slider-snap);
+  scroll-padding-inline-start: var(--slider-scroll-padding);
+  scroll-behavior: smooth;
+
+  /* Иначе докрутка до края трека уводит всю страницу назад по истории. */
+  overscroll-behavior-inline: contain;
+
+  scrollbar-width: none;
+}
+
+.slider__track::-webkit-scrollbar {
+  display: none;
+}
+
+.slider__slide {
+  flex: 0 0 var(--slider-slide);
+  scroll-snap-align: start;
+  scroll-snap-stop: var(--slider-snap-stop);
+}
+
+/* --- Буллеты ------------------------------------------------------------ */
+
+.slider__bullets {
+  display: flex;
+  justify-content: center;
+  gap: var(--slider-bullet-gap);
+}
+
+.slider__bullet {
+  width: var(--slider-bullet-size);
+  height: var(--slider-bullet-size);
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--color-white);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.slider__bullet[aria-current='true'] {
+  background-color: var(--color-primary);
+}
+
+/* --- Стрелки ------------------------------------------------------------ */
+
+.slider__arrow {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.slider__arrow--prev {
+  left: 0;
+}
+
+.slider__arrow--next {
+  right: 0;
+}
+
+.slider__arrow--prev {
+  rotate: 180deg;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .slider__bullet {
+    transition: none;
+  }
+}

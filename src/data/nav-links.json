@@ -1,7 +1,7 @@
 {
   "navLinks": [
     { "href": "/cars-new", "text": "Автомобили" },
-    { "href": "/credit", "text": "Автокредит" },
+    { "href": "/autocredit", "text": "Автокредит" },
     { "href": "/trade-in", "text": "Трейд—ин" },
     { "href": "/promotions", "text": "Акции" },
     { "href": "/contacts", "text": "Контакты" },

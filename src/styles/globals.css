@@ -131,8 +131,7 @@ body {
   font-weight: var(--font-weight-light);
   line-height: var(--line-height-tight);
   color: var(--color-text-dark);
-  /* background-color: var(--color-surface); */
-  background-color: rgb(183, 149, 86);
+  background-color: var(--color-surface);
 }
 
 /* --- Контейнер --------------------------------------------------------- */
@@ -172,7 +171,8 @@ body {
 .expand {
   display: grid;
   grid-template-rows: 0fr;
-  position: relative;
+  position: absolute;
+  z-index: 99;
   transition: grid-template-rows 0.3s ease-in-out;
 
   &::after {

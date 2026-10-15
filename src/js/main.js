@@ -3,4 +3,5 @@
 
 import './expand.js';
 import '../components/header/header.js';
+import '../components/slider/slider.js';
 import '../components/range/range.js';

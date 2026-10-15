@@ -1,0 +1,35 @@
+{% from 'components/icon/icon.njk' import icon %}
+
+{#- Слайды передаются телом вызова:
+      {% call slider(bullets=true) %}<li class="slider__slide">…</li>{% endcall %}
+    Буллеты рисует скрипт по числу слайдов — без него они бессмысленны,
+    поэтому в разметке только контейнер под них. -#}
+{% macro slider(id=none, bullets=false, arrows=false, label=none, class="", attrs="") %}
+
+  {%- set cls = "slider" -%}
+  {%- if class %}{% set cls = cls ~ " " ~ class %}{% endif -%}
+
+  <div class="{{ cls }}" {% if id %}id="{{ id }}"{% endif %}
+       {% if label %}role="group" aria-roledescription="слайдер" aria-label="{{ label }}"{% endif %}
+       data-slider {{ attrs | safe }}>
+
+    <ul class="slider__track" data-slider-track>
+      {{ caller() }}
+    </ul>
+
+    {%- if arrows %}
+    <button class="slider__arrow slider__arrow--prev" type="button"
+            data-slider-prev aria-label="Предыдущий слайд">
+      {{ icon(name="arrow-right", class="slider__arrow-icon") }}
+    </button>
+    <button class="slider__arrow slider__arrow--next" type="button"
+            data-slider-next aria-label="Следующий слайд">
+      {{ icon(name="arrow-right", class="slider__arrow-icon") }}
+    </button>
+    {%- endif %}
+
+    {%- if bullets %}
+    <div class="slider__bullets" data-slider-bullets></div>
+    {%- endif %}
+  </div>
+{% endmacro %}
