@@ -1,7 +1,7 @@
 .burger {
   --burger-width: max(clamp(1.3125rem, 2.12vw, 2.552rem), var(--header-icon-size, 18px)); /* 21 → 41 */
-  --burger-height: calc(var(--burger-width) * 13 / 21);
-  --burger-line: calc(var(--burger-height) / 13);
+  --burger-height: calc(var(--burger-width) * 15 / 21);
+  --burger-line: calc(var(--burger-height) / 9);
   /* Разлёт крайних полосок от центра: половина высоты минус половина полоски. */
   --burger-shift: calc((var(--burger-height) - var(--burger-line)) / 2);
 
@@ -55,6 +55,6 @@
 
 @media (--2xl) {
   .burger {
-    display: none;
+    display: none !important;
   }
 }

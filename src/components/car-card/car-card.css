@@ -1,66 +1,193 @@
-/* Карточка автомобиля. Внешних отступов нет: место в сетке задаёт
-   страница, карточка описывает только саму себя. */
-
+/* Карточка тянется от ширины контейнера, а не от окна: одна и та же вёрстка
+   стоит и в узкой колонке слайдера (170), и в крупной сетке (350). Поэтому
+   резина здесь считается в cqi по двум точкам ширины карточки — 170 → 350.
+   Рядом с каждым clamp макетные значения для этих двух ширин. */
 .car-card {
-  position: relative;
+  container-type: inline-size;
+
+  --card-padding: clamp(0.625rem, 3.43cqi, 0.75rem); /* 10 → 12 */
+  --card-gap: clamp(0.3125rem, 2.29cqi, 0.5rem); /* 5 → 8 */
+  --card-media-inset: clamp(0.3125rem, 3.43cqi, 0.75rem); /* 5 → 12 */
+  --card-radius: var(--radius-10);
+
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-20);
-  padding: var(--spacing-10);
-  border: 1px solid var(--color-black);
-  border-radius: var(--radius-30);
-}
-
-.car-card__image {
-  height: 262px;
-  border-radius: var(--radius-30);
-  object-fit: cover;
-}
-
-.car-card__title {
-  font-size: var(--font-size-40);
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: var(--card-radius);
+  background-color: var(--color-surface);
+  color: var(--color-text-dark);
   font-weight: var(--font-weight-bold);
 }
 
-.car-card__specs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-10);
-  font-size: var(--font-size-18);
+@media (--lg) {
+  .car-card {
+    --card-radius: var(--radius-30);
+  }
 }
 
-.car-card__price {
-  font-size: var(--font-size-36);
-  font-weight: var(--font-weight-extrabold);
+.car-card--bordered {
+  border-color: var(--color-black);
 }
 
-.car-card__price-old {
-  font-size: var(--font-size-20);
-  text-decoration: line-through;
+.car-card--muted {
+  background-color: var(--color-surface-muted);
 }
 
-.car-card__monthly {
-  color: var(--color-primary);
-  font-size: var(--font-size-26);
-  font-weight: var(--font-weight-bold);
+/* --- Картинка ----------------------------------------------------------- */
+
+.car-card__media {
+  position: relative;
+  aspect-ratio: 35 / 18;
+  background-color: var(--color-surface-muted);
+}
+
+/* Вариант со вклеенной картинкой: она лежит внутри общего паддинга и имеет
+   собственное скругление. */
+.car-card--inset {
+  padding: var(--card-padding);
+  gap: var(--card-padding);
+}
+
+.car-card--inset .car-card__media {
+  border-radius: var(--radius-10);
+  overflow: hidden;
+}
+
+.car-card--inset .car-card__body {
+  padding: 0;
 }
 
 .car-card__badge {
   position: absolute;
-  top: var(--spacing-20);
-  left: var(--spacing-20);
-  padding: var(--spacing-5) var(--spacing-10);
-  border-radius: var(--radius-20);
-  background-color: var(--color-primary);
-  color: var(--color-text-inverse);
-  font-size: var(--font-size-18);
-  font-weight: var(--font-weight-bold);
+  top: var(--card-media-inset);
+  left: var(--card-media-inset);
+  z-index: 2;
 }
 
 .car-card__favorite {
   position: absolute;
-  top: var(--spacing-20);
-  right: var(--spacing-20);
-  width: 41px;
-  height: 40px;
+  top: var(--card-media-inset);
+  right: var(--card-media-inset);
+  z-index: 2;
+  width: clamp(1.375rem, 9.14cqi, 2rem); /* 22 → 32 */
+  height: clamp(1.375rem, 9.14cqi, 2rem);
+}
+
+/* --- Текстовая часть ---------------------------------------------------- */
+.car-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-gap);
+  padding: var(--card-padding);
+}
+
+.car-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-5);
+}
+
+.car-card__title {
+  font-size: clamp(var(--font-size-16), 0.528rem + 4.444cqi, var(--font-size-24)); /* 16 → 24 */
+}
+
+/* Кликабельна вся карточка, но сердечко и кнопки остаются выше растяжки. */
+.car-card--linked .car-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.car-card--linked {
+  position: relative;
+}
+
+.car-card--linked .car-card__actions,
+.car-card--linked .car-card__favorite {
+  position: relative;
+  z-index: 2;
+}
+
+.car-card--linked .car-card__favorite {
+  position: absolute;
+}
+
+.car-card__year {
+  font-size: clamp(var(--font-size-8), 0.264rem + 2.222cqi, var(--font-size-12)); /* 8 → 12 */
+  white-space: nowrap;
+}
+
+.car-card__specs {
+  font-size: clamp(var(--font-size-10), 0.507rem + 1.111cqi, var(--font-size-12)); /* 10 → 12 */
+  font-weight: var(--font-weight-light);
+  line-height: var(--line-height-loose);
+}
+
+.car-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.car-card__badge,
+.car-card__tag {
+  --chip-font-size: clamp(var(--font-size-8), 0.323rem + 1.667cqi, 0.6875rem); /* 8 → 11 */
+  --chip-radius: 999px;
+}
+
+.car-card__price {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-5);
+  margin: 0;
+}
+
+.car-card__price-current {
+  font-size: clamp(var(--font-size-12), 0.042rem + 6.667cqi, var(--font-size-24)); /* 12 → 24 */
+  white-space: nowrap;
+}
+
+.car-card__price-old {
+  font-size: clamp(0.6875rem, 0.156rem + 5cqi, var(--font-size-20)); /* 11 → 20 */
+  font-weight: var(--font-weight-light);
+  color: var(--color-text-subtle);
+  white-space: nowrap;
+}
+
+.car-card__monthly {
+  margin: 0;
+  font-size: clamp(var(--font-size-10), 0.389rem + 2.222cqi, var(--font-size-14)); /* 10 → 14 */
+  color: var(--color-primary);
+}
+
+/* --- Кнопки ------------------------------------------------------------- */
+.car-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-5);
+}
+
+/* Базовая кнопка меряет себя от окна — внутри карточки она должна мерить
+   себя от карточки. */
+.car-card__action {
+  justify-content: space-between;
+  min-height: 0;
+  padding: clamp(0.3125rem, 2.86cqi, 0.625rem) clamp(0.625rem, 3.43cqi, 0.75rem); /* 5 → 10, 10 → 12 */
+  border-radius: clamp(0.3125rem, 2.86cqi, 0.625rem); /* 5 → 10 */
+  font-size: clamp(var(--font-size-10), 0.389rem + 2.222cqi, var(--font-size-14)); /* 10 → 14 */
+}
+
+.car-card__action .button__icon,
+.car-card__action .link__icon {
+  width: clamp(0.4375rem, 2.29cqi, 0.5rem); /* 7 → 8 */
+  height: clamp(0.5625rem, 4cqi, 0.875rem); /* 9 → 14 */
+  flex-shrink: 0;
+  rotate: -90deg; /* в спрайте шеврон смотрит вниз */
 }

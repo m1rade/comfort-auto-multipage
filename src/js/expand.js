@@ -17,10 +17,22 @@ document.querySelectorAll('[aria-controls][aria-expanded]').forEach(button => {
 const controllers = [...panels].map(([panel, buttons]) => {
   const isOpen = () => panel.classList.contains('is-open');
 
+  // Единственное, чего не знает CSS: на сколько панель отступает от верха
+  // экрана. Размеры по этому отступу считает уже он сам.
+  const measureOffset = () => {
+    const top = panel.getBoundingClientRect().top;
+    panel.style.setProperty('--expand-offset', `${Math.max(top, 0)}px`);
+  };
+
   const setOpen = open => {
+    if (open) measureOffset();
     panel.classList.toggle('is-open', open);
     buttons.forEach(button => button.setAttribute('aria-expanded', String(open)));
   };
+
+  window.addEventListener('resize', () => {
+    if (isOpen()) measureOffset();
+  });
 
   buttons.forEach(button => {
     // Поле ввода панель не переключает: фокус открывает, а закрывают Escape
@@ -67,8 +79,4 @@ const controllers = [...panels].map(([panel, buttons]) => {
   return { isOpen, setOpen };
 });
 
-export const closeAll = () => {
-  controllers.forEach(controller => {
-    if (controller.isOpen()) controller.setOpen(false);
-  });
-};
+export const isAnyOpen = () => controllers.some(controller => controller.isOpen());

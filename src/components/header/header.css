@@ -230,9 +230,7 @@
 }
 
 /* Сбрасываем стили подчёркивания в мобилке */
-.expand.is-open .nav__item > a::after,
-.header__actions a::after,
-a.header__phone::after {
+.expand.is-open .nav__item > a::after {
   position: initial;
 }
 
@@ -242,7 +240,6 @@ a.header__phone::after {
   align-items: center;
   justify-content: center;
   gap: var(--spacing-10);
-  width: 100%;
   padding: var(--spacing-10) var(--spacing-20);
   background-color: transparent;
   transition: background-color 230ms ease-in-out;
@@ -250,6 +247,30 @@ a.header__phone::after {
 
 .header__search--close-icon {
   --icon-size: clamp(1.125rem, 1.45vw, 1.75rem);
+  display: none;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-text-subtle);
+  }
+}
+
+.header__search-close {
+  display: none;
+
+  & .icon {
+    display: inline-block;
+  }
+}
+
+.header__container:has(.search .expand.is-open) .header__search-close {
+  display: inline-flex;
+  flex: 1 0 auto;
+}
+
+/* Два крестика рядом читались бы как две разные отмены: пока открыт поиск,
+   бургер уступает место его крестику. */
+.header__container:has(.search .expand.is-open) .header__burger {
   display: none;
 }
 
@@ -276,8 +297,12 @@ a.header__phone::after {
 
 /* Одна из двух кнопок поиска всегда скрыта: в строке шапки она появляется
    только на десктопе, полосой под шапкой — только на мобилке. */
-.header__search--btn {
+.header__search--inline {
   display: none;
+}
+
+.search .search__container {
+  min-height: calc(100dvh - var(--expand-offset, 0px));
 }
 
 /* Полоса и панель — соседи, панель идёт следом. Поэтому условие вешается на
@@ -297,9 +322,9 @@ a.header__phone::after {
   gap: var(--spacing-20);
 }
 
-.search__left,
-.search__right {
-  flex: 1 1 50%;
+.search__cards {
+  --card-width: 170px;
+  --grid-gap: var(--spacing-10);
 }
 
 .search__block {
@@ -375,10 +400,19 @@ a.header__phone::after {
 }
 
 @media (--sm) {
+  .header-drawer {
+    border-radius:  0 0 var(--radius-30) var(--radius-30);
+  }
+
   .header__search--bar .header__search--input {
       width: 50%
     }
+
+  .search__cards {
+    --card-width: 280px;
+    --grid-gap: var(--spacing-20);
   }
+}
 
 @media (--lg) {
   .header__top {
@@ -426,8 +460,6 @@ a.header__phone::after {
     font-size: clamp(var(--font-size-18), 0.696rem + 0.67vw, var(--font-size-24)); /* 18 → 24 */
     line-height: var(--line-height-tight);
 
-    transition: background-color 150ms ease-in-out, width 0.2s ease-in-out;;
-
     & > .icon:first-child {
       --icon-size: clamp(1.625rem, 0.982rem + 1.004vw, 2.1875rem); /* 26 → 35 */
     }
@@ -435,6 +467,10 @@ a.header__phone::after {
     & > span {
       color: var(--color-text-muted);
     }
+  }
+
+  .header-drawer {
+    border-radius:  0 0 var(--radius-40) var(--radius-40);
   }
 
   .header__container:has(.search .expand.is-open) {
@@ -450,12 +486,25 @@ a.header__phone::after {
 
     & .header__search--close-icon {
       display: block;
-
-      &:hover,
-      &:focus-visible {
-        color: var(--color-text-subtle);
-      }
     }
+
+    & .header__burger {
+      display: block;
+    }
+
+    /* На десктопе крестик уже есть внутри кнопки поиска, и бургер с ним не
+       спорит: до --2xl он остаётся на месте. */
+    & .header__search-close {
+      display: none;
+    }
+  }
+
+  .search > .expand > * {
+    max-height: 52.1dvh;
+  }
+
+  .search .search__container {
+    min-height: 0;
   }
 
   .search__container {
@@ -472,6 +521,11 @@ a.header__phone::after {
 
   .search__tag {
     --chip-radius: var(--radius-20);
+  }
+
+  .search__left,
+  .search__right {
+    flex: 1 1 50%;
   }
 }
 
@@ -519,6 +573,7 @@ a.header__phone::after {
   .header .expand > * {
     overflow: visible;
     visibility: visible;
+    max-height: none;
   }
 
   .header .header-drawer {

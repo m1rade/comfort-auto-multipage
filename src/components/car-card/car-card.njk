@@ -1,0 +1,84 @@
+{% from 'components/chip/chip.njk' import chip %}
+{% from 'components/favorite/favorite.njk' import favorite as favoriteButton %}
+{% from 'components/button/button.njk' import button %}
+
+{#- Обязателен только title. Любой другой блок можно не передавать — карточка
+    соберётся без него. variant: bordered | muted. imageLayout: bleed | inset. -#}
+{% macro carCard(title, href=none, image=none, imageAlt=none, imageLayout="inset",
+                 badge=none, favorite=false, favoriteAdded=false, favoriteId=none,
+                 year=none, specs=none, tags=[], price=none, oldPrice=none, monthly=none,
+                 actions=[], variant="bordered", headingLevel=3, id=none, class="", attrs="") %}
+
+  {%- set cls = "car-card car-card--" ~ variant ~ " car-card--" ~ imageLayout -%}
+  {%- if href %}{% set cls = cls ~ " car-card--linked" %}{% endif -%}
+  {%- if class %}{% set cls = cls ~ " " ~ class %}{% endif -%}
+
+  <article class="{{ cls }}" {% if id %}id="{{ id }}"{% endif %} {{ attrs | safe }}>
+
+    {%- if image or badge or favorite %}
+    <div class="car-card__media">
+      {%- if image %}
+      <img class="image" src="{{ image }}" alt="{{ imageAlt or title }}" loading="lazy" decoding="async">
+      {%- endif %}
+
+      {%- if badge %}
+      {{ chip(text=badge.text if badge.text else badge,
+              variant=badge.variant if badge.variant else "solid",
+              size="sm", fontWeight="bold", class="car-card__badge") }}
+      {%- endif %}
+
+      {%- if favorite %}
+      {{ favoriteButton(id=favoriteId, added=favoriteAdded, size="", class="car-card__favorite",
+                        attrs='aria-label="Добавить ' ~ title ~ ' в избранное"') }}
+      {%- endif %}
+    </div>
+    {%- endif %}
+
+    <div class="car-card__body">
+      <div class="car-card__head">
+        <h{{ headingLevel }} class="car-card__title">
+          {%- if href %}<a class="car-card__link" href="{{ href }}">{{ title }}</a>{% else %}{{ title }}{% endif -%}
+        </h{{ headingLevel }}>
+        {%- if year %}<p class="car-card__year">{{ year }}</p>{% endif -%}
+      </div>
+
+      {%- if specs %}
+      <p class="car-card__specs">{% if specs is string %}{{ specs }}{% else %}{{ specs | join(' · ') }}{% endif %}</p>
+      {%- endif %}
+
+      {%- if tags | length %}
+      <ul class="car-card__tags">
+        {%- for tag in tags %}
+        <li>{{ chip(text=tag.text if tag.text else tag,
+                    variant=tag.variant if tag.variant else "dark-soft",
+                    size="sm", fontWeight="light",
+                    class="car-card__tag" ~ (" " ~ tag.class if tag.class else "")) }}</li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+
+      {%- if price or oldPrice %}
+      <p class="car-card__price">
+        {%- if price %}<span class="car-card__price-current">{{ price }}</span>{% endif -%}
+        {%- if oldPrice %}<s class="car-card__price-old">{{ oldPrice }}</s>{% endif -%}
+      </p>
+      {%- endif %}
+
+      {%- if monthly %}<p class="car-card__monthly">{{ monthly }}</p>{% endif -%}
+
+      {%- if actions | length %}
+      <div class="car-card__actions">
+        {%- for action in actions %}
+        {{ button(text=action.text,
+                  href=action.href,
+                  variant=action.variant if action.variant else ("primary" if loop.first else "outline"),
+                  bold=action.bold if action.bold is defined else loop.first,
+                  icon=action.icon if action.icon is defined else "chevron",
+                  class="car-card__action",
+                  attrs=action.attrs if action.attrs else "") }}
+        {%- endfor %}
+      </div>
+      {%- endif %}
+    </div>
+  </article>
+{% endmacro %}

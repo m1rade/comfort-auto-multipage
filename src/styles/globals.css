@@ -38,6 +38,7 @@ ol {
   background: none;
   border: none;
   cursor: pointer;
+  padding: 0;
 }
 
 :where(a) {
@@ -72,10 +73,7 @@ ol {
   }
 }
 
-/* --- Шрифты ------------------------------------------------------------
-   Файлов в репозитории пока нет: все четыре гарнитуры лицензионные.
-   Положи .woff2 в public/fonts/ под этими именами — объявления заработают
-   как есть. До тех пор работают фолбэки из --font-*. */
+/* --- Шрифты ------------------------------------------------------------ */
 
 @font-face {
   font-family: 'Gilroy';
@@ -145,6 +143,11 @@ body {
 }
 
 /* --- Утилиты ----------------------------------------------------------- */
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
 .grid-cards {
   display: grid;
@@ -169,11 +172,34 @@ body {
 .expand {
   display: grid;
   grid-template-rows: 0fr;
+  position: relative;
   transition: grid-template-rows 0.3s ease-in-out;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 100dvh;
+    z-index: -1;
+    background-color: var(--color-overlay);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease-in-out;
+  }
+  
+  &.is-open::after {
+    opacity: 1;
+  }
 }
 
+/* Потолок панели стоит и в закрытом виде: сними его вместе с .is-open —
+   и панель успеет развернуться по содержимому, прежде чем схлопнется.
+   Отступ панели от верха экрана меряет expand.js. */
 .expand > * {
   min-height: 0;
+  max-height: calc(100dvh - var(--expand-offset, 0px));
   overflow: hidden;
   visibility: hidden;
   transition: visibility 0.3s;
@@ -183,8 +209,12 @@ body {
   grid-template-rows: 1fr;
 }
 
+/* Лишнее забирает внутренний скролл, а overscroll-behavior не пускает
+   докрутку дальше, на страницу. */
 .expand.is-open > * {
   visibility: visible;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 /* ========== */
 

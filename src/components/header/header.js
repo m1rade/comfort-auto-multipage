@@ -1,4 +1,4 @@
-import { closeAll } from '../../js/expand.js';
+import { isAnyOpen } from '../../js/expand.js';
 
 // Шапка уезжает вверх при скролле вниз и возвращается при скролле вверх.
 // Порог нужен, чтобы она не дёргалась у самого верха страницы и на отскоке
@@ -14,13 +14,17 @@ if (container) {
   const update = () => {
     const current = Math.max(window.scrollY, 0);
 
+    if (isAnyOpen()) {
+      container.classList.remove('is-hidden');
+      last = current;
+      ticking = false;
+      return;
+    }
+
     if (current <= threshold) {
       container.classList.remove('is-hidden');
     } else if (Math.abs(current - last) > 5) {
-      const hide = current > last;
-      container.classList.toggle('is-hidden', hide);
-      // Уехавшая шапка не должна утаскивать с собой раскрытое меню.
-      if (hide) closeAll();
+      container.classList.toggle('is-hidden', current > last);
     }
 
     last = current;

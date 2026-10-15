@@ -5,6 +5,7 @@
 {% from 'components/link/link.njk' import link %}
 {% from 'components/burger/burger.njk' import burger %}
 {% from 'components/chip/chip.njk' import chip %}
+{% from 'components/car-card/car-card.njk' import carCard %}
 
 {#- Кнопка поиска стоит в двух местах: на десктопе в строке шапки, на
     мобилке отдельной полосой под ней. Панель у обеих общая, видна всегда
@@ -53,8 +54,14 @@
           <a class="header__cart header__link link" href="#">
             {{ icon(class="header__icon", name="cart", viewBox="0 0 27 33", label="Корзина") }}
           </a>
+          {#- Мобильная замена крестику из header__search--btn: сама кнопка под
+                      --lg скрыта, и закрывать строку поиска было бы нечем. -#}
+          <button type="button" class="header__search-close" aria-controls="main-search" aria-expanded="false"
+            aria-label="Закрыть поиск">
+            {{ icon(name="close", label="Закрыть", class="header__search--close-icon") }}
+          </button>
 
-          {{ burger(controls='main-nav') }}
+          {{ burger(controls='main-nav', class="header__burger") }}
         </div>
       </div>
     </div>
@@ -79,7 +86,7 @@
           <ul class="nav__list">
             {%- for item in navLinks %}
             <li class="nav__item">
-              {{ link(href=item.href, text=item.text, icon="arrow-right", iconViewBox="0 0 20 8") }}
+              {{ link(href=item.href, text=item.text, underline=true, icon="arrow-right", iconViewBox="0 0 20 8") }}
             </li>
             {%- endfor %}
           </ul>
@@ -116,7 +123,7 @@
                 {% for hint in searchHints %}
                 <li class="hint__item">
                   {{ icon(name="search") }}
-                  {{ link(href=hint.href, text=hint.text) }}
+                  {{ link(href=hint.href, text=hint.text, underline=true) }}
                 </li>
                 {% endfor %}
               </ul>
@@ -125,6 +132,13 @@
 
           <div class="search__block search__right">
             <span class="search__title">Популярные товары</span>
+            <ul class="search__cards grid-cards">
+              {% for car in headerCars %}
+              <li class="card">
+                {{ carCard(title=car.title, image=car.img, imageAlt=car.title, price=car.price, oldPrice=car.oldPrice, monthly=car.monthly, imageLayout="bleed", actions=car.actions) }}
+              </li>
+              {% endfor %}
+            </ul>
           </div>
         </div>
       </div>
