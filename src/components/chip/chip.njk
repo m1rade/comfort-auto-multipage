@@ -1,7 +1,8 @@
-{% macro chip(text, variant="solid", size, fontWeight="bold", button=false, pressed=none,
+{% macro chip(text, variant="solid", size=none, fontWeight="bold", button=false, pressed=none,
               id=none, class="", attrs="") %}
 
-{%- set cls = "chip chip--" ~ variant ~ " chip--" ~ size -%}
+{%- set cls = "chip chip--" ~ variant -%}
+{%- if size %}{% set cls = cls ~ " chip--" ~ size %}{% endif -%}
 {%- if button %}{% set cls = cls ~ " chip--interactive" %}{% endif -%}
 {%- if fontWeight %}{% set cls = cls ~ " chip--" ~ fontWeight %}{% endif -%}
 {%- if class %}{% set cls = cls ~ " " ~ class %}{% endif -%}

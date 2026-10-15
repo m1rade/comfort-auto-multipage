@@ -1,14 +1,18 @@
 .favorite {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  width: fit-content;
-  border-radius: 60px;
+  --favorite-size: 39px;
 
   min-height: unset;
   border: none;
   gap: 0;
+  padding: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: var(--favorite-size);
+  height: var(--favorite-size);
+  border-radius: 60px;
 
   transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
 }
@@ -35,16 +39,13 @@
 
 /* Размеры */
 .favorite--xs {
-  height: 39px;
-  width: 39px;
+  --favorite-size: 39px;
 }
 
 .favorite--sm {
-  height: 41px;
-  width: 40px;
+  --favorite-size: 40px;
 }
 
 .favorite--md {
-  height: 58px;
-  width: 58px;
+  --favorite-size: 58px;
 }

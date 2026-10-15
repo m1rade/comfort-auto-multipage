@@ -9,10 +9,10 @@
   ],
 
   "searchTags": [
-    {"text": "Новое", "variant": "outline", "size": "sm", "fontWeight": "light", "button": true},
-    {"text": "Haval", "variant": "outline", "size": "sm", "fontWeight": "light", "button": true},
-    {"text": "Авто с пробегом", "variant": "outline", "size": "sm", "fontWeight": "light", "button": true},
-    {"text": "Автокредит", "variant": "outline", "size": "sm", "fontWeight": "light", "button": true}
+    {"text": "Новое", "variant": "outline", "fontWeight": "light", "button": true},
+    {"text": "Haval", "variant": "outline", "fontWeight": "light", "button": true},
+    {"text": "Авто с пробегом", "variant": "outline", "fontWeight": "light", "button": true},
+    {"text": "Автокредит", "variant": "outline", "fontWeight": "light", "button": true}
   ],
 
   "searchHints": [

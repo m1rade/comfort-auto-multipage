@@ -1,11 +1,12 @@
-/* Карточка тянется от ширины контейнера, а не от окна: одна и та же вёрстка
-   стоит и в узкой колонке слайдера (170), и в крупной сетке (350). Поэтому
-   резина здесь считается в cqi по двум точкам ширины карточки — 170 → 350.
-   Рядом с каждым clamp макетные значения для этих двух ширин. */
+/* Карточка тянется от ширины контейнера, а не от viewport. Поэтому резина здесь считается в cqi по ширине карточки, а рядом с каждым clamp стоят макетные значения для этих точек.
+
+  Между 350 и 435 наклон круче, чем между 170 и 350, поэтому трёхточечные
+  размеры пишутся как max() двух прямых: до 350 выигрывает первая, после —
+  вторая, в самой точке 350 они равны, так что стыка не видно. */
 .car-card {
   container-type: inline-size;
 
-  --card-padding: clamp(0.625rem, 3.43cqi, 0.75rem); /* 10 → 12 */
+  --card-padding: clamp(0.625rem, max(3.43cqi, -1.309rem + 9.412cqi), 1.25rem); /* 10 → 12 → 20 */
   --card-gap: clamp(0.3125rem, 2.29cqi, 0.5rem); /* 5 → 8 */
   --card-media-inset: clamp(0.3125rem, 3.43cqi, 0.75rem); /* 5 → 12 */
   --card-radius: var(--radius-10);
@@ -15,7 +16,6 @@
   overflow: hidden;
   border: 1px solid transparent;
   border-radius: var(--card-radius);
-  background-color: var(--color-surface);
   color: var(--color-text-dark);
   font-weight: var(--font-weight-bold);
 }
@@ -27,11 +27,8 @@
 }
 
 .car-card--bordered {
+  background-color: var(--color-surface);
   border-color: var(--color-black);
-}
-
-.car-card--muted {
-  background-color: var(--color-surface-muted);
 }
 
 /* --- Картинка ----------------------------------------------------------- */
@@ -70,8 +67,7 @@
   top: var(--card-media-inset);
   right: var(--card-media-inset);
   z-index: 2;
-  width: clamp(1.375rem, 9.14cqi, 2rem); /* 22 → 32 */
-  height: clamp(1.375rem, 9.14cqi, 2rem);
+  --favorite-size: clamp(1.375rem, 10cqi, 2.1875rem); /* 22 → 35 */
 }
 
 /* --- Текстовая часть ---------------------------------------------------- */
@@ -137,8 +133,7 @@
 
 .car-card__badge,
 .car-card__tag {
-  --chip-font-size: clamp(var(--font-size-8), 0.323rem + 1.667cqi, 0.6875rem); /* 8 → 11 */
-  --chip-radius: 999px;
+  --chip-font-size: clamp(var(--font-size-8), -0.09rem + 5.556cqi, var(--font-size-18)); /* 8 → 18 */
 }
 
 .car-card__price {
@@ -171,23 +166,17 @@
 .car-card__actions {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-5);
+  gap: clamp(0.3125rem, -0.974rem + 5.882cqi, 0.625rem); /* 5 → 5 → 10 */
 }
 
 /* Базовая кнопка меряет себя от окна — внутри карточки она должна мерить
    себя от карточки. */
 .car-card__action {
-  justify-content: space-between;
-  min-height: 0;
-  padding: clamp(0.3125rem, 2.86cqi, 0.625rem) clamp(0.625rem, 3.43cqi, 0.75rem); /* 5 → 10, 10 → 12 */
-  border-radius: clamp(0.3125rem, 2.86cqi, 0.625rem); /* 5 → 10 */
-  font-size: clamp(var(--font-size-10), 0.389rem + 2.222cqi, var(--font-size-14)); /* 10 → 14 */
-}
+  --button-min-height: 0;
+  --button-padding-block: clamp(0.3125rem, max(2.86cqi, -1.949rem + 11.765cqi), 1.25rem); /* 5 → 10 → 20 */
+  --button-padding-inline: clamp(0.625rem, -1.949rem + 11.765cqi, 1.25rem); /* 10 → 10 → 20 */
+  --button-radius: clamp(0.3125rem, 2.86cqi, 0.625rem); /* 5 → 10 */
+  --button-font-size: clamp(var(--font-size-10), max(0.389rem + 2.222cqi, -0.669rem + 7.059cqi), var(--font-size-20)); /* 10 → 14 → 20 */
 
-.car-card__action .button__icon,
-.car-card__action .link__icon {
-  width: clamp(0.4375rem, 2.29cqi, 0.5rem); /* 7 → 8 */
-  height: clamp(0.5625rem, 4cqi, 0.875rem); /* 9 → 14 */
-  flex-shrink: 0;
-  rotate: -90deg; /* в спрайте шеврон смотрит вниз */
+  justify-content: space-between;
 }

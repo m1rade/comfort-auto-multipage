@@ -1,6 +1,6 @@
 {% from 'components/icon/icon.njk' import icon %}
 
-{% macro favorite(id=none, added=false, size="md", class="", attrs="") %}
+{% macro favorite(id=none, added=false, size=none, class="", attrs="") %}
   {% set cls = "button favorite" %}
   {% if added %}{% set cls = cls ~ " favorite--added" %}{% else %}{%- set cls = cls ~ " favorite--default" -%}{% endif %}
   {% if size %}{% set cls = cls ~ " favorite--" ~ size %}{% endif %}

@@ -323,8 +323,12 @@
 }
 
 .search__cards {
-  --card-width: 170px;
+  --card-width: 280px;
   --grid-gap: var(--spacing-10);
+
+  & .chip {
+    --chip-font-size: clamp(var(--font-size-8), 0.323rem + 1.667cqi, 0.6875rem); /* 8 → 11 */
+  }
 }
 
 .search__block {
@@ -409,7 +413,6 @@
     }
 
   .search__cards {
-    --card-width: 280px;
     --grid-gap: var(--spacing-20);
   }
 }
@@ -505,10 +508,6 @@
 
   .search .search__container {
     min-height: 0;
-  }
-
-  .search__container {
-    flex-direction: row;
   }
 
   .search__block-input {
@@ -617,5 +616,9 @@
 
   .hints__list {
     margin-left: 2.375rem;
+  }
+
+  .search__container {
+    flex-direction: row;
   }
 }

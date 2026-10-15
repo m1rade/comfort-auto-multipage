@@ -112,7 +112,7 @@
             <ul class="search__tags">
               {% for tag in searchTags %}
               <li>
-                {{ chip(text=tag.text, variant=tag.variant, size=tag.size, fontWeight=tag.fontWeight, button=tag.button, class="search__tag") }}
+                {{ chip(text=tag.text, variant=tag.variant, fontWeight=tag.fontWeight, button=tag.button, class="search__tag") }}
               </li>
               {% endfor %}
             </ul>
@@ -135,7 +135,7 @@
             <ul class="search__cards grid-cards">
               {% for car in headerCars %}
               <li class="card">
-                {{ carCard(title=car.title, image=car.img, imageAlt=car.title, price=car.price, oldPrice=car.oldPrice, monthly=car.monthly, imageLayout="bleed", actions=car.actions) }}
+                {{ carCard(title=car.title, image=car.img, imageAlt=car.title, price=car.price, oldPrice=car.oldPrice, monthly=car.monthly, imageLayout="bleed", actions=car.actions, badge=car.badge, favorite=true, class="header__car-card") }}
               </li>
               {% endfor %}
             </ul>

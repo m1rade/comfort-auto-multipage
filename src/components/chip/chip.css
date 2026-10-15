@@ -1,8 +1,10 @@
 .chip {
-  --chip-padding-block: 0.09em;
-  --chip-padding-inline: 0.3125em;
+  /* --chip-padding-block: 0.3125rem;
+  --chip-padding-inline: 0.625rem; */
+  --chip-padding-block: 0.28rem;
+  --chip-padding-inline: 0.56rem;
   --chip-font-size: var(--font-size-16);
-  --chip-radius: var(--radius-20);
+  --chip-radius: var(--radius-10);
   --chip-bg: var(--color-primary);
   --chip-text: var(--color-text-light);
   --chip-border: transparent;
@@ -22,32 +24,34 @@
   white-space: nowrap;
 }
 
+@media (--sm) {
+  .chip {
+    --chip-radius: var(--radius-20);
+  }
+}
+
 /* --- Размеры ----------------------------------------------------------- */
 
 .chip--xs {
   --chip-font-size: var(--font-size-8);
   --chip-padding-inline: 0.625em;
   --chip-padding-block: 0.1875em;
-  --chip-radius: var(--radius-10);
 }
 
 .chip--sm {
   --chip-font-size: var(--font-size-12);
   --chip-padding-inline: 0.51em;
   --chip-padding-block: 0.41em;
-  --chip-radius: var(--radius-12);
 }
 
 .chip--md {
   --chip-font-size: var(--font-size-10);
   --chip-padding-inline: 1em;
   --chip-padding-block: 0.5em;
-  --chip-radius: var(--radius-10);
 }
 
 .chip--lg {
   --chip-font-size: var(--font-size-20);
-  --chip-radius: var(--radius-20);
   --chip-padding-inline: 0.5em;
   --chip-padding-block: 0.5em;
 }

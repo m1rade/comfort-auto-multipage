@@ -1,17 +1,30 @@
+/* Размеры вынесены в ручки: родитель, внутри которого стоит кнопка, задаёт
+   их своими единицами — карточка в cqi, страница в vw — и не трогает сами
+   свойства. Иконка считается долей кегля, поэтому едет без настройки. */
 .button {
+  --button-gap: var(--spacing-10);
+  --button-min-height: var(--form-field-min-height);
+  --button-padding-block: clamp(0.625rem, 1.04vw, 1.25rem); /* 10 → 20 */
+  --button-padding-inline: clamp(1.25rem, 1.56vw, 1.875rem); /* 20 → 30 */
+  --button-font-size: clamp(var(--font-size-12), 0.559rem + 0.784vw, var(--font-size-24)); /* 12 → 24 */
+  --button-radius: var(--radius-20);
+  --button-icon-width: 0.958em; /* 23 / 24 */
+  --button-icon-height: 0.542em; /* 13 / 24 */
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--spacing-10);
-  min-height: var(--form-field-min-height);
-  padding: clamp(0.625rem, 1.04vw, 1.25rem) clamp(1.25rem, 1.56vw, 1.875rem); /* 10 → 20, 20 → 30 */
-  font-size: clamp(var(--font-size-12), 0.559rem + 0.784vw, var(--font-size-24)); /* 12 → 24 */
+  gap: var(--button-gap);
+  min-height: var(--button-min-height);
+  padding: var(--button-padding-block) var(--button-padding-inline);
+  font-size: var(--button-font-size);
   border: 1px solid transparent;
-  border-radius: var(--radius-20);
+  border-radius: var(--button-radius);
   font-family: inherit;
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
   text-align: center;
+  white-space: nowrap;
   cursor: pointer;
   transition:
     background-color 0.2s,
@@ -53,11 +66,13 @@
 /* Единственный экземпляр в макете, поэтому радиус и кегль
    не из общей шкалы. */
 .button--glow {
-  padding: var(--spacing-20);
-  border-radius: var(--radius-10);
+  --button-padding-block: var(--spacing-20);
+  --button-padding-inline: var(--spacing-20);
+  --button-radius: var(--radius-10);
+  --button-font-size: var(--font-size-20);
+
   background-color: var(--color-primary);
   color: var(--color-text-light);
-  font-size: var(--font-size-20);
   box-shadow: var(--shadow-glow);
 }
 
@@ -69,9 +84,12 @@
   justify-content: space-between;
 }
 
-.button__icon {
-  width: 23px;
-  height: 13px;
+/* Иконка — доля кегля кнопки: в макете 23x13 при тексте 24.
+   Второй селектор — для варианта со ссылкой: там макрос отдаёт link__icon. */
+.button__icon,
+.button .link__icon {
+  width: var(--button-icon-width);
+  height: var(--button-icon-height);
   flex-shrink: 0;
   rotate: -90deg; /* в спрайте шеврон смотрит вниз */
 }
@@ -91,7 +109,8 @@
 }
 
 .button--outline:hover:not(:disabled, [aria-disabled='true']) {
-  background-color: color-mix(in srgb, var(--color-primary) 8%, transparent);
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
 }
 
 .button:active:not(:disabled, [aria-disabled='true']) {
@@ -103,7 +122,6 @@
   outline-offset: 3px;
 }
 
-/* Красное кольцо по красной заливке не видно. */
 .button--primary:focus-visible,
 .button--glow:focus-visible,
 .button--dark:focus-visible {

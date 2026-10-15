@@ -178,7 +178,7 @@ body {
   &::after {
     content: '';
     position: absolute;
-    top: 100%;
+    top: 80%;
     left: 0;
     right: 0;
     height: 100dvh;
@@ -218,6 +218,16 @@ body {
 }
 /* ========== */
 
+/* Карточка */
+.card--filled {
+  background-color: var(--color-surface-muted);
+}
+
+.card--black {
+  background-color: var(--color-black);
+}
+
+/* ========== */
 .visually-hidden {
   position: absolute;
   width: 1px;

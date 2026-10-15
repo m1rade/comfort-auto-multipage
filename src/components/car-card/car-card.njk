@@ -9,7 +9,8 @@
                  year=none, specs=none, tags=[], price=none, oldPrice=none, monthly=none,
                  actions=[], variant="bordered", headingLevel=3, id=none, class="", attrs="") %}
 
-  {%- set cls = "car-card car-card--" ~ variant ~ " car-card--" ~ imageLayout -%}
+  {%- set variantClass = "card--filled" if variant == "muted" else "car-card--" ~ variant -%}
+  {%- set cls = "car-card " ~ variantClass ~ " car-card--" ~ imageLayout -%}
   {%- if href %}{% set cls = cls ~ " car-card--linked" %}{% endif -%}
   {%- if class %}{% set cls = cls ~ " " ~ class %}{% endif -%}
 
@@ -28,7 +29,7 @@
       {%- endif %}
 
       {%- if favorite %}
-      {{ favoriteButton(id=favoriteId, added=favoriteAdded, size="", class="car-card__favorite",
+      {{ favoriteButton(id=favoriteId, added=favoriteAdded, class="car-card__favorite",
                         attrs='aria-label="Добавить ' ~ title ~ ' в избранное"') }}
       {%- endif %}
     </div>
@@ -50,8 +51,7 @@
       <ul class="car-card__tags">
         {%- for tag in tags %}
         <li>{{ chip(text=tag.text if tag.text else tag,
-                    variant=tag.variant if tag.variant else "dark-soft",
-                    size="sm", fontWeight="light",
+                    variant=tag.variant if tag.variant else "dark-soft", fontWeight="light",
                     class="car-card__tag" ~ (" " ~ tag.class if tag.class else "")) }}</li>
         {%- endfor %}
       </ul>
