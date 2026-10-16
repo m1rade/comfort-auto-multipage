@@ -54,34 +54,35 @@
 </section>
 
 <section class="brands__section container">
-  <div class="brands__filters card card--filled">
-    {{ select(name="model-1", placeholder="Модель", options=brandsSelector) }}
-    {{ select(name="model-2", placeholder="Модель", options=brandsSelector) }}
-    {{ button(href="/cars-new", text="Показать 10122 авто", variant="primary", class="brands__filters__btn") }}
-  </div>
+  <form action="/cars-new" method="get" class="brands__filters card card--filled">
+    {{ select(name="brand", placeholder="Марка", options=brandsSelector) }}
+    {{ select(name="model", placeholder="Модель", options=brandsSelector) }}
+    {{ button(type="submit", text="Показать 10122 авто", variant="primary", class="brands__filters__btn") }}
+  </form>
 
-  <div class="brands__container card">
-    {{ switcher(name="auto-type", label="Тип автомобиля", options=[{value: 'Все', label: 'Все'}, {value: 'Новые', label: 'Новые'}, {value: 'С пробегом', label: 'С пробегом'}], value="Все", class="brands__switcher") }}
+  <div class="brands__container card" data-link-switch='{"all": "/cars-new", "new": "/cars-new", "used": "/cars-used"}'>
+    {{ switcher(name="auto-type", label="Тип автомобиля", options=[{value: 'all', label: 'Все'}, {value: 'new', label: 'Новые'}, {value: 'used', label: 'С пробегом'}], value="all", class="brands__switcher") }}
 
-    <ul class="brands__list grid-cards">
-      {% for brand in brandsList %}
-      <li class="brand__item">
-        {{ link(href=brand.href, text=brand.label, label=brand.label) }}
-      </li>
-      {% endfor %}
-      <li class="brands__dropdown">
-        <wa-dropdown distance="4">
-          <wa-button appearance="filled" slot="trigger" with-caret class="brand__dropdown__trigger">Ещё</wa-button>
+    <nav aria-label="Марки автомобилей" data-link-switch-links>
+      <ul class="brands__list grid-cards">
+        {% for brand in brandsList %}
+        <li class="brand__item">
+          {{ link(href="/cars-new?brand=" ~ brand.slug, text=brand.label, label=brand.label) }}
+        </li>
+        {% endfor %}
+        <li class="brands__dropdown">
+          <wa-dropdown distance="4">
+            <wa-button appearance="filled" slot="trigger" with-caret class="brand__dropdown__trigger">Ещё</wa-button>
 
-          {% for item in moreBrands %}
-          <wa-dropdown-item href="{{item.href}}">
-            {{ item.label }}
-          </wa-dropdown-item>
-          {% endfor %}
-        </wa-dropdown>
-
-      </li>
-    </ul>
+            {% for item in moreBrands %}
+            <wa-dropdown-item href="/cars-new?brand={{ item.slug }}">
+              {{ item.label }}
+            </wa-dropdown-item>
+            {% endfor %}
+          </wa-dropdown>
+        </li>
+      </ul>
+    </nav>
   </div>
 
   <div class="auto-type">
@@ -161,8 +162,8 @@
       <div class="guarantee__media-container">
         <img class="image offer-decor offer-decor__decor-5" src="/src/assets/img/Guarantee-metalic.png" alt="Декор"
           loading="lazy" />
-        <img class="image offer-decor offer-decor__decor-6" src="/src/assets/img/metalic-star.png" alt="Декор"
-          loading="lazy" />
+        <img id="offer-decor__decor-6" class="image offer-decor offer-decor__decor-6"
+          src="/src/assets/img/metalic-star.png" alt="Декор" loading="lazy" />
         <img class="image offer-decor offer-decor__decor-7" src="/src/assets/img/metalic-star.png" alt="Декор"
           loading="lazy" />
       </div>

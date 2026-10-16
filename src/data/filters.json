@@ -1,84 +1,286 @@
 {
   "brandsSelector": [
-    { "value": "Changan", "label": "Changan" },
-    { "value": "Belgee", "label": "Belgee" },
-    { "value": "Geely", "label": "Geely" },
-    { "value": "Hyundai", "label": "Hyundai" }
+    {
+      "value": "Changan",
+      "label": "Changan"
+    },
+    {
+      "value": "Belgee",
+      "label": "Belgee"
+    },
+    {
+      "value": "Geely",
+      "label": "Geely"
+    },
+    {
+      "value": "Hyundai",
+      "label": "Hyundai"
+    }
   ],
   "brandsList": [
-    { "label": "Baic", "href": "/cars-new?brand=baic" },
-    { "label": "Belgee", "href": "/cars-new?brand=belgee" },
-    { "label": "Changan", "href": "/cars-new?brand=changan" },
-    { "label": "Chery", "href": "/cars-new?brand=chery" },
-    { "label": "Chevrolet", "href": "/cars-new?brand=chevrolet" },
-    { "label": "Citroen", "href": "/cars-new?brand=citroen" },
-    { "label": "Datsun", "href": "/cars-new?brand=datsun" },
-    { "label": "DongFeng", "href": "/cars-new?brand=dongfeng" },
-    { "label": "Exeed", "href": "/cars-new?brand=exeed" },
-    { "label": "Faw", "href": "/cars-new?brand=faw" },
-    { "label": "Ford", "href": "/cars-new?brand=ford" },
-    { "label": "GAC", "href": "/cars-new?brand=gac" },
-    { "label": "Geely", "href": "/cars-new?brand=geely" },
-    { "label": "Great Wall", "href": "/cars-new?brand=great-wall" },
-    { "label": "Haval", "href": "/cars-new?brand=haval" },
-    { "label": "Hyundai", "href": "/cars-new?brand=hyundai" },
-    { "label": "JAC", "href": "/cars-new?brand=jac" }
+    {
+      "label": "Baic",
+      "slug": "baic"
+    },
+    {
+      "label": "Belgee",
+      "slug": "belgee"
+    },
+    {
+      "label": "Changan",
+      "slug": "changan"
+    },
+    {
+      "label": "Chery",
+      "slug": "chery"
+    },
+    {
+      "label": "Chevrolet",
+      "slug": "chevrolet"
+    },
+    {
+      "label": "Citroen",
+      "slug": "citroen"
+    },
+    {
+      "label": "Datsun",
+      "slug": "datsun"
+    },
+    {
+      "label": "DongFeng",
+      "slug": "dongfeng"
+    },
+    {
+      "label": "Exeed",
+      "slug": "exeed"
+    },
+    {
+      "label": "Faw",
+      "slug": "faw"
+    },
+    {
+      "label": "Ford",
+      "slug": "ford"
+    },
+    {
+      "label": "GAC",
+      "slug": "gac"
+    },
+    {
+      "label": "Geely",
+      "slug": "geely"
+    },
+    {
+      "label": "Great Wall",
+      "slug": "great-wall"
+    },
+    {
+      "label": "Haval",
+      "slug": "haval"
+    },
+    {
+      "label": "Hyundai",
+      "slug": "hyundai"
+    },
+    {
+      "label": "JAC",
+      "slug": "jac"
+    }
   ],
   "moreBrands": [
-    { "label": "Jaecoo", "href": "/cars-new?brand=jaecoo" },
-    { "label": "Jeep", "href": "/cars-new?brand=jeep" },
-    { "label": "Jeland", "href": "/cars-new?brand=jeland" },
-    { "label": "Jetour", "href": "/cars-new?brand=jetour" },
-    { "label": "Jetta", "href": "/cars-new?brand=jetta" },
-    { "label": "Kaiyi", "href": "/cars-new?brand=kaiyi" },
-    { "label": "Kia", "href": "/cars-new?brand=kia" },
-    { "label": "Lada", "href": "/cars-new?brand=lada" },
-    { "label": "Lifan", "href": "/cars-new?brand=lifan" },
-    { "label": "Livan", "href": "/cars-new?brand=livan" },
-    { "label": "Mazda", "href": "/cars-new?brand=mazda" },
-    { "label": "MG", "href": "/cars-new?brand=mg" },
-    { "label": "Mitsubishi", "href": "/cars-new?brand=mitsubishi" },
-    { "label": "Nissan", "href": "/cars-new?brand=nissan" },
-    { "label": "Omoda", "href": "/cars-new?brand=omoda" },
-    { "label": "Opel", "href": "/cars-new?brand=opel" },
-    { "label": "Peugeot", "href": "/cars-new?brand=peugeot" },
-    { "label": "Ravon", "href": "/cars-new?brand=ravon" },
-    { "label": "Renault", "href": "/cars-new?brand=renault" },
-    { "label": "Skoda", "href": "/cars-new?brand=skoda" },
-    { "label": "Solaris", "href": "/cars-new?brand=solaris" },
-    { "label": "Sollers", "href": "/cars-new?brand=sollers" },
-    { "label": "SsangYong", "href": "/cars-new?brand=ssangyong" },
-    { "label": "Subaru", "href": "/cars-new?brand=subaru" },
-    { "label": "Suzuki", "href": "/cars-new?brand=suzuki" },
-    { "label": "SWM", "href": "/cars-new?brand=swm" },
-    { "label": "Tank", "href": "/cars-new?brand=tank" },
-    { "label": "Tenet", "href": "/cars-new?brand=tenet" },
-    { "label": "Toyota", "href": "/cars-new?brand=toyota" },
-    { "label": "UAZ", "href": "/cars-new?brand=uaz" },
-    { "label": "Volga", "href": "/cars-new?brand=volga" },
-    { "label": "Volkswagen", "href": "/cars-new?brand=volkswagen" },
-    { "label": "Москвич", "href": "/cars-new?brand=moskvich" }
+    {
+      "label": "Jaecoo",
+      "slug": "jaecoo"
+    },
+    {
+      "label": "Jeep",
+      "slug": "jeep"
+    },
+    {
+      "label": "Jeland",
+      "slug": "jeland"
+    },
+    {
+      "label": "Jetour",
+      "slug": "jetour"
+    },
+    {
+      "label": "Jetta",
+      "slug": "jetta"
+    },
+    {
+      "label": "Kaiyi",
+      "slug": "kaiyi"
+    },
+    {
+      "label": "Kia",
+      "slug": "kia"
+    },
+    {
+      "label": "Lada",
+      "slug": "lada"
+    },
+    {
+      "label": "Lifan",
+      "slug": "lifan"
+    },
+    {
+      "label": "Livan",
+      "slug": "livan"
+    },
+    {
+      "label": "Mazda",
+      "slug": "mazda"
+    },
+    {
+      "label": "MG",
+      "slug": "mg"
+    },
+    {
+      "label": "Mitsubishi",
+      "slug": "mitsubishi"
+    },
+    {
+      "label": "Nissan",
+      "slug": "nissan"
+    },
+    {
+      "label": "Omoda",
+      "slug": "omoda"
+    },
+    {
+      "label": "Opel",
+      "slug": "opel"
+    },
+    {
+      "label": "Peugeot",
+      "slug": "peugeot"
+    },
+    {
+      "label": "Ravon",
+      "slug": "ravon"
+    },
+    {
+      "label": "Renault",
+      "slug": "renault"
+    },
+    {
+      "label": "Skoda",
+      "slug": "skoda"
+    },
+    {
+      "label": "Solaris",
+      "slug": "solaris"
+    },
+    {
+      "label": "Sollers",
+      "slug": "sollers"
+    },
+    {
+      "label": "SsangYong",
+      "slug": "ssangyong"
+    },
+    {
+      "label": "Subaru",
+      "slug": "subaru"
+    },
+    {
+      "label": "Suzuki",
+      "slug": "suzuki"
+    },
+    {
+      "label": "SWM",
+      "slug": "swm"
+    },
+    {
+      "label": "Tank",
+      "slug": "tank"
+    },
+    {
+      "label": "Tenet",
+      "slug": "tenet"
+    },
+    {
+      "label": "Toyota",
+      "slug": "toyota"
+    },
+    {
+      "label": "UAZ",
+      "slug": "uaz"
+    },
+    {
+      "label": "Volga",
+      "slug": "volga"
+    },
+    {
+      "label": "Volkswagen",
+      "slug": "volkswagen"
+    },
+    {
+      "label": "Москвич",
+      "slug": "moskvich"
+    }
   ],
   "carTypes": [
-    { "label": "Бюджетные", "image": "/src/assets/img/budget-car.png", "href": "/cars-new?type=budget" },
+    {
+      "label": "Бюджетные",
+      "image": "/src/assets/img/budget-car.png",
+      "href": "/cars-new?type=budget"
+    },
     {
       "label": "Средний класс",
       "image": "/src/assets/img/middle-class-car.png",
       "href": "/cars-new?type=middle-class"
     },
-    { "label": "Премиальные", "image": "/src/assets/img/premium-car.png", "href": "/cars-new?type=premium" },
-    { "label": "Спортивные", "image": "/src/assets/img/sport-car.png", "href": "/cars-new?type=sport" },
-    { "label": "Внедорожники", "image": "/src/assets/img/suv-car.png", "href": "/cars-new?type=suv" },
-    { "label": "Минивэны", "image": "/src/assets/img/minivan-car.png", "href": "/cars-new?type=minivan" },
-    { "label": "Бюджетные", "image": "/src/assets/img/budget-car.png", "href": "/cars-new?type=budget" },
+    {
+      "label": "Премиальные",
+      "image": "/src/assets/img/premium-car.png",
+      "href": "/cars-new?type=premium"
+    },
+    {
+      "label": "Спортивные",
+      "image": "/src/assets/img/sport-car.png",
+      "href": "/cars-new?type=sport"
+    },
+    {
+      "label": "Внедорожники",
+      "image": "/src/assets/img/suv-car.png",
+      "href": "/cars-new?type=suv"
+    },
+    {
+      "label": "Минивэны",
+      "image": "/src/assets/img/minivan-car.png",
+      "href": "/cars-new?type=minivan"
+    },
+    {
+      "label": "Бюджетные",
+      "image": "/src/assets/img/budget-car.png",
+      "href": "/cars-new?type=budget"
+    },
     {
       "label": "Средний класс",
       "image": "/src/assets/img/middle-class-car.png",
       "href": "/cars-new?type=middle-class"
     },
-    { "label": "Премиальные", "image": "/src/assets/img/premium-car.png", "href": "/cars-new?type=premium" },
-    { "label": "Спортивные", "image": "/src/assets/img/sport-car.png", "href": "/cars-new?type=sport" },
-    { "label": "Внедорожники", "image": "/src/assets/img/suv-car.png", "href": "/cars-new?type=suv" },
-    { "label": "Минивэны", "image": "/src/assets/img/minivan-car.png", "href": "/cars-new?type=minivan" }
+    {
+      "label": "Премиальные",
+      "image": "/src/assets/img/premium-car.png",
+      "href": "/cars-new?type=premium"
+    },
+    {
+      "label": "Спортивные",
+      "image": "/src/assets/img/sport-car.png",
+      "href": "/cars-new?type=sport"
+    },
+    {
+      "label": "Внедорожники",
+      "image": "/src/assets/img/suv-car.png",
+      "href": "/cars-new?type=suv"
+    },
+    {
+      "label": "Минивэны",
+      "image": "/src/assets/img/minivan-car.png",
+      "href": "/cars-new?type=minivan"
+    }
   ]
 }
