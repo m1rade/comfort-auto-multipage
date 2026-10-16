@@ -1,4 +1,86 @@
+.address {
+  width: 100%;
+  height: clamp(264px, 41.04vw, 628px);
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: var(--radius-20);
+  box-shadow: 0 4px 26.1px 0 rgba(0, 0, 0, 0.25);
+}
+
+.map__container {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+
 .address__container {
-  width: 500px;
-  height: 500px;
+  position: absolute;
+  z-index: 0;
+  inset-inline: var(--spacing-20);
+  bottom: var(--spacing-10);
+
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.3125rem, 1.04vw, 1.25rem);
+  /* 5 → 20 */
+  padding: clamp(0.3125rem, 1.04vw, 1.25rem);
+  /* 5 → 20 */
+  border-radius: clamp(0.5rem, 1.56vw, 1.875rem);
+  /* 8 → 30 */
+
+  --button-font-size: clamp(var(--font-size-10), 0.37rem + 1.046vw, var(--font-size-26));
+  /* 10 → 26 */
+  --button-padding-block: clamp(0.352rem, 1.04vw, 1.25rem);
+  /* 5.6 → 20 */
+  --button-padding-inline: clamp(0.527rem, 1.56vw, 1.875rem);
+  /* 8.4 → 30 */
+  --button-radius: clamp(0.352rem, 1.04vw, 1.25rem);
+  /* 5.6 → 20 */
+}
+
+.address__details {
+  /* Иконка — доля соседнего текста: 42 / 26 по десктопному макету. */
+  --icon-size: 1.62em;
+
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.352rem, 1.04vw, 1.25rem);
+  /* 5.6 → 20 */
+  font-size: clamp(var(--font-size-10), 0.37rem + 1.046vw, var(--font-size-26));
+  /* 10 → 26 */
+}
+
+.address__row {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.246rem, 0.73vw, 0.875rem);
+  /* 3.9 → 14 */
+}
+
+.address__action {
+  gap: clamp(0.176rem, 0.52vw, 0.625rem);
+  /* 2.8 → 10 */
+}
+
+@media (--sm) {
+  .address__container {
+    inset-inline: unset;
+    left: var(--spacing-20);
+  }
+}
+
+@media (--lg) {
+  .address {
+    border-radius: var(--radius-10);
+  }
+
+  .address__container {
+    inset-inline: var(--spacing-20) auto;
+    bottom: var(--spacing-20);
+  }
+
+  .map__container {
+    box-shadow: none;
+  }
 }

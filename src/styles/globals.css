@@ -241,6 +241,10 @@ body {
   background-color: var(--color-black);
 }
 
+.card--light {
+  background-color: var(--color-white);
+}
+
 @media (--md) {
   .card {
     border-radius: var(--radius-20);

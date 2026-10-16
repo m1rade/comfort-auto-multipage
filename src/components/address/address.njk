@@ -1,9 +1,38 @@
+{% from 'components/button/button.njk' import button %}
+{% from 'components/icon/icon.njk' import icon %}
+
 {% macro address(class="", attrs="") %}
 
-<section class={{ class }} {{ attrs | safe }}>
+<section class="{{ class }}" {{ attrs | safe }}>
   <h3 class="section-title">
     Где нас можно найти
   </h3>
+
+  <div class="address">
+    <div class="map__container">
+      <img class="image" src="/src/assets/img/map-image.jpg" alt="Карта" loading="lazy" />
+    </div>
+
+    <div class="address__container card--light">
+      <address class="address__details">
+        <p class="address__row">
+          {{ icon(name="location", class="address__icon") }}
+          <span>г. Ростов-на-Дону, ул. Малиновского, д. 54А/1</span>
+        </p>
+        <p class="address__row">
+          {{ icon(name="phone", class="address__icon") }}
+          <a class="address__phone" href="tel:88007005282">8 800 700-52-82</a>
+        </p>
+        <p class="address__row">
+          {{ icon(name="clock", class="address__icon") }}
+          <span>Ежедневно с 9:00 до 21:00</span>
+        </p>
+      </address>
+
+      {{ button(text="Позвонить", href="tel:88007005282", variant="primary", full=true, class="address__action") }}
+      {{ button(text="Построить маршрут", href="#", variant="muted", full=true) }}
+    </div>
+  </div>
 </section>
 
 {% endmacro %}

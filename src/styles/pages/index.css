@@ -745,6 +745,7 @@
     grid-template-columns: 33fr 50fr;
   }
 }
+
 /* ================= */
 
 /* Отзывы. Число карточек в кадре дискретное, поэтому растёт ступенями;
@@ -784,4 +785,11 @@
   margin-block: calc(var(--reviews-room) * -1);
   padding-inline: var(--container-padding);
   margin-inline: calc(var(--container-padding) * -1);
+}
+
+/* ======================== */
+
+/* Адрес */
+.address__section {
+  margin-bottom: clamp(1.25rem, 2.61vw, 2.5rem); /* 20-40px */
 }
