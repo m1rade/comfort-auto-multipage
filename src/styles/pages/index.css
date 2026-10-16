@@ -28,7 +28,8 @@
   justify-content: space-between;
   --container-width: 80%;
   /* Снизу место занято буллетами слайдера, поэтому отступ больше верхнего. */
-  padding-block: 6.625rem 3rem; /* 106, 48 */
+  padding-block: 6.625rem 3rem;
+  /* 106, 48 */
   text-align: center;
   text-wrap: balance;
 
@@ -37,10 +38,11 @@
 
 .hero__title {
   font-family: var(--font-display);
-  font-size: clamp(var(--font-size-40), 2.118rem + 1.569vw, var(--font-size-64)); /* 40 → 64 */
+  font-size: clamp(var(--font-size-40), 2.118rem + 1.569vw, var(--font-size-64));
+  /* 40 → 64 */
   font-weight: var(--font-weight-regular);
   text-transform: uppercase;
-  text-shadow: 0 4px 9.3px rgba(0, 0, 0, 0.25);
+  text-shadow: var(--color-text-shadow);
 }
 
 .hero__pitch {
@@ -51,7 +53,8 @@
 }
 
 .hero__subtitle {
-  font-size: clamp(var(--font-size-12), 0.559rem + 0.784vw, var(--font-size-24)); /* 12 → 24 */
+  font-size: clamp(var(--font-size-12), 0.559rem + 0.784vw, var(--font-size-24));
+  /* 12 → 24 */
   font-weight: var(--font-weight-light);
 }
 
@@ -69,7 +72,8 @@
 
 .hero .slider__bullets {
   position: absolute;
-  bottom: 0.8125rem; /* 13 */
+  bottom: 0.8125rem;
+  /* 13 */
   left: 0;
   right: 0;
   z-index: 0;
@@ -104,4 +108,208 @@
     flex: 0 0 auto;
     padding: var(--spacing-15) var(--spacing-20);
   }
+}
+
+/* Brands */
+.brands__section {
+  display: flex;
+  flex-direction: column;
+  margin-top: clamp(1.25rem, 1.56vw, 1.875rem); /* 20 → 30 */
+  margin-bottom: clamp(3.75rem, 6.25vw, 7.5rem); /* 60 → 120 */
+}
+
+.brands__filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-10);
+  padding: var(--spacing-10);
+
+  margin-bottom: var(--spacing-10);
+}
+
+.brands__filters__btn {
+  --button-min-height: 0;
+  width: 100%;
+}
+
+.brands__container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  margin-bottom: var(--spacing-24);
+}
+
+.brands__switcher {
+  --switcher-font-size: clamp(var(--font-size-12), 0.559rem + 0.784vw, var(--font-size-24));
+
+  & .switcher__option {
+    min-height: 100%;
+  }
+}
+
+.brands__list {
+  --card-width: 110px;
+  --grid-gap: 10px;
+}
+
+.brand__item {
+  display: flex;
+  padding: var(--spacing-10);
+  justify-content: center;
+  align-items: center;
+  border-radius: var(--radius-8);
+
+  font-size: clamp(var(--font-size-12), 0.559rem + 0.784vw, var(--font-size-24));
+  /* 12 → 24 */
+
+  background-color: var(--color-surface-chip);
+
+  &:hover,
+  &:focus-within {
+    background-color: color-mix(in srgb, var(--color-surface-chip) 88%, #fff);
+  }
+}
+
+.brands__dropdown {
+  --wa-color-neutral-fill-normal: var(--color-surface-muted);
+  --wa-color-neutral-on-normal: var(--color-text-light);
+
+  --wa-color-mix-hover: var(--color-black) 8%;
+  --wa-color-mix-active: var(--color-black) 8%;
+  --wa-button-transform-active: scale(0.9875);
+  --wa-button-transform-hover: background-color 0.2s,
+    color 0.2s;
+  --wa-border-radius-s: var(--radius-10);
+  --wa-line-height-condensed: var(--line-height-tight);
+  --wa-font-size-m: clamp(var(--font-size-12), 0.559rem + 0.784vw, var(--font-size-24));
+  --wa-form-control-border-radius: var(--radius-8);
+  --wa-form-control-padding-inline: var(--spacing-10);
+
+  &:not(:defined) {
+    content-visibility: hidden;
+    min-height: 0;
+  }
+
+  & ::part(start) {
+    display: none;
+  }
+
+  & ::part(button) {
+    padding: var(--spacing-10);
+    background-color: var(--color-primary);
+
+    &::active {
+      background-color: unset;
+      color: unset;
+    }
+  }
+
+  & ::part(menu) {
+    padding: var(--spacing-5);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-10);
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-sm);
+  }
+
+  & .brand__dropdown__trigger {
+    width: 100%;
+  }
+}
+
+@media (--lg) {
+  .brands__filters {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--spacing-20);
+    padding: var(--spacing-15) var(--spacing-30);
+
+    margin: 0 auto var(--spacing-60);
+  }
+
+  .brands__filters__btn {
+    width: unset;
+    max-height: 55px;
+  }
+
+  .brands__list {
+    --card-width: 163px;
+    --grid-gap: var(--spacing-30);
+    row-gap: var(--spacing-20);
+  }
+
+  .brand__item {
+    border-radius: var(--radius-10);
+    justify-content: flex-start;
+  }
+
+  .brands__container {
+    background-color: var(--color-surface-muted);
+    padding: var(--spacing-20) var(--spacing-20) var(--spacing-40);
+    gap: var(--spacing-30);
+    margin-bottom: var(--spacing-30);
+  }
+
+  .brands__switcher {
+    max-width: 640px;
+    width: 100%;
+  }
+
+  .brands__dropdown {
+    --wa-form-control-border-radius: var(--radius-10);
+
+    & ::part(button) {
+      justify-content: space-between;
+    }
+  }
+}
+
+/* Типы автомобилей */
+.auto-type {
+  margin-top: 33px;
+}
+
+/* Число карточек в кадре резиной не выражается — оно дискретное, поэтому растёт ступенями. */
+.auto-type__slider {
+  --slider-snap: proximity;
+  --auto-type-visible: 2;
+  --slider-gap: clamp(0.625rem, 1.04vw, 1.25rem);
+  /* 10 → 20 */
+  --slider-slide: calc((100% - (var(--auto-type-visible) - 1) * var(--slider-gap)) / var(--auto-type-visible));
+}
+
+@media (--sm) {
+  .auto-type__slider {
+    --auto-type-visible: 3;
+  }
+}
+
+@media (--md) {
+  .auto-type__slider {
+    --auto-type-visible: 4;
+  }
+}
+
+@media (--xl) {
+  .auto-type__slider {
+    --auto-type-visible: 5;
+  }
+}
+
+@media (--2xl) {
+  .auto-type__slider {
+    --auto-type-visible: 6;
+  }
+}
+
+.auto-type__slider .slider__track {
+  --auto-type-room-block: var(--spacing-120);
+  --auto-type-room-inline: var(--container-padding);
+  --slider-scroll-padding: var(--auto-type-room-inline);
+
+  padding-top: 40px;
+  padding-bottom: var(--auto-type-room-block);
+  margin-bottom: calc(var(--auto-type-room-block) * -1);
+  padding-inline: var(--auto-type-room-inline);
+  margin-inline: calc(var(--auto-type-room-inline) * -1);
 }

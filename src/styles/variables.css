@@ -1,21 +1,29 @@
 :root {
   /* --- Цвет ------------------------------------------------------------- */
-  --color-primary: #db282b; /* кнопки, акценты, цена в рассрочку */
+  --color-primary: #db282b;
+  /* кнопки, акценты, цена в рассрочку */
   --color-text-dark: #000;
   --color-text-light: #fff;
   --color-surface: #fff;
-  --color-text-muted: #666; /* плейсхолдеры, неактивные табы */
+  --color-text-muted: #666;
+  /* плейсхолдеры, неактивные табы */
 
-  --color-surface-muted: #f2f3f5; /* подложка фильтра */
+  --color-surface-muted: #f2f3f5;
+  /* подложка фильтра */
   --color-surface-chip: #dadde2;
   --color-surface-chip-primary: rgba(219, 40, 43, 0.302);
-  --color-surface-subtle: #f7f7f8; /* заливка селекта на мобилке */
-  --color-surface-search: #f4f4f4; /* поле поиска в хедере */
+  --color-surface-subtle: #f7f7f8;
+  /* заливка селекта на мобилке */
+  --color-surface-search: #f4f4f4;
+  /* поле поиска в хедере */
 
-  --color-header-bg: rgba(255, 255, 255, 0.2); /* хедер поверх героя */
+  --color-header-bg: rgba(255, 255, 255, 0.2);
+  /* хедер поверх героя */
   --color-header-border: rgba(255, 255, 255, 0.3);
-  --color-scrim: rgba(0, 0, 0, 0.3); /* подложка формы на фото */
+  --color-scrim: rgba(0, 0, 0, 0.3);
+  /* подложка формы на фото */
   --color-overlay: rgba(0, 0, 0, 0.60);
+  --color-text-shadow: 0 4px 9.3px rgba(0, 0, 0, 0.25);
 
   --color-black: #000;
 
@@ -130,16 +138,25 @@
      Рядом с каждым clamp оставляем макетные значения комментарием: 20 → 60.
   ------------------------------------------------------------------------ */
 
-  --container-width: 1800px; /* работает только на десктопе: на узких экранах min() в .container всё равно берёт 100% */
+  --container-width: 1800px;
+  /* работает только на десктопе: на узких экранах min() в .container всё равно берёт 100% */
   --container-padding: var(--spacing-20);
-  --header-height: auto; /* на мобилке высоту задаёт содержимое */
-  --nav-gap: clamp(1.25rem, 6.25vw, 7.5rem); /* 20 → 120 */
+  --header-height: auto;
+  /* на мобилке высоту задаёт содержимое */
+  --nav-gap: clamp(1.25rem, 6.25vw, 7.5rem);
+  /* 20 → 120 */
 
   --card-width: 435px;
   --grid-gap: 20px;
 
   --icon-size: 24px;
   --form-field-min-height: 44px;
+
+  /* Стили Web Awesome */
+  --wa-transition-fast: 0.1s;
+  --wa-transition-normal: 0.2s;
+  --wa-transition-slow: 0.3s;
+  --wa-transition-easing: ease;
 }
 
 /* Всё, что может тянуться без

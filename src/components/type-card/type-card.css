@@ -1,0 +1,59 @@
+.type-card {
+  container-type: inline-size;
+  position: relative;
+  display: block;
+  aspect-ratio: 283 / 195;
+  color: var(--color-text-dark);
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
+}
+
+.type-card__image {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  width: 100%;
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.type-card__panel {
+  position: absolute;
+  inset: 26cqi 0 0; /* 44 → 80 — наезд картинки */
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 5cqi 7cqi; /* 12 → 20 снизу */
+  border-radius: clamp(var(--radius-20), 10.6cqi, var(--radius-30)); /* 20 → 30 */
+  background-color: var(--color-surface-muted);
+}
+
+/* Тень под колёсами */
+.type-card__panel::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 12.7cqi; /* 21.7 → 36 от верха плашки */
+  inset-inline-start: 50%;
+  width: 75.3cqi; /* 128 → 213 */
+  height: 7cqi;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0));
+}
+
+.type-card__title {
+  position: relative;
+  font-size: clamp(var(--font-size-14), -0.065rem + 8.85cqi, var(--font-size-24)); /* 14 → 24 */
+  text-align: center;
+  text-wrap: balance;
+}
+
+.type-card:is(:hover, :focus-visible) {
+  z-index: 1;
+  transform: scale(1.09);
+  filter:
+    drop-shadow(0 4px 8.6px rgba(0, 0, 0, 0.25))
+    drop-shadow(0 4px 33.5px rgba(0, 0, 0, 0.25));
+}

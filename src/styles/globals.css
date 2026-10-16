@@ -54,7 +54,8 @@ ol {
   margin: 0;
   padding: 0;
   border: 0;
-  min-inline-size: 0; /* fieldset по умолчанию не даёт содержимому сжиматься */
+  min-inline-size: 0;
+  /* fieldset по умолчанию не даёт содержимому сжиматься */
 }
 
 *:focus-visible {
@@ -63,6 +64,7 @@ ol {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -156,6 +158,11 @@ body {
   gap: var(--grid-gap);
 }
 
+.section {
+  margin-block: 1.875rem;
+  /* 30px */
+}
+
 .section-title {
   font-family: var(--font-display);
   font-size: var(--font-size-64);
@@ -163,6 +170,12 @@ body {
   line-height: var(--line-height-tight);
   letter-spacing: var(--letter-spacing-display);
   text-transform: uppercase;
+}
+
+@media (--lg) {
+  .section {
+    margin-block: 7.5rem 0; /* 120px */
+  }
 }
 
 /* Анимация раскрытия Внутри .expand обязателен один элемент-обёртка —
@@ -188,7 +201,7 @@ body {
     pointer-events: none;
     transition: opacity 0.3s ease-in-out;
   }
-  
+
   &.is-open::after {
     opacity: 1;
   }
@@ -216,15 +229,32 @@ body {
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+
 /* ========== */
 
 /* Карточка */
+.card {
+  border-radius: var(--radius-10);
+}
+
 .card--filled {
   background-color: var(--color-surface-muted);
 }
 
 .card--black {
   background-color: var(--color-black);
+}
+
+@media (--md) {
+  .card {
+    border-radius: var(--radius-20);
+  }
+}
+
+@media (--lg) {
+  .card {
+      border-radius: var(--radius-30);
+    }
 }
 
 /* ========== */

@@ -64,8 +64,6 @@
   width: fit-content;
 }
 
-
-
 .switcher__option:hover:not(
     :has(.switcher__control:is(:checked, :disabled)),
     [aria-current],
@@ -80,7 +78,6 @@
 
 @media (--lg) {
   .switcher__list {
-    gap: var(--spacing-3);
     padding: var(--spacing-10);
     border-radius: var(--radius-30);
     background-color: var(--color-white);

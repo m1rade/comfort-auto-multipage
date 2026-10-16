@@ -18,8 +18,13 @@ const init = root => {
   const offsetOf = slide =>
     track.scrollLeft + slide.getBoundingClientRect().left - track.getBoundingClientRect().left;
 
-  const goTo = index => {
-    const target = slides[(index + slides.length) % slides.length];
+  // Зацикливание нужно только автопереходу по окончании ролика: по стрелке
+  // список должен упираться в край, а не перескакивать на другой конец.
+  const goTo = (index, wrap = false) => {
+    const last = slides.length - 1;
+    const target = wrap
+      ? slides[(index + slides.length) % slides.length]
+      : slides[Math.min(Math.max(index, 0), last)];
     track.scrollTo({ left: offsetOf(target) });
   };
 
@@ -65,6 +70,19 @@ const init = root => {
     playActive();
   };
 
+  const prev = root.querySelector('[data-slider-prev]');
+  const next = root.querySelector('[data-slider-next]');
+
+  // Упор меряем по треку, а не по номеру слайда: когда в кадре их несколько,
+  // список кончается раньше, чем последний слайд доедет до начала трека.
+  const syncArrows = () => {
+    if (!prev && !next) return;
+
+    const max = track.scrollWidth - track.clientWidth;
+    if (prev) prev.disabled = track.scrollLeft <= 1;
+    if (next) next.disabled = track.scrollLeft >= max - 1;
+  };
+
   // Активным считаем слайд, ближе всего подъехавший к началу трека: это
   // работает и когда слайд уже контейнера и соседи видны одновременно.
   const sync = () => {
@@ -81,6 +99,7 @@ const init = root => {
     });
 
     setActive(nearest);
+    syncArrows();
   };
 
   let ticking = false;
@@ -97,12 +116,12 @@ const init = root => {
     { passive: true },
   );
 
-  root.querySelector('[data-slider-prev]')?.addEventListener('click', () => goTo(active - 1));
-  root.querySelector('[data-slider-next]')?.addEventListener('click', () => goTo(active + 1));
+  prev?.addEventListener('click', () => goTo(active - 1));
+  next?.addEventListener('click', () => goTo(active + 1));
 
   videos.forEach((video, index) => {
     video?.addEventListener('ended', () => {
-      if (index === active) goTo(active + 1);
+      if (index === active) goTo(active + 1, true);
     });
   });
 
@@ -115,7 +134,11 @@ const init = root => {
     ).observe(root);
   }
 
+  // Число слайдов в кадре меняется с шириной — вместе с ним едет и упор.
+  if (prev || next) new ResizeObserver(syncArrows).observe(track);
+
   bullets[0]?.setAttribute('aria-current', 'true');
+  syncArrows();
   playActive();
 };
 

@@ -1,0 +1,14 @@
+{% macro typeCard(label, href="#", image=none, imageAlt="", id=none, class="", attrs="") %}
+
+{%- set cls = "type-card" -%}
+{%- if class %}{% set cls = cls ~ " " ~ class %}{% endif -%}
+
+<a class="{{ cls }}" href="{{ href }}" {% if id %}id="{{ id }}"{% endif %} {{ attrs | safe }}>
+  {%- if image %}
+  <img class="type-card__image" src="{{ image }}" alt="{{ imageAlt }}" loading="lazy" decoding="async">
+  {%- endif %}
+  <span class="type-card__panel">
+    <span class="type-card__title">{{ label }}</span>
+  </span>
+</a>
+{% endmacro %}

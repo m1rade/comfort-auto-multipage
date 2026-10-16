@@ -6,7 +6,8 @@
      --slider-slide      ширина слайда; меньше 100% — виден край соседнего
      --slider-snap       mandatory прижимает всегда, proximity отпускает
      --slider-snap-stop  always запрещает проскочить слайд одним махом
-     --slider-scroll-padding  отступ точки привязки от края трека */
+     --slider-scroll-padding  отступ точки привязки от края трека
+     --slider-arrow-size, --slider-arrow-gap  размер стрелки и зазор между ними */
 .slider {
   --slider-slide: 100%;
   --slider-gap: 0px;
@@ -15,6 +16,8 @@
   --slider-scroll-padding: 0px;
   --slider-bullet-size: 11px;
   --slider-bullet-gap: 10px;
+  --slider-arrow-size: var(--icon-size);
+  --slider-arrow-gap: var(--spacing-10);
 
   position: relative;
   height: 100%;
@@ -34,6 +37,7 @@
   overscroll-behavior-inline: contain;
 
   scrollbar-width: none;
+  isolation: isolate;
 }
 
 .slider__track::-webkit-scrollbar {
@@ -70,31 +74,27 @@
 }
 
 /* --- Стрелки ------------------------------------------------------------ */
-
 .slider__arrow {
   position: absolute;
-  top: 50%;
-  translate: 0 -50%;
+  inset-block-start: calc(var(--slider-arrow-size) / -2);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0;
-  border: none;
-  background: none;
-  color: inherit;
-  cursor: pointer;
-}
-
-.slider__arrow--prev {
-  left: 0;
+  width: var(--slider-arrow-size);
+  height: var(--slider-arrow-size);
 }
 
 .slider__arrow--next {
-  right: 0;
+  inset-inline-end: 0;
 }
 
 .slider__arrow--prev {
-  rotate: 180deg;
+  inset-inline-end: calc(var(--slider-arrow-size) + var(--slider-arrow-gap));
+}
+
+.slider__arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
 }
 
 

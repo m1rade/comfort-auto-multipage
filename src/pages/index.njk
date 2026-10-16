@@ -1,6 +1,11 @@
 {% extends "layouts/base.njk" %}
 {% from 'components/slider/slider.njk' import slider %}
 {% from 'components/button/button.njk' import button %}
+{% from 'components/select/select.njk' import select %}
+{% from 'components/switcher/switcher.njk' import switcher %}
+{% from 'components/type-card/type-card.njk' import typeCard %}
+{% from 'components/link/link.njk' import link %}
+{% from 'components/carCard/carCard.njk' import carCard %}
 
 {% block title %}Главная — Комфорт Авто{% endblock %}
 
@@ -16,7 +21,7 @@
     {#- Первый ролик нужен сразу, остальным preload снимает скрипт в момент
         показа — иначе первый экран тянул бы все видео разом. -#}
     <video class="hero__video" muted playsinline preload="{{ 'metadata' if loop.first else 'none' }}"
-      {% if slide.position %}style="--hero-video-position: {{ slide.position }}"{% endif %}>
+      {% if slide.position %}style="--hero-video-position: {{ slide.position }}" {% endif %}>
       {%- if slide.srcMobile %}
       <source src="{{ slide.srcMobile }}" media="(max-width: 1023px)" type="video/mp4">
       {%- endif %}
@@ -42,5 +47,57 @@
   </li>
   {%- endfor %}
   {% endcall %}
+</section>
+
+<section class="brands__section container">
+  <div class="brands__filters card card--filled">
+    {{ select(name="model-1", placeholder="Модель", options=brandsSelector) }}
+    {{ select(name="model-2", placeholder="Модель", options=brandsSelector) }}
+    {{ button(href="/cars-new", text="Показать 10122 авто", variant="primary", class="brands__filters__btn") }}
+  </div>
+
+  <div class="brands__container card">
+    {{ switcher(name="auto-type", label="Тип автомобиля", options=[{value: 'Все', label: 'Все'}, {value: 'Новые', label: 'Новые'}, {value: 'С пробегом', label: 'С пробегом'}], value="Все", class="brands__switcher") }}
+
+    <ul class="brands__list grid-cards">
+      {% for brand in brandsList %}
+      <li class="brand__item">
+        {{ link(href=brand.href, text=brand.label, label=brand.label) }}
+      </li>
+      {% endfor %}
+      <li class="brands__dropdown">
+        <wa-dropdown distance="4">
+          <wa-button appearance="filled" slot="trigger" with-caret class="brand__dropdown__trigger">Ещё</wa-button>
+
+          {% for item in moreBrands %}
+          <wa-dropdown-item href={{item.href}}>
+            {{ item.label }}
+          </wa-dropdown-item>
+          {% endfor %}
+        </wa-dropdown>
+
+      </li>
+    </ul>
+  </div>
+
+  <div class="auto-type">
+    {% call slider(arrows=true, bullets=false, label="Типы автомобилей", class="auto-type__slider") %}
+    {% for type in carTypes %}
+    <li class="slider__slide">
+      {{ typeCard(label=type.label, href=type.href, image=type.image, imageAlt=type.label) }}
+    </li>
+    {% endfor %}
+    {% endcall %}
+  </div>
+</section>
+
+<section class="container">
+  <h3 class="section-title">
+    Каталог автомобилей
+  </h3>
+
+  <ul class="products__list">
+    <li class="product__item"></li>
+  </ul>
 </section>
 {% endblock %}

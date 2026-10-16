@@ -6,11 +6,6 @@
    объявление невалидным, и свойство молча откатывается к начальному. */
 
 .select {
-  --wa-transition-fast: 0.1s;
-  --wa-transition-normal: 0.2s;
-  --wa-transition-slow: 0.3s;
-  --wa-transition-easing: ease;
-
   --wa-border-radius-s: var(--radius-8);
   --wa-line-height-condensed: var(--line-height-tight);
   --wa-font-size-smaller: var(--font-size-12);
@@ -59,7 +54,7 @@
   min-height: var(--wa-form-control-height);
 }
 
-.select::part(form-control-label) {
+.select::part(form-control-label)[aria-hidden=true] {
   margin-block-end: var(--spacing-5);
   font-size: var(--select-font-size);
   font-weight: var(--font-weight-bold);
@@ -207,7 +202,7 @@
     --wa-form-control-border-radius: var(--radius-20);
   }
 
-  .select::part(form-control-label) {
+  .select::part(form-control-label)[aria-hidden=true] {
     margin-block-end: var(--spacing-10);
     /* font-size: var(--font-size-18); */
   }

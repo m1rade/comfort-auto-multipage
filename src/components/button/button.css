@@ -11,7 +11,7 @@
   --button-icon-width: 0.958em; /* 23 / 24 */
   --button-icon-height: 0.542em; /* 13 / 24 */
 
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--button-gap);
@@ -76,7 +76,7 @@
   box-shadow: var(--shadow-glow);
 }
 
-.button--block {
+.button--full {
   width: 100%;
 }
 

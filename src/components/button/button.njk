@@ -2,12 +2,12 @@
 {% from 'components/link/link.njk' import link %}
 
 {% macro button(text="", href=none, type="button", variant="primary", bold=true,
-                icon=none, iconViewBox=none, label=none, block=false, disabled=false,
+                icon=none, iconViewBox=none, label=none, full=false, disabled=false,
                 external=false, class="", attrs="") %}
 
   {%- set cls = "button button--" ~ variant -%}
   {%- if icon %}{% set cls = cls ~ " button--with-icon" %}{% endif -%}
-  {%- if block %}{% set cls = cls ~ " button--block" %}{% endif -%}
+  {%- if full %}{% set cls = cls ~ " button--full" %}{% endif -%}
   {%- if bold === false %}{% set cls = cls ~ " button--light-font" %}{% endif -%}
   {%- if class %}{% set cls = cls ~ " " ~ class %}{% endif -%}
 
