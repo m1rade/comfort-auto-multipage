@@ -23,6 +23,8 @@
 @import "../components/filter/filter.css";
 @import "../components/car-card/car-card.css";
 @import "../components/type-card/type-card.css";
+@import "../components/review-card/review-card.css";
 @import "../components/lead-form/lead-form.css";
 @import "../components/header/header.css";
+@import "../components/address/address.css";
 @import "../components/footer/footer.css";

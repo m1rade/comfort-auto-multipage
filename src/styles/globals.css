@@ -159,12 +159,19 @@ body {
 
 .section-title {
   font-family: var(--font-display);
-  font-size: clamp(var(--font-size-24), 0.863rem + 2.614vw, var(--font-size-64)); /* 24 → 64 */
+  font-size: clamp(var(--font-size-24), 0.863rem + 2.614vw, var(--font-size-64));
+  /* 24 → 64 */
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-tight);
   letter-spacing: var(--letter-spacing-display);
   text-transform: uppercase;
-  margin-bottom: clamp(0.625rem, 1.56vw, 1.875rem); /* 10 → 30 */
+  margin-bottom: clamp(0.625rem, 1.56vw, 1.875rem);
+  /* 10 → 30 */
+}
+
+.section-margins {
+  margin-bottom: clamp(1.875rem, 6.25vw, 7.5rem);
+  /* 30 → 120 */
 }
 
 /* Анимация раскрытия Внутри .expand обязателен один элемент-обёртка —

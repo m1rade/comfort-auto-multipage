@@ -1,0 +1,46 @@
+{% from 'components/logo/logo.njk' import logo %}
+
+{#- Обязательны name и text. rating — целое 0…5, звёзды сверх него гаснут.
+    datetime — машинная дата для <time>, date — как она написана в макете. -#}
+{% macro reviewCard(name, text, rating=5, date=none, datetime=none,
+                    avatar=none, avatarAlt=none, headingLevel=3,
+                    id=none, class="", attrs="") %}
+
+  {%- set cls = "review-card" -%}
+  {%- if class %}{% set cls = cls ~ " " ~ class %}{% endif -%}
+
+  <article class="{{ cls }}" {% if id %}id="{{ id }}"{% endif %} {{ attrs | safe }}>
+    <header class="review-card__head">
+      {%- if avatar %}
+      <img class="image review-card__avatar" src="{{ avatar }}" alt="{{ avatarAlt or name }}"
+           loading="lazy" decoding="async">
+      {%- endif %}
+
+      <div class="review-card__meta">
+        {{ logo(variant="gradient-dark", size="sm") }}
+
+        <div class="review-card__person">
+          <h{{ headingLevel }} class="review-card__name">{{ name }}</h{{ headingLevel }}>
+
+          {%- if rating %}
+          <p class="review-card__rating" role="img" aria-label="Оценка {{ rating }} из 5">
+            {%- for star in range(5) -%}
+            <span class="review-card__star{{ ' review-card__star--empty' if star >= rating }}" aria-hidden="true">★</span>
+            {%- endfor -%}
+          </p>
+          {%- endif %}
+        </div>
+
+        {%- if date %}
+        <p class="review-card__date">
+          {%- if datetime %}<time datetime="{{ datetime }}">{{ date }}</time>{% else %}{{ date }}{% endif -%}
+        </p>
+        {%- endif %}
+      </div>
+    </header>
+
+    <blockquote class="review-card__text">
+      <p>{{ text }}</p>
+    </blockquote>
+  </article>
+{% endmacro %}

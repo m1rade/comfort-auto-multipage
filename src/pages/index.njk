@@ -6,8 +6,10 @@
 {% from 'components/type-card/type-card.njk' import typeCard %}
 {% from 'components/link/link.njk' import link %}
 {% from 'components/car-card/car-card.njk' import carCard %}
+{% from 'components/review-card/review-card.njk' import reviewCard %}
 {% from 'components/input/input.njk' import input %}
 {% from 'components/checkbox/checkbox.njk' import checkbox %}
+{% from 'components/address/address.njk' import address %}
 
 {% block title %}Главная — Комфорт Авто{% endblock %}
 
@@ -93,7 +95,7 @@
   </div>
 </section>
 
-<section class="products__section main-section container">
+<section class="products__section section-margins container">
   <h3 class="section-title">
     Каталог автомобилей
   </h3>
@@ -110,7 +112,7 @@
   </div>
 </section>
 
-<section class="offer__section main-section container">
+<section class="offer__section section-margins container">
   <div class="offer__left">
     <div class="offer-card car-valuation__card card">
       <div class="offer-card__body car-valuation__card__top">
@@ -175,4 +177,21 @@
     </div>
   </div>
 </section>
+
+<section class="reviews__section section-margins container">
+  <h3 class="section-title">
+    Отзывы наших клиентов
+  </h3>
+
+  {% call slider(label="Отзывы наших клиентов", class="reviews__slider", arrows=true) %}
+  {% for review in reviews %}
+  <li class="slider__slide">
+    {{ reviewCard(name=review.name, text=review.text, rating=review.rating, date=review.date,
+                  datetime=review.datetime, avatar=review.avatar) }}
+  </li>
+  {% endfor %}
+  {% endcall %}
+</section>
+
+{{ address(class="container") }}
 {% endblock %}
