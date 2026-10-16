@@ -1,9 +1,10 @@
 {% from 'components/icon/icon.njk' import icon as iconSvg %}
 
+{#- bold — жирное начертание поля; по умолчанию вес наследуется от body. -#}
 {% macro input(name, label, type="text", placeholder="", value="", variant="",
                icon=none, suffix=none, hint=none, error=none, required=false,
                disabled=false, readonly=false, autocomplete=none, inputmode=none,
-               hideLabel=false, id=none, class="", attrs="") %}
+               bold=false, hideLabel=false, id=none, class="", attrs="") %}
 
   {%- set fieldId = id or ("field-" ~ name) -%}
   {%- set hintId = fieldId ~ "-hint" -%}
@@ -13,7 +14,7 @@
   {%- if error %}{% set described = described.concat([errorId]) %}{% endif -%}
   {%- set boxed = icon or suffix -%}
 
-  <div class="input{% if variant %} input--{{ variant }}{% endif %}{% if class %} {{ class }}{% endif %}">
+  <div class="input{% if variant %} input--{{ variant }}{% endif %}{% if bold %} input--bold{% endif %}{% if class %} {{ class }}{% endif %}">
     {%- if label -%}
       <label class="input__label{% if hideLabel %} visually-hidden{% endif %}" for="{{ fieldId }}">
         {{ label }}{% if required %}<span class="input__required" aria-hidden="true"> *</span>{% endif %}

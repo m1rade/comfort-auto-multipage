@@ -1,3 +1,8 @@
+.main-section {
+  margin-bottom: clamp(1.875rem, 6.25vw, 7.5rem);
+  /* 30 → 120 */
+}
+
 /* --- Hero --------------------------------------------------------------- */
 .hero {
   position: relative;
@@ -114,8 +119,10 @@
 .brands__section {
   display: flex;
   flex-direction: column;
-  margin-top: clamp(1.25rem, 1.56vw, 1.875rem); /* 20 → 30 */
-  margin-bottom: clamp(3.75rem, 6.25vw, 7.5rem); /* 60 → 120 */
+  margin-top: clamp(1.25rem, 1.56vw, 1.875rem);
+  /* 20 → 30 */
+  margin-bottom: clamp(3.75rem, 6.25vw, 7.5rem);
+  /* 60 → 120 */
 }
 
 .brands__filters {
@@ -312,4 +319,434 @@
   margin-bottom: calc(var(--auto-type-room-block) * -1);
   padding-inline: var(--auto-type-room-inline);
   margin-inline: calc(var(--auto-type-room-inline) * -1);
+}
+
+/* Карточки авто */
+.products__section {
+  position: relative;
+  z-index: 0;
+}
+
+.products {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-10);
+}
+
+.products__list {
+  --card-width: 170px;
+  --grid-gap: 10px;
+}
+
+.products__link {
+  font-size: clamp(var(--font-size-10), 0.498rem + 0.523vw, var(--font-size-18));
+  /* 10 → 18 */
+  color: var(--color-primary);
+  text-decoration: underline;
+
+  align-self: center;
+}
+
+@media (--lg) {
+  .products__list {
+    --card-width: 290px;
+    --grid-gap: 20px;
+  }
+
+  .products__link {
+    position: absolute;
+    z-index: 0;
+    top: 0.8em;
+    right: 0;
+    translate: 0 0.8em;
+  }
+}
+
+@media (--2xl) {
+  .products__list {
+    --card-width: 410px;
+  }
+}
+
+/* ================= */
+
+/* Предложение кредита */
+.offer__section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-30);
+}
+
+.offer__right {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-30);
+}
+
+
+@media (--lg) {
+  .offer__section {
+    flex-direction: row;
+    align-items: stretch;
+    gap: var(--spacing-20);
+  }
+
+  /* Пропорции колонок из макета: 587 слева, 1193 справа при зазоре 20.
+     Базис 0 — тогда всю доступную ширину делит именно это отношение. */
+  .offer__left {
+    flex: 587 1 0;
+    /* 587px */
+  }
+
+  .offer__right {
+    flex: 1193 1 0;
+    /* 1193px */
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-20);
+  }
+}
+
+.offer-card {
+  color: var(--color-text-light);
+  background-color: var(--color-black);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-20);
+  border-radius: var(--radius-20);
+  position: relative;
+  z-index: 0;
+}
+
+.offer-card--light {
+  color: var(--color-text-dark);
+  background-color: var(--color-surface-muted);
+}
+
+
+.offer-card__title {
+  font-size: clamp(var(--font-size-20), 1.059rem + 0.784vw, var(--font-size-32));
+  /* 20 → 32 */
+  font-weight: var(--font-weight-bold);
+}
+
+.offer-card__text {
+  font-family: var(--font-base);
+  font-size: clamp(var(--font-size-10), 0.498rem + 0.523vw, var(--font-size-18));
+  font-weight: var(--font-weight-light);
+  /* 10 → 18 */
+}
+
+.offer-card__button {
+  border-radius: var(--radius-20);
+  max-height: 44px;
+}
+
+.offer-card__attention {
+  position: relative;
+  z-index: 0;
+  font-family: var(--font-display);
+  font-size: clamp(6.1875rem, 5.471rem + 2.941vw, var(--font-size-144));
+  /* 99 → 144 */
+  font-weight: var(--font-weight-regular);
+}
+
+.offer-decor {
+  position: absolute;
+  height: auto;
+  z-index: -1;
+}
+
+.offer-decor__decor-1 {
+  width: 31%;
+  left: -2%;
+  top: 12%;
+}
+
+.offer-decor__decor-2 {
+  width: 17%;
+  right: 9%;
+  top: 52%;
+  translate: 0 -52%;
+}
+
+.offer-decor__decor-3 {
+  width: 11%;
+  right: 4%;
+  bottom: 7%;
+}
+
+@media (--lg) {
+  .offer-decor__decor-1 {
+    width: 42.15%;
+    left: auto;
+    right: 10.07%;
+    top: 5.47%;
+  }
+
+  .offer-decor__decor-2 {
+    width: 14.89%;
+    right: 2.69%;
+    top: 2.19%;
+    translate: none;
+  }
+}
+
+.car-valuation__card {
+  max-width: 587px;
+  padding: 0;
+}
+
+.offer-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-10);
+  text-wrap: balance;
+  text-align: center;
+}
+
+.car-valuation__card__top {
+  margin: var(--spacing-20) auto 0;
+}
+
+/* Машины наезжают сверху на текст, снизу — на поле ввода. В потоке остаётся
+   только просвет между ними, остальное съедают отрицательные margin: в
+   процентах они считаются от ширины карточки, поэтому едут вместе с ней. */
+.car-valuation__card__media {
+  position: relative;
+  z-index: -1;
+  align-self: stretch;
+  aspect-ratio: 70 / 32;
+  margin-block: -9.54% -1.3%;
+  pointer-events: none;
+
+  /* Машины вынуты из потока — иначе их ширина раздувала бы карточку. */
+  & > .image {
+    position: absolute;
+    inset-block-start: 0;
+    width: auto;
+    height: 100%;
+  }
+
+  & > :first-child {
+    inset-inline-start: 0;
+  }
+
+  & > :last-child {
+    inset-inline-end: 0;
+  }
+}
+
+.car-valuation__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-10);
+  margin: 0 var(--spacing-10) var(--spacing-20);
+}
+
+.car-valuation__input .input__control,
+.car-valuation__submit {
+  border-radius: 5px;
+}
+
+.car-valuation__input .input__control,
+.car-valuation__submit {
+  max-height: 62px;
+  box-shadow: var(--shadow-glow);
+}
+
+.car-valuation__agreement {
+  --checkbox-font-size: clamp(var(--font-size-12), 0.718rem + 0.131vw, var(--font-size-14));
+  /* 12 → 14 */
+}
+
+.credit-offer__card {
+  gap: var(--spacing-5);
+}
+
+.offer-card__attention-text {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  right: 0;
+  bottom: -1em;
+}
+
+.special-offer__card {
+  display: none;
+}
+
+@media (--lg) {
+  .special-offer__card {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: var(--spacing-10);
+
+    &:last-of-type {
+      grid-column: span 2;
+    }
+  }
+
+  .car-valuation__card__media {
+    aspect-ratio: 587 / 272;
+    margin-block: 9.9% -9.9%;
+  }
+}
+
+.special-offer__media {
+  position: relative;
+  z-index: -2;
+  pointer-events: none;
+  width: 108px;
+  height: 52px;
+  border-radius: var(--radius-20);
+  background: var(--color-white);
+  box-shadow: 0 4px 17.6px 0 rgba(0, 0, 0, 0.25);
+}
+
+.offer-decor__decor-4 {
+  width: 80px;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}
+
+.guarantee__card {
+  align-items: stretch;
+  gap: var(--spacing-10);
+  grid-area: 1 / 2 / 3 / 3;
+}
+
+.guarantee__body {
+  text-align: center;
+}
+
+.guarantee__media-container {
+  pointer-events: none;
+  grid-area: 1 / 1 / span 2;
+  min-height: 106px;
+  position: relative;
+  z-index: 0;
+  border-radius: 20px;
+  background: linear-gradient(180deg, var(--color-white) 0%, var(--color-primary) 100%);
+}
+
+.offer-decor__decor-5 {
+  position: relative;
+  top: -3%;
+  left: 5%;
+  width: 33%;
+}
+
+.offer-decor__decor-6 {
+  top: -6%;
+  right: 9%;
+  width: 20%;
+  transform: rotate(19deg);
+}
+
+.offer-decor__decor-7 {
+  bottom: 7%;
+  right: 34%;
+  width: 15%;
+  transform: rotate(-25deg);
+}
+
+@media (--2xl) {
+  .offer-decor__decor-5 {
+    position: absolute;
+    top: 20.23%;
+    left: -4.23%;
+    width: 120.42%;
+  }
+
+  .offer-decor__decor-6 {
+    top: 2.89%;
+    right: 3.29%;
+    width: 37.09%;
+    transform: none;
+  }
+
+  .offer-decor__decor-7 {
+    display: none;
+  }
+}
+
+.guarantee__button {
+  align-self: end;
+  color: var(--color-text-light);
+  border-color: var(--color-white);
+
+  &:hover {
+    border-color: transparent;
+  }
+}
+
+.checked-auto__card {
+  justify-content: flex-start;
+  gap: clamp(1.25rem, 2.08vw, 2.5rem);
+  /* 20 → 40 */
+
+  & > :first-child {
+    flex: 0 1 auto;
+  }
+
+  & > .offer-card__button {
+    flex: 0 0 auto;
+    inline-size: clamp(10rem, 16.35vw, 19.625rem);
+    /* 160 → 314 */
+  }
+
+  & > :last-child {
+    flex: 0 1 20.8125rem;
+    /* 333 */
+  }
+}
+
+@media (--sm) {
+  .offer-decor__decor-3 {
+    display: none;
+  }
+}
+
+@media (--lg) {
+  .car-valuation__card__top {
+    margin: var(--spacing-20) var(--spacing-20) 0;
+    text-align: start;
+  }
+
+  .car-valuation__form {
+    gap: var(--spacing-15);
+    margin: 0 var(--spacing-20) var(--spacing-20);
+  }
+
+  .car-valuation__input .input__control,
+  .car-valuation__submit {
+    border-radius: var(--radius-10);
+  }
+
+  .credit-offer__card {
+    max-width: 586px;
+    align-items: flex-start;
+    gap: var(--spacing-20);
+  }
+
+  .guarantee__card {
+    max-width: 587px;
+    gap: var(--spacing-20);
+  }
+
+  .guarantee__body {
+    text-align: start;
+  }
+}
+
+@media (--2xl) {
+  .guarantee__card {
+    display: grid;
+    grid-template-columns: 33fr 50fr;
+  }
 }

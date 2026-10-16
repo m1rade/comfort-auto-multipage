@@ -2,38 +2,182 @@
   "headerCars": [
     {
       "img": "/src/assets/img/car-belgee-x-50.png",
+      "imgHeight": 941,
+      "imgWidth": 1672,
       "title": "Belgee X50",
       "price": "от 1 051 000 ₽",
       "oldPrice": "1 500 000 ₽",
       "monthly": "от 11 845 ₽/мес",
-      "actions": [{ "text": "Получить предложение", "variant": "outline" }],
-      "badge": { "text": "В наличии" }
+      "actions": [
+        {
+          "text": "Получить предложение",
+          "variant": "outline"
+        }
+      ],
+      "badge": {
+        "text": "В наличии"
+      }
     },
     {
       "img": "/src/assets/img/car-belgee-x-50.png",
+      "imgHeight": 941,
+      "imgWidth": 1672,
       "title": "Belgee X50",
       "price": "от 1 051 000 ₽",
       "oldPrice": "1 500 000 ₽",
       "monthly": "от 11 845 ₽/мес",
-      "actions": [{ "text": "Получить предложение", "variant": "outline" }],
-      "badge": { "text": "В наличии" }
+      "actions": [
+        {
+          "text": "Получить предложение",
+          "variant": "outline"
+        }
+      ],
+      "badge": {
+        "text": "В наличии"
+      }
     },
     {
       "img": "/src/assets/img/car-belgee-x-50.png",
+      "imgHeight": 941,
+      "imgWidth": 1672,
       "title": "Belgee X50",
       "price": "от 1 051 000 ₽",
       "oldPrice": "1 500 000 ₽",
       "monthly": "от 11 845 ₽/мес",
-      "actions": [{ "text": "Получить предложение", "variant": "outline" }]
+      "actions": [
+        {
+          "text": "Получить предложение",
+          "variant": "outline"
+        }
+      ]
     },
     {
       "img": "/src/assets/img/car-belgee-x-50.png",
+      "imgHeight": 941,
+      "imgWidth": 1672,
       "title": "Belgee X50",
       "price": "от 1 051 000 ₽",
       "oldPrice": "1 500 000 ₽",
       "monthly": "от 11 845 ₽/мес",
-      "actions": [{ "text": "Получить предложение", "variant": "outline" }],
-      "badge": { "text": "В наличии" }
+      "actions": [
+        {
+          "text": "Получить предложение",
+          "variant": "outline"
+        }
+      ],
+      "badge": {
+        "text": "В наличии"
+      }
+    }
+  ],
+  "productCars": [
+    {
+      "img": "/src/assets/img/car-belgee-x-50.png",
+      "imgHeight": 941,
+      "imgWidth": 1672,
+      "title": "Belgee X50",
+      "price": "от 1 051 000 ₽",
+      "oldPrice": "1 500 000 ₽",
+      "monthly": "от 11 845 ₽/мес",
+      "specs": [
+        "2.0 AMT (200 л.с.) 4WD",
+        "Бензин",
+        "Полный"
+      ],
+      "actions": [
+        {
+          "text": "Купить в кредит",
+          "variant": "primary"
+        },
+        {
+          "text": "Выгодный обмен",
+          "variant": "outline"
+        }
+      ],
+      "badge": {
+        "text": "В наличии"
+      }
+    },
+    {
+      "img": "/src/assets/img/car-belgee-x-50.png",
+      "imgHeight": 941,
+      "imgWidth": 1672,
+      "title": "Belgee X50",
+      "price": "от 1 051 000 ₽",
+      "oldPrice": "1 500 000 ₽",
+      "monthly": "от 11 845 ₽/мес",
+      "specs": [
+        "2.0 AMT (200 л.с.) 4WD",
+        "Бензин",
+        "Полный"
+      ],
+      "actions": [
+        {
+          "text": "Купить в кредит",
+          "variant": "primary"
+        },
+        {
+          "text": "Выгодный обмен",
+          "variant": "outline"
+        }
+      ],
+      "badge": {
+        "text": "В наличии"
+      }
+    },
+    {
+      "img": "/src/assets/img/car-belgee-x-50.png",
+      "imgHeight": 941,
+      "imgWidth": 1672,
+      "title": "Belgee X50",
+      "price": "от 1 051 000 ₽",
+      "oldPrice": "1 500 000 ₽",
+      "monthly": "от 11 845 ₽/мес",
+      "specs": [
+        "2.0 AMT (200 л.с.) 4WD",
+        "Бензин",
+        "Полный"
+      ],
+      "actions": [
+        {
+          "text": "Купить в кредит",
+          "variant": "primary"
+        },
+        {
+          "text": "Выгодный обмен",
+          "variant": "outline"
+        }
+      ],
+      "badge": {
+        "text": "В наличии"
+      }
+    },
+    {
+      "img": "/src/assets/img/car-belgee-x-50.png",
+      "imgHeight": 941,
+      "imgWidth": 1672,
+      "title": "Belgee X50",
+      "price": "от 1 051 000 ₽",
+      "oldPrice": "1 500 000 ₽",
+      "monthly": "от 11 845 ₽/мес",
+      "specs": [
+        "2.0 AMT (200 л.с.) 4WD",
+        "Бензин",
+        "Полный"
+      ],
+      "actions": [
+        {
+          "text": "Купить в кредит",
+          "variant": "primary"
+        },
+        {
+          "text": "Выгодный обмен",
+          "variant": "outline"
+        }
+      ],
+      "badge": {
+        "text": "В наличии"
+      }
     }
   ]
 }

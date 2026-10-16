@@ -3,13 +3,19 @@
    свойства. Иконка считается долей кегля, поэтому едет без настройки. */
 .button {
   --button-gap: var(--spacing-10);
-  --button-min-height: var(--form-field-min-height);
-  --button-padding-block: clamp(0.625rem, 1.04vw, 1.25rem); /* 10 → 20 */
-  --button-padding-inline: clamp(1.25rem, 1.56vw, 1.875rem); /* 20 → 30 */
-  --button-font-size: clamp(var(--font-size-12), 0.559rem + 0.784vw, var(--font-size-24)); /* 12 → 24 */
-  --button-radius: var(--radius-20);
-  --button-icon-width: 0.958em; /* 23 / 24 */
-  --button-icon-height: 0.542em; /* 13 / 24 */
+  /* --button-min-height: var(--form-field-min-height); */
+  --button-padding-block: clamp(0.625rem, 1.04vw, 1.25rem);
+  /* 10 → 20 */
+  --button-padding-inline: clamp(1.25rem, 1.56vw, 1.875rem);
+  /* 20 → 30 */
+  --button-font-size: clamp(var(--font-size-12), 0.559rem + 0.784vw, var(--font-size-24));
+  /* 12 → 24 */
+  --button-radius: clamp(0.3125rem, 1.04vw, 1.25rem);
+  /* 5 → 20 */
+  --button-icon-width: 0.958em;
+  /* 23 / 24 */
+  --button-icon-height: 0.542em;
+  /* 13 / 24 */
 
   display: flex;
   align-items: center;
@@ -63,19 +69,6 @@
   font-weight: var(--font-weight-light);
 }
 
-/* Единственный экземпляр в макете, поэтому радиус и кегль
-   не из общей шкалы. */
-.button--glow {
-  --button-padding-block: var(--spacing-20);
-  --button-padding-inline: var(--spacing-20);
-  --button-radius: var(--radius-10);
-  --button-font-size: var(--font-size-20);
-
-  background-color: var(--color-primary);
-  color: var(--color-text-light);
-  box-shadow: var(--shadow-glow);
-}
-
 .button--full {
   width: 100%;
 }
@@ -91,7 +84,8 @@
   width: var(--button-icon-width);
   height: var(--button-icon-height);
   flex-shrink: 0;
-  rotate: -90deg; /* в спрайте шеврон смотрит вниз */
+  rotate: -90deg;
+  /* в спрайте шеврон смотрит вниз */
 }
 
 .button--primary:hover:not(:disabled, [aria-disabled='true']),

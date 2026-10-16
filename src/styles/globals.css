@@ -152,30 +152,19 @@ body {
 
 .grid-cards {
   display: grid;
-  /* min() обязателен: без него minmax(435px, …) на экране 390 даёт
-     колонку шире вьюпорта и горизонтальный скролл. */
+  /* min() обязателен */
   grid-template-columns: repeat(auto-fill, minmax(min(var(--card-width), 100%), 1fr));
   gap: var(--grid-gap);
 }
 
-.section {
-  margin-block: 1.875rem;
-  /* 30px */
-}
-
 .section-title {
   font-family: var(--font-display);
-  font-size: var(--font-size-64);
+  font-size: clamp(var(--font-size-24), 0.863rem + 2.614vw, var(--font-size-64)); /* 24 → 64 */
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-tight);
   letter-spacing: var(--letter-spacing-display);
   text-transform: uppercase;
-}
-
-@media (--lg) {
-  .section {
-    margin-block: 7.5rem 0; /* 120px */
-  }
+  margin-bottom: clamp(0.625rem, 1.56vw, 1.875rem); /* 10 → 30 */
 }
 
 /* Анимация раскрытия Внутри .expand обязателен один элемент-обёртка —
@@ -253,8 +242,8 @@ body {
 
 @media (--lg) {
   .card {
-      border-radius: var(--radius-30);
-    }
+    border-radius: var(--radius-30);
+  }
 }
 
 /* ========== */

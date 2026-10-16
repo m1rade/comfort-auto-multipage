@@ -135,7 +135,7 @@
             <ul class="search__cards grid-cards">
               {% for car in headerCars %}
               <li class="card">
-                {{ carCard(title=car.title, image=car.img, imageAlt=car.title, price=car.price, oldPrice=car.oldPrice, monthly=car.monthly, imageLayout="bleed", actions=car.actions, badge=car.badge, favorite=true, class="header__car-card") }}
+                {{ carCard(title=car.title, image=car.img, imageAlt=car.title, imageWidth=car.imgWidth, imageHeight=car.imgHeight, price=car.price, oldPrice=car.oldPrice, monthly=car.monthly, imageLayout="bleed", actions=car.actions, badge=car.badge, favorite=true, class="header__car-card") }}
               </li>
               {% endfor %}
             </ul>

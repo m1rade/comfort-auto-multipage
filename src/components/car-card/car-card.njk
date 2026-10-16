@@ -3,14 +3,19 @@
 {% from 'components/button/button.njk' import button %}
 
 {#- Обязателен только title. Любой другой блок можно не передавать — карточка
-    соберётся без него. variant: bordered | muted. imageLayout: bleed | inset. -#}
+    соберётся без него. variant: bordered | muted. imageLayout: bleed | inset.
+    imageWidth/imageHeight — натуральный размер файла в пикселях
+    spacing: roomy — поля растут 5 → 20, зазор постоянный 10;
+             compact — поля постоянные 10, зазор растёт 10 → 20.
+    При imageLayout="bleed" поля всегда 12, spacing задаёт только зазор. -#}
 {% macro carCard(title, href=none, image=none, imageAlt=none, imageLayout="inset",
+                 imageWidth=none, imageHeight=none,
                  badge=none, favorite=false, favoriteAdded=false, favoriteId=none,
                  year=none, specs=none, tags=[], price=none, oldPrice=none, monthly=none,
-                 actions=[], variant="bordered", headingLevel=3, id=none, class="", attrs="") %}
+                 actions=[], variant="bordered", spacing="roomy", headingLevel=3, id=none, class="", attrs="") %}
 
   {%- set variantClass = "card--filled" if variant == "muted" else "car-card--" ~ variant -%}
-  {%- set cls = "car-card " ~ variantClass ~ " car-card--" ~ imageLayout -%}
+  {%- set cls = "car-card " ~ variantClass ~ " car-card--" ~ imageLayout ~ " car-card--" ~ spacing -%}
   {%- if href %}{% set cls = cls ~ " car-card--linked" %}{% endif -%}
   {%- if class %}{% set cls = cls ~ " " ~ class %}{% endif -%}
 
@@ -19,7 +24,9 @@
     {%- if image or badge or favorite %}
     <div class="car-card__media">
       {%- if image %}
-      <img class="image" src="{{ image }}" alt="{{ imageAlt or title }}" loading="lazy" decoding="async">
+      <img class="image" src="{{ image }}" alt="{{ imageAlt or title }}"
+           {%- if imageWidth and imageHeight %} width="{{ imageWidth }}" height="{{ imageHeight }}"{% endif %}
+           loading="lazy" decoding="async">
       {%- endif %}
 
       {%- if badge %}

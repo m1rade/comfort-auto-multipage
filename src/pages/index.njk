@@ -5,7 +5,9 @@
 {% from 'components/switcher/switcher.njk' import switcher %}
 {% from 'components/type-card/type-card.njk' import typeCard %}
 {% from 'components/link/link.njk' import link %}
-{% from 'components/carCard/carCard.njk' import carCard %}
+{% from 'components/car-card/car-card.njk' import carCard %}
+{% from 'components/input/input.njk' import input %}
+{% from 'components/checkbox/checkbox.njk' import checkbox %}
 
 {% block title %}Главная — Комфорт Авто{% endblock %}
 
@@ -70,7 +72,7 @@
           <wa-button appearance="filled" slot="trigger" with-caret class="brand__dropdown__trigger">Ещё</wa-button>
 
           {% for item in moreBrands %}
-          <wa-dropdown-item href={{item.href}}>
+          <wa-dropdown-item href="{{item.href}}">
             {{ item.label }}
           </wa-dropdown-item>
           {% endfor %}
@@ -91,13 +93,86 @@
   </div>
 </section>
 
-<section class="container">
+<section class="products__section main-section container">
   <h3 class="section-title">
     Каталог автомобилей
   </h3>
 
-  <ul class="products__list">
-    <li class="product__item"></li>
-  </ul>
+  <div class="products">
+    <ul class="products__list grid-cards">
+      {% for car in productCars %}
+      <li class="product__item">
+        {{ carCard(title=car.title, href="/car-new", spacing="compact", image=car.img, imageAlt=car.title, imageWidth=car.imgWidth, imageHeight=car.imgHeight, badge=car.badge, favorite=true, year=car.year, specs=car.specs, price=car.price, oldPrice=car.oldPrice, monthly=car.monthly, actions=car.actions) }}
+      </li>
+      {% endfor %}
+    </ul>
+    {{ link(href="/cars-new", text="Смотреть весь каталог", class="products__link", label="Смотреть весь каталог", underline=false) }}
+  </div>
+</section>
+
+<section class="offer__section main-section container">
+  <div class="offer__left">
+    <div class="offer-card car-valuation__card card">
+      <div class="offer-card__body car-valuation__card__top">
+        <h3 class=".offer-card__title">Оцените своё авто за 2 клика</h3>
+        <p class="offer-card__text">Введите номер телефона и узнайте актуальную стоимость вашего автомобиля на
+          рынке</p>
+      </div>
+      <div class="car-valuation__card__media">
+        <img class="image" src="/src/assets/img/metalic-left.png" alt="Декор" width="272" height="272" />
+        <img class="image" src="/src/assets/img/metalic-right.png" alt="Декор" width="287" height="272" />
+      </div>
+      <form class="car-valuation__form" action="#">
+        {{ input(name="phone", type="tel", placeholder="+7 999 999-99-99", variant="bordered", autocomplete="tel",inputmode="tel",required=true,hideLabel=false,class="car-valuation__input", bold=true) }}
+        {{ button(text="Рассчитать стоимость",type="submit", variant="primary",full=true, class="car-valuation__submit") }}
+        {{ checkbox(name="autocredit-agreement",label="Я соглашаюсь с обработкой персональных данных и принимаю условия пользовательского соглашения",required=true,class="car-valuation__agreement") }}
+      </form>
+    </div>
+  </div>
+  <div class="offer__right">
+    <div class="special-offer__card offer-card offer-card--light">
+      <h3 class="offer-card__title">Акция</h3>
+      <p class="offer-card__text">Оплатим дорогу иногородним клиентам</p>
+      <div class="special-offer__media"><img class="image offer-decor offer-decor__decor-4"
+          src="/src/assets/img/Delivery-metalic.png" alt="Декор" loading="lazy" /></div>
+    </div>
+
+    <div class="credit-offer__card offer-card offer-card--light">
+      <h3 class="offer-card__title">Одобрение кредита</h3>
+      <div class="offer-card__attention">
+        <span>98%</span>
+        <span class="offer-card__text offer-card__attention-text">Решение за 15 минут по двум документам</span>
+      </div>
+      <img class="image offer-decor offer-decor__decor-1" src="/src/assets/img/Asterisk-metalic.png" alt="Декор"
+        loading="lazy" />
+      <img class="image offer-decor offer-decor__decor-2" src="/src/assets/img/Clock-metalic.png" alt="Декор"
+        loading="lazy" />
+      <img class="image offer-decor offer-decor__decor-3" src="/src/assets/img/Clock-metalic.png" alt="Декор"
+        loading="lazy" />
+    </div>
+
+    <div class="guarantee__card offer-card">
+      <div class="offer-card__body guarantee__body">
+        <h3 class="offer-card__title">Юридическая гарантия</h3>
+        <p class="offer-card__text">Все автомобили проверены криминалистами и продаются с юридической гарантией</p>
+      </div>
+      <div class="guarantee__media-container">
+        <img class="image offer-decor offer-decor__decor-5" src="/src/assets/img/Guarantee-metalic.png" alt="Декор"
+          loading="lazy" />
+        <img class="image offer-decor offer-decor__decor-6" src="/src/assets/img/metalic-star.png" alt="Декор"
+          loading="lazy" />
+        <img class="image offer-decor offer-decor__decor-7" src="/src/assets/img/metalic-star.png" alt="Декор"
+          loading="lazy" />
+      </div>
+
+      {{ button(text="Подробнее", href="/autocredit", variant="outline", bold=false, full=true, icon="chevron", class="offer-card__button guarantee__button") }}
+    </div>
+
+    <div class="checked-auto__card special-offer__card offer-card offer-card--light">
+      <h3 class="offer-card__title">Проверенные автомобили</h3>
+      {{ button(text="Подробнее", href="/cars-new", variant="outline", bold=false, icon="chevron", class="offer-card__button") }}
+      <p class="offer-card__text">Каждый автомобиль проходит диагностику по 250 параметрам</p>
+    </div>
+  </div>
 </section>
 {% endblock %}
