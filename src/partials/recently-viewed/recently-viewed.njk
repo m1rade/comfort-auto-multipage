@@ -1,0 +1,29 @@
+{% from 'components/slider/slider.njk' import slider %}
+{% from 'components/car-card/car-card.njk' import carCard %}
+
+{#- Секция без параметров — подключается через include, данные берёт из
+    cars.json. Кнопка у карточки здесь одна на всю секцию, из макета. -#}
+<h2 class="section-title">Вы недавно смотрели</h2>
+
+{% call slider(label="Вы недавно смотрели", class="slider--cards", arrows=true) %}
+{%- for car in recentCars %}
+<li class="slider__slide">
+  {{ carCard(
+        title=car.title,
+        href="/car-new",
+        image=car.img,
+        imageAlt=car.title,
+        imageWidth=car.imgWidth,
+        imageHeight=car.imgHeight,
+        badge=car.badge,
+        favorite=true,
+        specs=car.specs,
+        price=car.price,
+        oldPrice=car.oldPrice,
+        monthly=car.monthly,
+        actions=[{ text: "Получить предложение", variant: "outline" }],
+        spacing="compact"
+      ) }}
+</li>
+{%- endfor %}
+{% endcall %}

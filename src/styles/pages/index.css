@@ -742,43 +742,4 @@
 
 /* ================= */
 
-/* Отзывы. Число карточек в кадре дискретное, поэтому растёт ступенями;
-   на мобилке полторы, чтобы край соседней карточки выдавал прокрутку. */
-.reviews__slider {
-  --slider-snap: proximity;
-  --reviews-visible: 1.5;
-  --slider-gap: clamp(0.625rem, 1.04vw, 1.25rem);
-  /* 10 → 20 */
-  --slider-slide: calc((100% - (var(--reviews-visible) - 1) * var(--slider-gap)) / var(--reviews-visible));
-}
-
-@media (--sm) {
-  .reviews__slider {
-    --reviews-visible: 2;
-  }
-}
-
-@media (--lg) {
-  .reviews__slider {
-    --reviews-visible: 3;
-  }
-}
-
-@media (--2xl) {
-  .reviews__slider {
-    --reviews-visible: 4;
-  }
-}
-
-/* Тень карточки выходит за трек, а у него overflow — без запаса её срежет. */
-.reviews__slider .slider__track {
-  --reviews-room: var(--spacing-30);
-  --slider-scroll-padding: var(--container-padding);
-
-  padding-block: var(--reviews-room);
-  margin-block: calc(var(--reviews-room) * -1);
-  padding-inline: var(--container-padding);
-  margin-inline: calc(var(--container-padding) * -1);
-}
-
 /* ======================== */

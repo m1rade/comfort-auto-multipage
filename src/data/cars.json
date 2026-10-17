@@ -79,11 +79,7 @@
       "price": "от 1 051 000 ₽",
       "oldPrice": "1 500 000 ₽",
       "monthly": "от 11 845 ₽/мес",
-      "specs": [
-        "2.0 AMT (200 л.с.) 4WD",
-        "Бензин",
-        "Полный"
-      ],
+      "specs": ["2.0 AMT (200 л.с.) 4WD", "Бензин", "Полный"],
       "actions": [
         {
           "text": "Купить в кредит",
@@ -106,11 +102,7 @@
       "price": "от 1 051 000 ₽",
       "oldPrice": "1 500 000 ₽",
       "monthly": "от 11 845 ₽/мес",
-      "specs": [
-        "2.0 AMT (200 л.с.) 4WD",
-        "Бензин",
-        "Полный"
-      ],
+      "specs": ["2.0 AMT (200 л.с.) 4WD", "Бензин", "Полный"],
       "actions": [
         {
           "text": "Купить в кредит",
@@ -133,11 +125,7 @@
       "price": "от 1 051 000 ₽",
       "oldPrice": "1 500 000 ₽",
       "monthly": "от 11 845 ₽/мес",
-      "specs": [
-        "2.0 AMT (200 л.с.) 4WD",
-        "Бензин",
-        "Полный"
-      ],
+      "specs": ["2.0 AMT (200 л.с.) 4WD", "Бензин", "Полный"],
       "actions": [
         {
           "text": "Купить в кредит",
@@ -160,11 +148,7 @@
       "price": "от 1 051 000 ₽",
       "oldPrice": "1 500 000 ₽",
       "monthly": "от 11 845 ₽/мес",
-      "specs": [
-        "2.0 AMT (200 л.с.) 4WD",
-        "Бензин",
-        "Полный"
-      ],
+      "specs": ["2.0 AMT (200 л.с.) 4WD", "Бензин", "Полный"],
       "actions": [
         {
           "text": "Купить в кредит",
@@ -178,6 +162,506 @@
       "badge": {
         "text": "В наличии"
       }
+    }
+  ],
+  "recentCars": [
+    {
+      "img": "/src/assets/img/car-belgee-x-50.png",
+      "imgHeight": 941,
+      "imgWidth": 1672,
+      "title": "Belgee X50",
+      "price": "от 1 051 000 ₽",
+      "oldPrice": "1 500 000 ₽",
+      "monthly": "от 11 845 ₽/мес",
+      "specs": ["2.0 AMT (200 л.с.) 4WD", "Бензин", "Полный"],
+      "actions": [
+        {
+          "text": "Купить в кредит",
+          "variant": "primary"
+        },
+        {
+          "text": "Выгодный обмен",
+          "variant": "outline"
+        }
+      ],
+      "badge": {
+        "text": "В наличии"
+      }
+    },
+    {
+      "img": "/src/assets/img/car-belgee-x-50.png",
+      "imgHeight": 941,
+      "imgWidth": 1672,
+      "title": "Belgee X50",
+      "price": "от 1 051 000 ₽",
+      "oldPrice": "1 500 000 ₽",
+      "monthly": "от 11 845 ₽/мес",
+      "specs": ["2.0 AMT (200 л.с.) 4WD", "Бензин", "Полный"],
+      "actions": [
+        {
+          "text": "Купить в кредит",
+          "variant": "primary"
+        },
+        {
+          "text": "Выгодный обмен",
+          "variant": "outline"
+        }
+      ],
+      "badge": {
+        "text": "В наличии"
+      }
+    },
+    {
+      "img": "/src/assets/img/car-belgee-x-50.png",
+      "imgHeight": 941,
+      "imgWidth": 1672,
+      "title": "Belgee X50",
+      "price": "от 1 051 000 ₽",
+      "oldPrice": "1 500 000 ₽",
+      "monthly": "от 11 845 ₽/мес",
+      "specs": ["2.0 AMT (200 л.с.) 4WD", "Бензин", "Полный"],
+      "actions": [
+        {
+          "text": "Купить в кредит",
+          "variant": "primary"
+        },
+        {
+          "text": "Выгодный обмен",
+          "variant": "outline"
+        }
+      ],
+      "badge": {
+        "text": "В наличии"
+      }
+    },
+    {
+      "img": "/src/assets/img/car-belgee-x-50.png",
+      "imgHeight": 941,
+      "imgWidth": 1672,
+      "title": "Belgee X50",
+      "price": "от 1 051 000 ₽",
+      "oldPrice": "1 500 000 ₽",
+      "monthly": "от 11 845 ₽/мес",
+      "specs": ["2.0 AMT (200 л.с.) 4WD", "Бензин", "Полный"],
+      "actions": [
+        {
+          "text": "Купить в кредит",
+          "variant": "primary"
+        },
+        {
+          "text": "Выгодный обмен",
+          "variant": "outline"
+        }
+      ],
+      "badge": {
+        "text": "В наличии"
+      }
+    },
+    {
+      "img": "/src/assets/img/car-belgee-x-50.png",
+      "imgHeight": 941,
+      "imgWidth": 1672,
+      "title": "Belgee X50",
+      "price": "от 1 051 000 ₽",
+      "oldPrice": "1 500 000 ₽",
+      "monthly": "от 11 845 ₽/мес",
+      "specs": ["2.0 AMT (200 л.с.) 4WD", "Бензин", "Полный"],
+      "actions": [
+        {
+          "text": "Купить в кредит",
+          "variant": "primary"
+        },
+        {
+          "text": "Выгодный обмен",
+          "variant": "outline"
+        }
+      ],
+      "badge": {
+        "text": "В наличии"
+      }
+    },
+    {
+      "img": "/src/assets/img/car-belgee-x-50.png",
+      "imgHeight": 941,
+      "imgWidth": 1672,
+      "title": "Belgee X50",
+      "price": "от 1 051 000 ₽",
+      "oldPrice": "1 500 000 ₽",
+      "monthly": "от 11 845 ₽/мес",
+      "specs": ["2.0 AMT (200 л.с.) 4WD", "Бензин", "Полный"],
+      "actions": [
+        {
+          "text": "Купить в кредит",
+          "variant": "primary"
+        },
+        {
+          "text": "Выгодный обмен",
+          "variant": "outline"
+        }
+      ],
+      "badge": {
+        "text": "В наличии"
+      }
+    },
+    {
+      "img": "/src/assets/img/car-belgee-x-50.png",
+      "imgHeight": 941,
+      "imgWidth": 1672,
+      "title": "Belgee X50",
+      "price": "от 1 051 000 ₽",
+      "oldPrice": "1 500 000 ₽",
+      "monthly": "от 11 845 ₽/мес",
+      "specs": ["2.0 AMT (200 л.с.) 4WD", "Бензин", "Полный"],
+      "actions": [
+        {
+          "text": "Купить в кредит",
+          "variant": "primary"
+        },
+        {
+          "text": "Выгодный обмен",
+          "variant": "outline"
+        }
+      ],
+      "badge": {
+        "text": "В наличии"
+      }
+    },
+    {
+      "img": "/src/assets/img/car-belgee-x-50.png",
+      "imgHeight": 941,
+      "imgWidth": 1672,
+      "title": "Belgee X50",
+      "price": "от 1 051 000 ₽",
+      "oldPrice": "1 500 000 ₽",
+      "monthly": "от 11 845 ₽/мес",
+      "specs": ["2.0 AMT (200 л.с.) 4WD", "Бензин", "Полный"],
+      "actions": [
+        {
+          "text": "Купить в кредит",
+          "variant": "primary"
+        },
+        {
+          "text": "Выгодный обмен",
+          "variant": "outline"
+        }
+      ],
+      "badge": {
+        "text": "В наличии"
+      }
+    }
+  ],
+  "favoriteCars": [
+    {
+      "img": "/src/assets/img/car-haval-dargo.jpg",
+      "imgHeight": 1024,
+      "imgWidth": 1536,
+      "title": "GAC GS8",
+      "year": "2026",
+      "specs": ["36 935 км", "2.0 AT (231 л.с.) 4WD", "Бензин", "Полный"],
+      "tags": [
+        {
+          "text": "Без ДТП"
+        },
+        {
+          "text": "Один владелец",
+          "variant": "soft"
+        },
+        {
+          "text": "Маленький пробег"
+        },
+        {
+          "text": "Отличное состояние"
+        }
+      ],
+      "price": "от 3 247 444 ₽",
+      "oldPrice": "3 999 569 ₽",
+      "monthly": "от 47 658 ₽/мес",
+      "variant": "bordered",
+      "actions": [
+        {
+          "text": "Купить в кредит",
+          "variant": "primary"
+        },
+        {
+          "text": "Получить предложение",
+          "variant": "outline"
+        }
+      ],
+      "favoriteAdded": true
+    },
+    {
+      "img": "/src/assets/img/car-haval-dargo.jpg",
+      "imgHeight": 1024,
+      "imgWidth": 1536,
+      "title": "Haval Dargo",
+      "badges": [
+        {
+          "text": "Хит продаж",
+          "fontWeight": "light"
+        },
+        {
+          "text": "—40%"
+        }
+      ],
+      "tags": [
+        {
+          "text": "Гарантия до 5 лет",
+          "variant": "dark",
+          "fontWeight": "bold"
+        },
+        {
+          "text": "КАСКО в подарок",
+          "variant": "dark-inverted"
+        }
+      ],
+      "price": "от 3 695 000 ₽",
+      "monthly": "от 54 226 ₽/мес",
+      "variant": "muted",
+      "actions": [
+        {
+          "text": "Купить в кредит",
+          "variant": "primary"
+        },
+        {
+          "text": "Узнать подробнее",
+          "variant": "outline"
+        }
+      ],
+      "favoriteAdded": true
+    },
+    {
+      "img": "/src/assets/img/car-haval-dargo.jpg",
+      "imgHeight": 1024,
+      "imgWidth": 1536,
+      "title": "GAC GS8",
+      "year": "2026",
+      "specs": ["36 935 км", "2.0 AT (231 л.с.) 4WD", "Бензин", "Полный"],
+      "tags": [
+        {
+          "text": "Без ДТП"
+        },
+        {
+          "text": "Один владелец",
+          "variant": "soft"
+        },
+        {
+          "text": "Маленький пробег"
+        },
+        {
+          "text": "Отличное состояние"
+        }
+      ],
+      "price": "от 3 247 444 ₽",
+      "oldPrice": "3 999 569 ₽",
+      "monthly": "от 47 658 ₽/мес",
+      "variant": "bordered",
+      "actions": [
+        {
+          "text": "Купить в кредит",
+          "variant": "primary"
+        },
+        {
+          "text": "Получить предложение",
+          "variant": "outline"
+        }
+      ],
+      "favoriteAdded": true
+    },
+    {
+      "img": "/src/assets/img/car-haval-dargo.jpg",
+      "imgHeight": 1024,
+      "imgWidth": 1536,
+      "title": "Haval Dargo",
+      "badges": [
+        {
+          "text": "Хит продаж",
+          "fontWeight": "light"
+        },
+        {
+          "text": "—40%"
+        }
+      ],
+      "tags": [
+        {
+          "text": "Гарантия до 5 лет",
+          "variant": "dark",
+          "fontWeight": "bold"
+        },
+        {
+          "text": "КАСКО в подарок",
+          "variant": "dark-inverted"
+        }
+      ],
+      "price": "от 3 695 000 ₽",
+      "monthly": "от 54 226 ₽/мес",
+      "variant": "muted",
+      "actions": [
+        {
+          "text": "Купить в кредит",
+          "variant": "primary"
+        },
+        {
+          "text": "Узнать подробнее",
+          "variant": "outline"
+        }
+      ],
+      "favoriteAdded": true
+    },
+    {
+      "img": "/src/assets/img/car-haval-dargo.jpg",
+      "imgHeight": 1024,
+      "imgWidth": 1536,
+      "title": "GAC GS8",
+      "year": "2026",
+      "specs": ["36 935 км", "2.0 AT (231 л.с.) 4WD", "Бензин", "Полный"],
+      "tags": [
+        {
+          "text": "Без ДТП"
+        },
+        {
+          "text": "Один владелец",
+          "variant": "soft"
+        },
+        {
+          "text": "Маленький пробег"
+        },
+        {
+          "text": "Отличное состояние"
+        }
+      ],
+      "price": "от 3 247 444 ₽",
+      "oldPrice": "3 999 569 ₽",
+      "monthly": "от 47 658 ₽/мес",
+      "variant": "bordered",
+      "actions": [
+        {
+          "text": "Купить в кредит",
+          "variant": "primary"
+        },
+        {
+          "text": "Получить предложение",
+          "variant": "outline"
+        }
+      ],
+      "favoriteAdded": true
+    },
+    {
+      "img": "/src/assets/img/car-haval-dargo.jpg",
+      "imgHeight": 1024,
+      "imgWidth": 1536,
+      "title": "Haval Dargo",
+      "badges": [
+        {
+          "text": "Хит продаж",
+          "fontWeight": "light"
+        },
+        {
+          "text": "—40%"
+        }
+      ],
+      "tags": [
+        {
+          "text": "Гарантия до 5 лет",
+          "variant": "dark",
+          "fontWeight": "bold"
+        },
+        {
+          "text": "КАСКО в подарок",
+          "variant": "dark-inverted"
+        }
+      ],
+      "price": "от 3 695 000 ₽",
+      "monthly": "от 54 226 ₽/мес",
+      "variant": "muted",
+      "actions": [
+        {
+          "text": "Купить в кредит",
+          "variant": "primary"
+        },
+        {
+          "text": "Узнать подробнее",
+          "variant": "outline"
+        }
+      ],
+      "favoriteAdded": true
+    },
+    {
+      "img": "/src/assets/img/car-haval-dargo.jpg",
+      "imgHeight": 1024,
+      "imgWidth": 1536,
+      "title": "GAC GS8",
+      "year": "2026",
+      "specs": ["36 935 км", "2.0 AT (231 л.с.) 4WD", "Бензин", "Полный"],
+      "tags": [
+        {
+          "text": "Без ДТП"
+        },
+        {
+          "text": "Один владелец",
+          "variant": "soft"
+        },
+        {
+          "text": "Маленький пробег"
+        },
+        {
+          "text": "Отличное состояние"
+        }
+      ],
+      "price": "от 3 247 444 ₽",
+      "oldPrice": "3 999 569 ₽",
+      "monthly": "от 47 658 ₽/мес",
+      "variant": "bordered",
+      "actions": [
+        {
+          "text": "Купить в кредит",
+          "variant": "primary"
+        },
+        {
+          "text": "Получить предложение",
+          "variant": "outline"
+        }
+      ],
+      "favoriteAdded": true
+    },
+    {
+      "img": "/src/assets/img/car-haval-dargo.jpg",
+      "imgHeight": 1024,
+      "imgWidth": 1536,
+      "title": "Haval Dargo",
+      "badges": [
+        {
+          "text": "Хит продаж",
+          "fontWeight": "light"
+        },
+        {
+          "text": "—40%"
+        }
+      ],
+      "tags": [
+        {
+          "text": "Гарантия до 5 лет",
+          "variant": "dark",
+          "fontWeight": "bold"
+        },
+        {
+          "text": "КАСКО в подарок",
+          "variant": "dark-inverted"
+        }
+      ],
+      "price": "от 3 695 000 ₽",
+      "monthly": "от 54 226 ₽/мес",
+      "variant": "muted",
+      "actions": [
+        {
+          "text": "Купить в кредит",
+          "variant": "primary"
+        },
+        {
+          "text": "Узнать подробнее",
+          "variant": "outline"
+        }
+      ],
+      "favoriteAdded": true
     }
   ]
 }

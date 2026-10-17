@@ -1,3 +1,47 @@
-/* Избранное. Только специфика страницы: расположение секций и отступы между
-   ними. Сами блоки описаны в components.css.
-   Макет: десктоп 128:9358, мобилка 393:28366 */
+/* Демо-переключатель состояний избранного. Вместе с .favorites__demo и
+   тумблером в разметке это единственное место, которое уедет, когда список
+   начнёт приходить с бэкенда. */
+.favorites__demo {
+  margin-bottom: clamp(0.625rem, 1.56vw, 1.875rem);
+  /* 10 → 30 */
+}
+
+.favorites:has(.favorites__demo .toggle__control:checked) .favorite-container,
+.favorites:not(:has(.favorites__demo .toggle__control:checked)) .favorites__list {
+  display: none;
+}
+
+.favorite-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-height: 712px;
+  text-align: center;
+}
+
+.favorite-container__decor {
+  width: 70%;
+  height: auto;
+  margin-bottom: clamp(0.625rem, 3.39vw, 4.0625rem);
+  /* 10 → 65 */
+}
+
+.favorite-container__title {
+  font-size: clamp(var(--font-size-20), 0.995rem + 1.046vw, var(--font-size-36));
+  /* 20 → 36 */
+  font-weight: var(--font-weight-regular);
+
+  margin-bottom: clamp(0.625rem, 1.3vw, 1.5625rem);
+  /* 10 → 25 */
+}
+
+.favorite-container__text {
+  font-size: clamp(var(--font-size-12), 0.559rem + 0.784vw, var(--font-size-24));
+  /* 12 → 24 */
+}
+
+@media (--sm) {
+  .favorite-container__decor {
+    width: auto;
+  }
+}

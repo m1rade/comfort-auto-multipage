@@ -8,8 +8,10 @@
 .car-card {
   container-type: inline-size;
 
-  --card-gap: clamp(0.3125rem, 3.45cqi, 0.9375rem); /* 5 → 15 */
-  --card-media-inset: clamp(0.3125rem, 3.43cqi, 0.75rem); /* 5 → 12 */
+  --card-gap: clamp(0.3125rem, 3.45cqi, 0.9375rem);
+  /* 5 → 15 */
+  --card-media-inset: clamp(0.3125rem, 3.43cqi, 0.75rem);
+  /* 5 → 12 */
   --card-radius: var(--radius-10);
 
   display: flex;
@@ -29,11 +31,13 @@
 
 .car-card--compact {
   --card-padding: var(--spacing-10);
-  --card-gap-main: clamp(0.625rem, 4.6cqi, 1.25rem); /* 10 → 20 */
+  --card-gap-main: clamp(0.625rem, 4.6cqi, 1.25rem);
+  /* 10 → 20 */
 }
 
 .car-card--roomy {
-  --card-padding: clamp(0.3125rem, 4.6cqi, 1.25rem); /* 5 → 20 */
+  --card-padding: clamp(0.3125rem, 4.6cqi, 1.25rem);
+  /* 5 → 20 */
   --card-gap-main: var(--spacing-10);
 }
 
@@ -64,7 +68,8 @@
 }
 
 .car-card--inset .car-card__media {
-  border-radius: clamp(var(--radius-10), 6.9cqi, var(--radius-30)); /* 10 → 30 */
+  border-radius: clamp(var(--radius-10), 6.9cqi, var(--radius-30));
+  /* 10 → 30 */
   overflow: hidden;
 }
 
@@ -72,11 +77,19 @@
   padding: 0;
 }
 
-.car-card__badge {
+.car-card__body:has(.car-card__actions) > :first-child {
+  margin-block-start: auto;
+}
+
+.car-card__badges {
   position: absolute;
   top: var(--card-media-inset);
   left: var(--card-media-inset);
   z-index: 2;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-5);
 }
 
 .car-card__favorite {
@@ -84,11 +97,13 @@
   top: var(--card-media-inset);
   right: var(--card-media-inset);
   z-index: 2;
-  --favorite-size: clamp(1.375rem, 9.2cqi, 2.5rem); /* 22 → 40 */
+  --favorite-size: clamp(1.375rem, 9.2cqi, 2.5rem);
+  /* 22 → 40 */
 }
 
 /* --- Текстовая часть ---------------------------------------------------- */
 .car-card__body {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: var(--card-gap);
@@ -103,7 +118,8 @@
 }
 
 .car-card__title {
-  font-size: clamp(var(--font-size-16), 0.198rem + 7.547cqi, var(--font-size-36)); /* 16 → 36 */
+  font-size: clamp(var(--font-size-16), 0.198rem + 7.547cqi, var(--font-size-36));
+  /* 16 → 36 */
 }
 
 /* Кликабельна вся карточка, но сердечко и кнопки остаются выше растяжки. */
@@ -129,12 +145,14 @@
 }
 
 .car-card__year {
-  font-size: clamp(var(--font-size-8), 0.264rem + 2.222cqi, var(--font-size-12)); /* 8 → 12 */
+  font-size: clamp(var(--font-size-10), 0.224rem + 3.774cqi, var(--font-size-20)); /* 10 → 20 */
+  font-weight: var(--font-weight-light);
   white-space: nowrap;
 }
 
 .car-card__specs {
-  font-size: clamp(var(--font-size-10), 0.304rem + 3.019cqi, var(--font-size-18)); /* 10 → 18 */
+  font-size: clamp(var(--font-size-10), 0.304rem + 3.019cqi, var(--font-size-18));
+  /* 10 → 18 */
   font-weight: var(--font-weight-light);
   line-height: var(--line-height-loose);
 }
@@ -147,7 +165,8 @@
 
 .car-card__badge,
 .car-card__tag {
-  --chip-font-size: clamp(var(--font-size-8), -0.09rem + 5.556cqi, var(--font-size-18)); /* 8 → 18 */
+  --chip-font-size: clamp(var(--font-size-8), -0.09rem + 5.556cqi, var(--font-size-18));
+  /* 8 → 18 */
 }
 
 .car-card__price {
@@ -158,40 +177,49 @@
 }
 
 .car-card__price-current {
-  font-size: clamp(var(--font-size-12), -0.212rem + 9.057cqi, var(--font-size-36)); /* 12 → 36 */
+  font-size: clamp(var(--font-size-12), -0.212rem + 9.057cqi, var(--font-size-36));
+  /* 12 → 36 */
   white-space: nowrap;
 }
 
 .car-card__price-old {
-  font-size: clamp(var(--font-size-8), 0.019rem + 4.528cqi, var(--font-size-20)); /* 8 → 20 */
+  font-size: clamp(var(--font-size-8), 0.019rem + 4.528cqi, var(--font-size-20));
+  /* 8 → 20 */
   font-weight: var(--font-weight-light);
   color: var(--color-text-subtle);
   white-space: nowrap;
 }
 
 .car-card__monthly {
-  font-size: clamp(var(--font-size-10), -0.017rem + 6.038cqi, var(--font-size-26)); /* 10 → 26 */
+  font-size: clamp(var(--font-size-10), -0.017rem + 6.038cqi, var(--font-size-26));
+  /* 10 → 26 */
   color: var(--color-primary);
 }
 
 /* --- Кнопки ------------------------------------------------------------- */
 /* Кнопки отбиты от текста каркасным зазором, а не строчным: у body уже есть
-   свой gap, поэтому добавляем только разницу. */
+   свой gap, поэтому padding добавляет только разницу. */
 .car-card__actions {
-  margin-block-start: calc(var(--card-gap-main) - var(--card-gap));
+  margin-block-start: auto;
+  padding-block-start: calc(var(--card-gap-main) - var(--card-gap));
   display: flex;
   flex-direction: column;
-  gap: clamp(0.3125rem, -0.974rem + 5.882cqi, 0.625rem); /* 5 → 5 → 10 */
+  gap: clamp(0.3125rem, -0.974rem + 5.882cqi, 0.625rem);
+  /* 5 → 5 → 10 */
 }
 
 /* Базовая кнопка меряет себя от окна — внутри карточки она должна мерить
    себя от карточки. */
 .car-card__action {
   --button-min-height: 0;
-  --button-padding-block: clamp(0.3125rem, max(2.86cqi, -1.949rem + 11.765cqi), 1.25rem); /* 5 → 10 → 20 */
-  --button-padding-inline: clamp(0.625rem, -1.949rem + 11.765cqi, 1.25rem); /* 10 → 10 → 20 */
-  --button-radius: clamp(0.3125rem, 4.6cqi, 1.25rem); /* 5 → 20 */
-  --button-font-size: clamp(var(--font-size-10), max(0.389rem + 2.222cqi, -0.669rem + 7.059cqi), var(--font-size-20)); /* 10 → 14 → 20 */
+  --button-padding-block: clamp(0.3125rem, max(2.86cqi, -1.949rem + 11.765cqi), 1.25rem);
+  /* 5 → 10 → 20 */
+  --button-padding-inline: clamp(0.625rem, -1.949rem + 11.765cqi, 1.25rem);
+  /* 10 → 10 → 20 */
+  --button-radius: clamp(0.3125rem, 4.6cqi, 1.25rem);
+  /* 5 → 20 */
+  --button-font-size: clamp(var(--font-size-10), max(0.389rem + 2.222cqi, -0.669rem + 7.059cqi), var(--font-size-20));
+  /* 10 → 14 → 20 */
 
   max-height: 62px;
   justify-content: space-between;

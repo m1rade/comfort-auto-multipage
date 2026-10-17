@@ -1,6 +1,9 @@
 {% extends "layouts/base.njk" %}
 {% from 'components/breadcrumbs/breadcrumbs.njk' import breadcrumbs %}
-{% from 'partials/callback/callback.njk' import callback %}
+{% from 'components/slider/slider.njk' import slider %}
+{% from 'components/car-card/car-card.njk' import carCard %}
+{% from 'components/toggle/toggle.njk' import toggle %}
+{% from 'partials/callback-bar/callback-bar.njk' import callbackBar %}
 {% from 'partials/address/address.njk' import address %}
 
 {% block title %}Избранное — Комфорт Авто{% endblock %}
@@ -10,18 +13,64 @@
 {% endblock %}
 
 {% block content %}
-{# Макет: десктоп 128:9358, мобилка 393:28366
-     Два состояния: 128:9358 пустое, 135:9728 заполненное #}
+
 {{ breadcrumbs(items=[
   { text: "Главная", href: "/" },
   { text: "Избранное" }
 ], class="container") }}
 
-<h1 class="section-title container">Избранное</h1>
+<section class="favorites section-margins container">
+  <h1 class="section-title">Избранное</h1>
 
-<section class="section-margins">
-  {{ callback() }}
+  {#- Только для демо: оба состояния лежат в разметке разом, видимое выбирает
+      тумблер. В бою остаётся одно — то, что вернул бэкенд. -#}
+  {{ toggle(name="favorites-demo", label="Показать избранное", labelHidden=false,
+            checked=true, class="favorites__demo") }}
+
+  <div class="favorite-container">
+    <div class="favorite-container__decor">
+      <img class="image" src="/src/assets/img/silver-empty-favorite.png" width="196" height="174" alt="Декор сердце" />
+    </div>
+
+    <p class="favorite-container__title">Ещё не готовы к покупке?</p>
+    <p class="favorite-container__text">Выбирайте свой автомобиль и добавляйте его, чтобы не потерять предложение</p>
+  </div>
+
+  {% call slider(label="Избранное", class="slider--cards favorites__list", arrows=true) %}
+  {%- for car in favoriteCars %}
+  <li class="slider__slide">
+    {{ carCard(
+              title=car.title,
+              href="/car-new",
+              image=car.img,
+              imageAlt=car.title,
+              imageWidth=car.imgWidth,
+              imageHeight=car.imgHeight,
+              badge=car.badge,
+              favorite=true,
+              favoriteAdded=car.favoriteAdded,
+              specs=car.specs,
+              year=car.year,
+              price=car.price,
+              oldPrice=car.oldPrice,
+              monthly=car.monthly,
+              actions=car.actions,
+              badges=car.badges,
+              tags=car.tags,
+              spacing="roomy",
+              variant=car.variant
+            ) }}
+  </li>
+  {%- endfor %}
+  {% endcall %}
 </section>
 
-{{ address(class="container") }}
+<section class="section-margins container">
+  {{ callbackBar() }}
+</section>
+
+<section class="section-margins--last container">
+  {% include "partials/recently-viewed/recently-viewed.njk" %}
+</section>
+
 {% endblock %}

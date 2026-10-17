@@ -1,0 +1,66 @@
+.callback-bar {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.625rem, 1.04vw, 1.25rem); /* 10 → 20 */
+  padding: clamp(1.25rem, 1.56vw, 1.875rem); /* 20 → 30 */
+  color: var(--color-text-light);
+  text-align: center;
+}
+
+.callback-bar__subtitle {
+  font-size: clamp(var(--font-size-12), 0.559rem + 0.784vw, var(--font-size-24)); /* 12 → 24 */
+  font-weight: var(--font-weight-bold);
+}
+
+.callback-bar__form {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.3125rem, 0.52vw, 0.625rem); /* 5 → 10 */
+}
+
+.callback-bar__row {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.625rem, 1.04vw, 1.25rem); /* 10 → 20 */
+}
+
+.callback-bar__submit {
+  width: 100%;
+}
+
+/* Галочка с подписью идут строкой, поэтому центровка карточки им не нужна. */
+.callback-bar__agreement {
+  text-align: start;
+}
+
+@media (--lg) {
+  .callback-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(1.25rem, 3.13vw, 3.75rem); /* 20 → 60 */
+    text-align: start;
+  }
+
+  .callback-bar__intro {
+    min-width: 0;
+  }
+
+  /* Правая колонка — 863 из 1800 по макету. */
+  .callback-bar__form {
+    flex: 0 0 47.95%;
+  }
+
+  .callback-bar__row {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .callback-bar__input {
+    flex: 1;
+  }
+
+  .callback-bar__submit {
+    width: auto;
+  }
+}

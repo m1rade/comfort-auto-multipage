@@ -187,7 +187,7 @@
     Отзывы наших клиентов
   </h3>
 
-  {% call slider(label="Отзывы наших клиентов", class="reviews__slider", arrows=true) %}
+  {% call slider(label="Отзывы наших клиентов", class="slider--cards", arrows=true) %}
   {% for review in reviews %}
   <li class="slider__slide">
     {{ reviewCard(name=review.name, text=review.text, rating=review.rating, date=review.date,

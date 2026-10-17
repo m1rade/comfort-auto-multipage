@@ -98,6 +98,52 @@
 }
 
 
+/* --- Карточный слайдер -------------------------------------------------- */
+
+/* Слайдер карточек: ширина слайда считается из числа видимых штук, а не
+   задаётся напрямую. Число дискретное, поэтому растёт ступенями; на мобилке
+   полторы карточки, чтобы край соседней выдавал прокрутку. Запас по вертикали
+   у трека нужен, чтобы его overflow не срезал тень карточки. */
+.slider--cards {
+  --slider-snap: proximity;
+  --cards-visible: 1.5;
+  --slider-gap: clamp(0.625rem, 1.04vw, 1.25rem);
+  /* 10 → 20 */
+  --slider-slide: calc((100% - (var(--cards-visible) - 1) * var(--slider-gap)) / var(--cards-visible));
+}
+
+.slider--cards .slider__slide > * {
+  height: 100%;
+}
+
+.slider--cards .slider__track {
+  --cards-room: var(--spacing-30);
+  --slider-scroll-padding: var(--container-padding);
+
+  padding-block: var(--cards-room);
+  margin-block: calc(var(--cards-room) * -1);
+  padding-inline: var(--container-padding);
+  margin-inline: calc(var(--container-padding) * -1);
+}
+
+@media (--sm) {
+  .slider--cards {
+    --cards-visible: 2;
+  }
+}
+
+@media (--lg) {
+  .slider--cards {
+    --cards-visible: 3;
+  }
+}
+
+@media (--2xl) {
+  .slider--cards {
+    --cards-visible: 4;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .slider__bullet {
     transition: none;

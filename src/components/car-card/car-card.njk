@@ -10,18 +10,20 @@
     При imageLayout="bleed" поля всегда 12, spacing задаёт только зазор. -#}
 {% macro carCard(title, href=none, image=none, imageAlt=none, imageLayout="inset",
                  imageWidth=none, imageHeight=none,
-                 badge=none, favorite=false, favoriteAdded=false, favoriteId=none,
+                 badge=none, badges=[], favorite=false, favoriteAdded=false, favoriteId=none,
                  year=none, specs=none, tags=[], price=none, oldPrice=none, monthly=none,
                  actions=[], variant="bordered", spacing="roomy", headingLevel=3, id=none, class="", attrs="") %}
 
   {%- set variantClass = "card--filled" if variant == "muted" else "car-card--" ~ variant -%}
   {%- set cls = "car-card " ~ variantClass ~ " car-card--" ~ imageLayout ~ " car-card--" ~ spacing -%}
+  {#- badge оставлен для одиночного ярлыка, badges — для нескольких в ряд. -#}
+  {%- set badgeList = badges if badges | length else ([badge] if badge else []) -%}
   {%- if href %}{% set cls = cls ~ " car-card--linked" %}{% endif -%}
   {%- if class %}{% set cls = cls ~ " " ~ class %}{% endif -%}
 
   <article class="{{ cls }}" {% if id %}id="{{ id }}"{% endif %} {{ attrs | safe }}>
 
-    {%- if image or badge or favorite %}
+    {%- if image or badgeList | length or favorite %}
     <div class="car-card__media">
       {%- if image %}
       <img class="image" src="{{ image }}" alt="{{ imageAlt or title }}"
@@ -29,10 +31,16 @@
            loading="lazy" decoding="async">
       {%- endif %}
 
-      {%- if badge %}
-      {{ chip(text=badge.text if badge.text else badge,
-              variant=badge.variant if badge.variant else "solid",
-              size="sm", fontWeight="bold", class="car-card__badge") }}
+      {%- if badgeList | length %}
+      <ul class="car-card__badges">
+        {%- for item in badgeList %}
+        <li>{{ chip(text=item.text if item.text else item,
+                    variant=item.variant if item.variant else "solid",
+                    size="sm",
+                    fontWeight=item.fontWeight if item.fontWeight else "bold",
+                    class="car-card__badge") }}</li>
+        {%- endfor %}
+      </ul>
       {%- endif %}
 
       {%- if favorite %}
@@ -58,7 +66,8 @@
       <ul class="car-card__tags">
         {%- for tag in tags %}
         <li>{{ chip(text=tag.text if tag.text else tag,
-                    variant=tag.variant if tag.variant else "dark-soft", fontWeight="light",
+                    variant=tag.variant if tag.variant else "dark-soft",
+                    fontWeight=tag.fontWeight if tag.fontWeight else "light",
                     class="car-card__tag" ~ (" " ~ tag.class if tag.class else "")) }}</li>
         {%- endfor %}
       </ul>

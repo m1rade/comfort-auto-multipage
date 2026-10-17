@@ -1,0 +1,47 @@
+{% from 'components/input/input.njk' import input %}
+{% from 'components/button/button.njk' import button %}
+{% from 'components/checkbox/checkbox.njk' import checkbox %}
+
+{#- Короткий вариант колбэка: одно поле телефона вместо пары имя+телефон,
+    на десктопе текст и форма стоят в строку. -#}
+{% macro callbackBar(title="Остались вопросы?",
+                     subtitle="Оставьте номер телефона и мы все расскажем о машине подробнее",
+                     class="", attrs="") %}
+
+<form id="callback" class="callback-bar card card--black {{ class }}" action="#" {{ attrs | safe }}>
+  <div class="callback-bar__intro">
+    <h2 class="section-title">{{ title | safe }}</h2>
+    <p class="callback-bar__subtitle">{{ subtitle | safe }}</p>
+  </div>
+
+  <div class="callback-bar__form">
+    <div class="callback-bar__row">
+      {{ input(
+          name="phone",
+          label="Телефон",
+          hideLabel=true,
+          type="tel",
+          placeholder="+7 999 999-99-99",
+          autocomplete="tel",
+          inputmode="tel",
+          required=true,
+          class="callback-bar__input"
+        ) }}
+      {{ button(
+          text="Оставить заявку",
+          type="submit",
+          variant="primary",
+          class="callback-bar__submit"
+        ) }}
+    </div>
+
+    {{ checkbox(
+        name="agreement",
+        label="Я соглашаюсь с обработкой персональных данных и принимаю условия пользовательского соглашения",
+        required=true,
+        class="callback-bar__agreement"
+      ) }}
+  </div>
+</form>
+
+{% endmacro %}

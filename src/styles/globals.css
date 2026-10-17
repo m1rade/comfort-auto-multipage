@@ -8,6 +8,10 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 ul,
 ol {
   list-style: none;
@@ -64,6 +68,9 @@ ol {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
 
   *,
   *::before,
@@ -169,7 +176,6 @@ body {
   /* 24 → 64 */
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-tight);
-  letter-spacing: var(--letter-spacing-display);
   text-transform: uppercase;
   margin-bottom: clamp(0.625rem, 1.56vw, 1.875rem);
   /* 10 → 30 */
