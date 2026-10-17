@@ -6,3 +6,8 @@ import './link-switch.js';
 import '../components/header/header.js';
 import '../components/slider/slider.js';
 import '../components/range/range.js';
+
+// Mask phone inputs
+document.querySelectorAll('input[type="tel"]').forEach(function (el) {
+    IMask(el, { mask: '+{7}(000)000-00-00' });
+});

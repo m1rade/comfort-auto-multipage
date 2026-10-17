@@ -1,15 +1,21 @@
 {% extends "layouts/base.njk" %}
+{% from 'partials/callback/callback.njk' import callback %}
+{% from 'partials/address/address.njk' import address %}
 
 {% block title %}Карточка с пробегом — Комфорт Авто{% endblock %}
 
 {% block pageStyles %}
-  <link rel="stylesheet" href="/src/styles/pages/car-used.css" />
+<link rel="stylesheet" href="/src/styles/pages/car-used.css" />
 {% endblock %}
 
 {% block content %}
-  {# Макет: десктоп —, мобилка 315:16657
+{# Макет: десктоп —, мобилка 315:16657
      Десктопного фрейма в макете нет #}
-  <h1 class="section-title container">Карточка с пробегом</h1>
+<h1 class="section-title container">Карточка с пробегом</h1>
 
-  {% include "components/lead-form/lead-form.njk" %}
+<section class="section-margins">
+  {{ callback() }}
+</section>
+
+{{ address(class="container") }}
 {% endblock %}

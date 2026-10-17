@@ -9,7 +9,8 @@
 {% from 'components/review-card/review-card.njk' import reviewCard %}
 {% from 'components/input/input.njk' import input %}
 {% from 'components/checkbox/checkbox.njk' import checkbox %}
-{% from 'components/address/address.njk' import address %}
+{% from 'partials/callback/callback.njk' import callback %}
+{% from 'partials/address/address.njk' import address %}
 
 {% block title %}Главная — Комфорт Авто{% endblock %}
 
@@ -192,6 +193,10 @@
   </li>
   {% endfor %}
   {% endcall %}
+</section>
+
+<section class="section-margins">
+  {{ callback() }}
 </section>
 
 {{ address(class="address__section container") }}

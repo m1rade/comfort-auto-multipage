@@ -788,8 +788,3 @@
 }
 
 /* ======================== */
-
-/* Адрес */
-.address__section {
-  margin-bottom: clamp(1.25rem, 2.61vw, 2.5rem); /* 20-40px */
-}

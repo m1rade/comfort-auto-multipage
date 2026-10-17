@@ -1,0 +1,13 @@
+{% from 'components/lead-form/lead-form.njk' import leadForm %}
+
+{% macro callback(title="Остались вопросы?", subtitle="Оставьте ваш номер, и наш специалист перезвонит вам", class="", attrs="") %}
+
+<div class="callback {{ class }}" {{ attrs | safe }}>
+  <video class="callback__video" autoplay muted loop>
+    <source src="/src/assets/video/Рендер 1 моб.mp4" media="(max-width: 1023px)" type="video/mp4">
+    <source src="/src/assets/video/Рендер 1.mp4" type="video/mp4">
+  </video>
+  {{ leadForm(title=title, subtitle=subtitle, decor=true, variant="transparent") }}
+</div>
+
+{% endmacro %}

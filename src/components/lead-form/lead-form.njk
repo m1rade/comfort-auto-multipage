@@ -10,87 +10,57 @@
 {% from 'components/toggle/toggle.njk' import toggle %}
 {% from 'components/link/link.njk' import link %}
 
-{# Форма заявки. Повторяется почти на каждой странице, меняются только
-   заголовок и подзаголовок — поэтому они параметры, а не текст в разметке. #}
-<section class="lead-section">
-  <form class="lead-form" action="#" method="post">
-    <h2 class="lead-form__title">{{ title | default("Остались вопросы?") }}</h2>
-    <p class="lead-form__subtitle">
-      {{ subtitle | default("Оставьте ваш номер, и наш специалист перезвонит вам") }}
-    </p>
 
-    <div class="lead-form__fields">
+{% macro leadForm(title="Остались вопросы?",
+                  subtitle="Оставьте ваш номер, и наш специалист перезвонит вам", decor=false, variant="filled") %}
 
-      {{ favorite(size='xs') }}
-      {{ favorite(size='sm') }}
-      {{ favorite(size='md') }}
-      {{ favorite(id=none, added=true) }}
+{% set inputVariant = "filled" if variant == "filled" else "bordered" %}
 
-      {{ toggle() }}
+<form class="lead-form lead-form--{{ variant }}" action="#">
+  <div class="lead-form__top">
+    <h3 class="lead-form__title">{{ title | safe }}</h3>
+    <p class="lead-form__subtitle">{{ subtitle | safe }}</p>
+  </div>
 
-      {{ link(href='#', text='Автомобили') }}
-
-      {{ input(
+  <div class="lead-form__fields">
+    {{ input(
         name="name",
-        label="Имя",
         placeholder="Имя",
-        variant="bordered",
+        variant=inputVariant,
         autocomplete="name",
         required=true,
-        hideLabel=false,
         class="lead-form__input"
       ) }}
-      {{ input(
+    {{ input(
         name="phone",
-        label="Телефон",
         type="tel",
         placeholder="+7 999 999-99-99",
-        variant="bordered",
+        variant=inputVariant,
         autocomplete="tel",
         inputmode="tel",
         required=true,
-        hideLabel=false,
         class="lead-form__input"
       ) }}
-      {{
-        inputRange(
+  </div>
 
-        )
-       }}
-      {{ button(
-        text="Отправить заявку",
-        type="submit",
-        variant="primary",
-        block=true,
-        class="lead-form__submit"
-      ) }}
-    </div>
+  {{ button(
+      text="Отправить заявку",
+      type="submit",
+      variant="primary",
+      block=true,
+      class="lead-form__submit"
+    ) }}
 
-    {{ select('model', 'Модель', [{value: 'Ф1', label: 'Ф1'}, {value: 'Ф2', label: 'Ф2'}, {value: 'Ф3', label: 'Ф3'}], 'Авто', 'bordered', none, false, true, 'roomy') }}
-
-    {{ switcher('switcher', 'Тип автомобиля', [{value: 'Все', label: 'Все'}, {value: 'Новые', label: 'Новые'}, {value: 'С пробегом', label: 'С пробегом'}], 'Новые') }}
-
-    {{ range('price', 'Цена', "1", "5000000", 1, 1, "1 ₽", "5 000 000 ₽") }}
-    {{ range('term', 'Срок кредита', 1, 8, 1, 1, "1 год", "8 лет", 'filled', true, 'year') }}
-    {{ range('downpayment', 'Первоначальный взнос', 100000, 1793000, 1, 1000000, "100 000 ₽", "1 793 000 ₽", 'plain', true, 'rub') }}
-
-    <div style="width: 490px">
-      {{ chip('В наличии', 'solid', 'sm') }}
-      {{ chip('Год выпуска', 'bordered', 'sm', button=true, pressed=false) }}
-      {{ chip('Гарантия до 5 лет', 'dark', 'md') }}
-      {{ chip('КАСКО в подарок', 'dark-inverted', 'md', 'bold') }}
-      {{ chip('Хит продаж', 'soft', 'lg', 'light') }}
-      {{ chip('Скидки до 40%', 'dark-soft', 'lg', 'light') }}
-      {{ chip('Новое', 'outline', 'sm') }}
-      {{ chip('Все марки', 'solid', 'xs') }}
-    </div>
-
-    {{ checkbox(
+  {{ checkbox(
       name="agreement",
-      label="Я соглашаюсь с обработкой персональных данных и принимаю условия
-             пользовательского соглашения",
+      label="Я соглашаюсь с обработкой персональных данных и принимаю условия пользовательского соглашения",
       required=true,
       class="lead-form__agreement"
     ) }}
-  </form>
-</section>
+
+  <div class="lead-form__decor">
+    <img class="image" src="/src/assets/img/metalic-star.png" alt="Декор" loading="lazy" decoding="async" />
+  </div>
+</form>
+
+{% endmacro %}

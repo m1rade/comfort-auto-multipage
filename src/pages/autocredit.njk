@@ -1,15 +1,21 @@
 {% extends "layouts/base.njk" %}
+{% from 'partials/callback/callback.njk' import callback %}
+{% from 'partials/address/address.njk' import address %}
 
 {% block title %}Автокредит — Комфорт Авто{% endblock %}
 
 {% block pageStyles %}
-  <link rel="stylesheet" href="/src/styles/pages/credit.css" />
+<link rel="stylesheet" href="/src/styles/pages/credit.css" />
 {% endblock %}
 
 {% block content %}
-  {# Макет: десктоп 55:24842, мобилка 315:18011
+{# Макет: десктоп 55:24842, мобилка 315:18011
       #}
-  <h1 class="section-title container">Автокредит</h1>
+<h1 class="section-title container">Автокредит</h1>
 
-  {% include "components/lead-form/lead-form.njk" %}
+<section class="section-margins">
+  {{ callback() }}
+</section>
+
+{{ address(class="container") }}
 {% endblock %}

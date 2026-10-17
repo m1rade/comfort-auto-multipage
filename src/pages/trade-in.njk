@@ -1,15 +1,22 @@
 {% extends "layouts/base.njk" %}
+{% from 'partials/callback/callback.njk' import callback %}
+{% from 'partials/address/address.njk' import address %}
 
 {% block title %}Трейд-ин — Комфорт Авто{% endblock %}
 
 {% block pageStyles %}
-  <link rel="stylesheet" href="/src/styles/pages/trade-in.css" />
+<link rel="stylesheet" href="/src/styles/pages/trade-in.css" />
 {% endblock %}
 
 {% block content %}
-  {# Макет: десктоп 108:7572, мобилка 331:20274
+{# Макет: десктоп 108:7572, мобилка 331:20274
       #}
-  <h1 class="section-title container">Трейд-ин</h1>
+<h1 class="section-title container">Трейд-ин</h1>
 
-  {% include "components/lead-form/lead-form.njk" %}
+<section class="section-margins">
+  {{ callback(title='Получите <span class="lead-form__accent">индивидуальную</span> скидку по трейд-ин до 300&nbsp;000&nbsp;₽',
+  subtitle="Честная оценка вашего авто не больше чем за 15 минут") }}
+</section>
+
+{{ address(class="container") }}
 {% endblock %}

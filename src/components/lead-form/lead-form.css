@@ -1,35 +1,88 @@
-/* Форма заявки. Лежит на фотографии, поэтому подложка — затемнение,
-   а не цвет. */
-
 .lead-form {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-20);
-  width: 748px;
-  padding: var(--spacing-20);
-  border-radius: var(--radius-30);
-  background-color: var(--color-scrim);
-  color: var(--color-text-inverse);
+  max-width: 748px;
+  padding: clamp(0.875rem, 1.04vw, 1.25rem);
+  /* 14 → 20 */
+  border-radius: var(--radius-15);
+
+  position: relative;
+}
+
+.lead-form--filled {
+  background-color: var(--color-surface);
+  color: var(--color-text-dark);
+}
+
+.lead-form--transparent {
+  --blur-scale: 4px;
+
+  background-color: rgba(0, 0, 0, 0.30);
+  color: var(--color-text-light);
+  backdrop-filter: blur(var(--blur-scale));
+  -webkit-backdrop-filter: blur(var(--blur-scale));
+  box-shadow: 0 0 7px inset rgba(255, 255, 255, 0.3);
+}
+
+.lead-form__top {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.3125rem, 0.52vw, 0.625rem);
+  /* 5 → 10 */
+  margin-bottom: clamp(0.625rem, 1.04vw, 1.25rem);
+  /* 10 → 20 */
 }
 
 .lead-form__title {
   font-family: var(--font-display);
-  font-size: var(--font-size-64);
-  letter-spacing: var(--letter-spacing-display);
+  font-size: clamp(1.875rem, 1.333rem + 2.222vw, var(--font-size-64));
+  /* 30 → 64, токена на 30 нет */
 }
 
 .lead-form__subtitle {
-  font-size: var(--font-size-24);
+  font-size: clamp(var(--font-size-14), 0.716rem + 0.654vw, var(--font-size-24));
+  /* 14 → 24 */
+}
+
+.lead-form__accent {
+  color: var(--color-primary);
 }
 
 .lead-form__fields {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-10);
+  gap: clamp(0.3125rem, 0.52vw, 0.625rem);
+  /* 5 → 10 */
 }
 
 .lead-form__submit {
-  border-radius: var(--radius-10);
-  font-size: var(--font-size-24);
+  margin-top: clamp(0.625rem, 0.78vw, 0.9375rem);
+  /* 10 → 15 */
+  margin-bottom: clamp(0.3125rem, 0.52vw, 0.625rem);
+  /* 5 → 10 */
 }
 
+.lead-form__decor {
+  display: none;
+  position: absolute;
+  z-index: 0;
+  top: -10%;
+  right: -9%;
+  width: 20%;
+}
+
+.lead-form__top,
+.lead-form__agreement .checkbox__label {
+  color: var(--color-white);
+  mix-blend-mode: difference;
+}
+
+@media (--lg) {
+  .lead-form {
+    border-radius: var(--radius-30);
+  }
+
+  .lead-form__decor {
+    display: block;
+  }
+}
