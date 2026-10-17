@@ -1,0 +1,26 @@
+{% from 'components/link/link.njk' import link %}
+
+{#- items — список вида [{ text, href }]. Ссылкой пункт становится только
+    при заданном href; последний считается текущей страницей и ссылкой не
+    становится в любом случае. -#}
+{% macro breadcrumbs(items, label="Хлебные крошки", class="", attrs="") %}
+
+{%- set cls = "breadcrumbs" -%}
+{%- if class %}{% set cls = cls ~ " " ~ class %}{% endif -%}
+
+<nav class="{{ cls }}" aria-label="{{ label }}" {{ attrs | safe }}>
+  <ol class="breadcrumbs__list">
+    {%- for item in items %}
+    <li class="breadcrumbs__item">
+      {%- if loop.last %}
+      <span class="breadcrumbs__current" aria-current="page">{{ item.text }}</span>
+      {%- elif item.href %}
+      {{ link(href=item.href, text=item.text, underline=true, class="breadcrumbs__link") }}
+      {%- else %}
+      {{ item.text }}
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ol>
+</nav>
+{% endmacro %}

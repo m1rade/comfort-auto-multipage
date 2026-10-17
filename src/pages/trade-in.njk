@@ -1,4 +1,5 @@
 {% extends "layouts/base.njk" %}
+{% from 'components/breadcrumbs/breadcrumbs.njk' import breadcrumbs %}
 {% from 'partials/callback/callback.njk' import callback %}
 {% from 'partials/address/address.njk' import address %}
 
@@ -8,10 +9,21 @@
 <link rel="stylesheet" href="/src/styles/pages/trade-in.css" />
 {% endblock %}
 
+{% block bodyClass %}page--hero{% endblock %}
+
 {% block content %}
-{# Макет: десктоп 108:7572, мобилка 331:20274
-      #}
-<h1 class="section-title container">Трейд-ин</h1>
+
+
+<section class="hero">
+  <img class="image" src="/src/assets/img/hero-image.jpg" alt="Машины стоят в кругу" width="100%" height="auto" loading="eager" />
+  <div class="hero__content">
+    {{ breadcrumbs(items=[
+        { text: "Главная", href: "/" },
+        { text: "Трейд-ин" }
+        ]) }}
+    <h1 class="section-title container">Трейд-ин</h1>
+  </div>
+</section>
 
 <section class="section-margins">
   {{ callback(title='Получите <span class="lead-form__accent">индивидуальную</span> скидку по трейд-ин до 300&nbsp;000&nbsp;₽',

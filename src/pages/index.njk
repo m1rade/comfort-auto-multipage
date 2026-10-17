@@ -18,6 +18,8 @@
 <link rel="stylesheet" href="/src/styles/pages/index.css" />
 {% endblock %}
 
+{% block bodyClass %}page--hero{% endblock %}
+
 {% block content %}
 <section class="hero">
   {% call slider(bullets=true, label="Промо-ролики", class="hero__slider") %}
@@ -199,5 +201,5 @@
   {{ callback() }}
 </section>
 
-{{ address(class="address__section container") }}
+{{ address(class="section-margins--last container") }}
 {% endblock %}

@@ -1,4 +1,5 @@
 {% extends "layouts/base.njk" %}
+{% from 'components/breadcrumbs/breadcrumbs.njk' import breadcrumbs %}
 {% from 'partials/callback/callback.njk' import callback %}
 {% from 'partials/address/address.njk' import address %}
 
@@ -11,6 +12,12 @@
 {% block content %}
 {# Макет: десктоп 50:9915, мобилка 229:9070
      Фрагменты: 372:24660 (пагинация), 90:5588 #}
+{{ breadcrumbs(items=[
+  { text: "Главная", href: "/" },
+  { text: "Автомобили" },
+  { text: "Новые" }
+], class="container") }}
+
 <h1 class="section-title container">Автомобили новые</h1>
 
 <section class="section-margins">

@@ -1,4 +1,5 @@
 {% extends "layouts/base.njk" %}
+{% from 'components/breadcrumbs/breadcrumbs.njk' import breadcrumbs %}
 {% from 'partials/callback/callback.njk' import callback %}
 {% from 'partials/address/address.njk' import address %}
 
@@ -11,6 +12,13 @@
 {% block content %}
 {# Макет: десктоп 360:22738, мобилка 369:23538
      Варианты: 71:2645 (спец), 83:3842 (GAC GS8), 283:13000 (моб. спец) #}
+{{ breadcrumbs(items=[
+  { text: "Главная", href: "/" },
+  { text: "Автомобили" },
+  { text: "Новые" },
+  { text: "Haval Dargo" }
+], class="container") }}
+
 <h1 class="section-title container">Карточка автомобиля</h1>
 
 <section class="section-margins">

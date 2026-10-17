@@ -1,4 +1,5 @@
 {% extends "layouts/base.njk" %}
+{% from 'components/breadcrumbs/breadcrumbs.njk' import breadcrumbs %}
 {% from 'partials/address/address.njk' import address %}
 {% from 'partials/callback/callback.njk' import callback %}
 
@@ -10,9 +11,14 @@
 
 {% block content %}
 
+{{ breadcrumbs(items=[
+            { text: "Главная", href: "/" },
+            { text: "Контакты" }
+            ], class="container") }}
+
 {{ address(class="section-margins container") }}
 
-<section class="section-margins">
+<section class="section-margins--last">
   {{ callback() }}
 </section>
 

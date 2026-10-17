@@ -1,0 +1,47 @@
+.breadcrumbs {
+  --breadcrumbs-color: var(--color-white);
+
+  font-size: clamp(var(--font-size-10), 0.402rem + 0.915vw, var(--font-size-24));
+  /* 10 → 24 */
+  font-weight: var(--font-weight-regular);
+  color: var(--breadcrumbs-color);
+
+  margin-block: clamp(var(--spacing-10), 1.96vw, var(--spacing-30));
+}
+
+.breadcrumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+
+/* Блендинг стоит на пункте, а не на ссылке: разделитель — её псевдоэлемент,
+   а смешивается элемент только вместе со своими псевдоэлементами. Текущая
+   страница из группы исключена, её красный должен остаться собой. */
+.breadcrumbs__item {
+  display: flex;
+}
+
+.breadcrumbs__item:not(:last-child) {
+  mix-blend-mode: difference;
+}
+
+.breadcrumbs__item:not(:last-child)::after {
+  content: "/";
+}
+
+.breadcrumbs__link {
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.breadcrumbs__current {
+  color: var(--color-primary);
+}
+
+/* В макете мобильные крошки набраны обычным начертанием, десктопные жирным. */
+@media (--lg) {
+  .breadcrumbs {
+    font-weight: var(--font-weight-bold);
+  }
+}

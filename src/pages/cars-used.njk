@@ -1,4 +1,5 @@
 {% extends "layouts/base.njk" %}
+{% from 'components/breadcrumbs/breadcrumbs.njk' import breadcrumbs %}
 {% from 'partials/callback/callback.njk' import callback %}
 {% from 'partials/address/address.njk' import address %}
 
@@ -11,6 +12,12 @@
 {% block content %}
 {# Макет: десктоп 55:19804, мобилка 315:15386
      Модалки фильтра: 283:10806, 391:27219, 283:12669 #}
+{{ breadcrumbs(items=[
+  { text: "Главная", href: "/" },
+  { text: "Автомобили" },
+  { text: "С пробегом" }
+], class="container") }}
+
 <h1 class="section-title container">Автомобили с пробегом</h1>
 
 <section class="section-margins">

@@ -41,3 +41,10 @@ if (container) {
     { passive: true }
   );
 }
+
+// Подгоняем отступ основного контента
+// Отступ считается по размеру хэдера. Обзёрвер нужен, так как размер динамический
+new ResizeObserver(([entry]) => {
+  const h = entry.borderBoxSize?.[0].blockSize ?? entry.contentRect.height;
+  document.body.style.setProperty('--header-h', `${h}px`);
+}).observe(container);

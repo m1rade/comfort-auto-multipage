@@ -1,10 +1,14 @@
 .header__container {
-  position: fixed;
+  position: sticky;
   top: 0;
   left: 0;
   right: 0;
   z-index: 98;
   transition: translate 0.3s ease-in-out;
+}
+
+.page--hero .header__container {
+  position: fixed;
 }
 
 /* Прячется при скролле вниз, возвращается при скролле вверх — класс ставит

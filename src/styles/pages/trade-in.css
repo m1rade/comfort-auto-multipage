@@ -1,3 +1,12 @@
 /* Трейд-ин. Только специфика страницы: расположение секций и отступы между
    ними. Сами блоки описаны в components.css.
    Макет: десктоп 108:7572, мобилка 331:20274 */
+.hero__content {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+}
+
+.page--hero .hero__content {
+  padding-block-start: calc(var(--header-h, var(--header-height)) + var(--spacing-30));
+}

@@ -143,6 +143,12 @@ body {
   margin-inline: auto;
 }
 
+.hero {
+  position: relative;
+  height: 100svh;
+  color: var(--color-text-light);
+}
+
 /* --- Утилиты ----------------------------------------------------------- */
 .image {
   width: 100%;
@@ -172,6 +178,11 @@ body {
 .section-margins {
   margin-bottom: clamp(1.875rem, 6.25vw, 7.5rem);
   /* 30 → 120 */
+}
+
+.section-margins--last {
+  margin-bottom: clamp(1.25rem, 2.61vw, 2.5rem);
+  /* 20-40px */
 }
 
 /* Анимация раскрытия Внутри .expand обязателен один элемент-обёртка —
