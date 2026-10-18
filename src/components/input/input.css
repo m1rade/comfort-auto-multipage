@@ -7,7 +7,8 @@
   --input-range-font-size: clamp(var(--font-size-14), 1.9vw, var(--font-size-18));
   --input-font-size-label: clamp(var(--font-size-14), 1.9vw, var(--font-size-18));
   --input-font-size-help-text: clamp(var(--font-size-12), 1.9vw, var(--font-size-14));
-  --input-icon-size: clamp(0.8125rem, 1.736vw, 2rem); /* 13 → 32 */
+  --input-icon-size: clamp(0.8125rem, 1.736vw, 2rem);
+  /* 13 → 32 */
 }
 
 .input__label {
@@ -50,8 +51,8 @@
   line-height: var(--line-height-tight);
   color: var(--color-text-dark);
   transition:
-  background-color 0.2s,
-  border-color 0.2s;
+    background-color 0.2s,
+    border-color 0.2s;
 }
 
 .input--bold .input__control,
@@ -75,7 +76,8 @@
   font-size: inherit;
   line-height: inherit;
   color: var(--color-text-muted);
-  opacity: 1; /* Firefox приглушает плейсхолдер своим opacity */
+  opacity: 1;
+  /* Firefox приглушает плейсхолдер своим opacity */
 }
 
 .input__icon {
@@ -151,6 +153,7 @@
 .input__control:hover:not(:disabled, [readonly]),
 .input__box:hover:has(.input__control:not(:disabled, [readonly])) {
   background-color: var(--color-surface-muted);
+  border-color: var(--color-black);
 }
 
 

@@ -30,7 +30,7 @@
     <video class="hero__video" muted playsinline preload="{{ 'metadata' if loop.first else 'none' }}"
       {% if slide.position %}style="--hero-video-position: {{ slide.position }}" {% endif %}>
       {%- if slide.srcMobile %}
-      <source src="{{ slide.srcMobile }}" media="(max-width: 1023px)" type="video/mp4">
+      <source src="{{ slide.srcMobile }}" media="(min-width: 1024px)" type="video/mp4">
       {%- endif %}
       <source src="{{ slide.src }}" type="video/mp4">
     </video>

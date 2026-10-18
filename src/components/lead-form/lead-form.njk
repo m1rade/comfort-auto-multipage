@@ -12,11 +12,15 @@
 
 
 {% macro leadForm(title="Остались вопросы?",
-                  subtitle="Оставьте ваш номер, и наш специалист перезвонит вам", decor=false, variant="filled") %}
+                  subtitle="Оставьте ваш номер, и наш специалист перезвонит вам", decor=false, variant="filled", class="") %}
 
-{% set inputVariant = "filled" if variant == "filled" else "bordered" %}
+{%- set inputVariant = "filled" if variant == "filled" else "bordered" -%}
 
-<form class="lead-form lead-form--{{ variant }}" action="#">
+{%- set cls = "lead-form" -%}
+{%- if variant %}{% set cls = cls ~ " lead-form--" ~ variant %}{% endif -%}
+{%- if class %}{% set cls = cls ~ " " ~ class %}{% endif -%}
+
+<form class="{{ cls }}" action="#">
   <div class="lead-form__top">
     <h3 class="lead-form__title">{{ title | safe }}</h3>
     <p class="lead-form__subtitle">{{ subtitle | safe }}</p>
@@ -58,9 +62,11 @@
       class="lead-form__agreement"
     ) }}
 
+  {% if decor %}
   <div class="lead-form__decor">
     <img class="image" src="/src/assets/img/metalic-star.png" alt="Декор" loading="lazy" decoding="async" />
   </div>
+  {% endif %}
 </form>
 
 {% endmacro %}

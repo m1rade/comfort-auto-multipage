@@ -1,12 +1,454 @@
-/* Трейд-ин. Только специфика страницы: расположение секций и отступы между
-   ними. Сами блоки описаны в components.css.
-   Макет: десктоп 108:7572, мобилка 331:20274 */
-.hero__content {
-  position: absolute;
-  top: 0;
-  inset-inline: 0;
+.trade-in-hero__section {
+  position: relative;
+  overflow: hidden;
+  min-height: 100svh;
 }
 
-.page--hero .hero__content {
-  padding-block-start: calc(var(--header-h, var(--header-height)) + var(--spacing-30));
+.trade-in-hero__media {
+  position: absolute;
+  inset: 0;
+}
+
+.trade-in-hero__media picture {
+  display: block;
+  height: 100%;
+}
+
+.trade-in-hero {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  color: var(--color-text-light);
+}
+
+.page--hero .trade-in-hero {
+  padding-block-start: calc(var(--header-h, var(--header-height)));
+}
+
+.trade-in-hero__container {
+  display: flex;
+  justify-content: center;
+  flex: 1;
+  min-height: 0;
+}
+
+.trade-in-hero__content {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.trade-in-hero__form-title {
+  font-size: clamp(var(--font-size-40), 2.118rem + 1.569vw, var(--font-size-64));
+  /* 40 → 64 */
+  margin-block-start: auto;
+  margin-block-end: var(--spacing-10);
+}
+
+.trade-in-hero__form-text {
+  font-size: clamp(var(--font-size-12), 0.559rem + 0.784vw, var(--font-size-24));
+  /* 12 → 24 */
+}
+
+.trade-in-hero__form {
+  margin-block-start: var(--spacing-20);
+  flex-direction: column;
+  display: none;
+}
+
+.trade-in-hero__callback-btn {
+  --border-radius: var(--radius-10);
+  padding: var(--spacing-10);
+  margin-block-start: auto;
+  margin-block-end: var(--spacing-20);
+}
+
+@media (--md) {
+  .trade-in-hero__content {
+    width: 80%;
+  }
+}
+
+@media (--lg) {
+  .trade-in-hero__container {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .trade-in-hero__content {
+    width: 100%;
+    max-width: 669px;
+    text-align: start;
+  }
+
+  .trade-in-hero__form-title {
+    margin-block-start: 0;
+  }
+
+  .trade-in-hero__form {
+    display: flex;
+  }
+
+  .trade-in-hero__callback-btn {
+    margin-top: auto;
+    display: none;
+  }
+}
+
+@media (--2xl) {
+  .trade-in-hero__container {
+    margin-right: 231px;
+  }
+}
+
+/* --- Как обменять автомобиль ------------------------------------------- */
+
+.trade-in-steps {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(0.625rem, 1.04vw, 1.25rem);
+  /* 10 → 20 */
+}
+
+.trade-in-step {
+  --step-h: clamp(10.625rem, 13.23vw, 15.875rem);
+  /* 170 → 254 */
+
+  position: relative;
+  overflow: hidden;
+  min-height: var(--step-h);
+  padding: clamp(0.625rem, 1.04vw, 1.25rem);
+  /* 10 → 20 */
+}
+
+.trade-in-step.card--filled {
+  border: 1px solid var(--color-border-muted);
+}
+
+.trade-in-step.card--primary {
+  color: var(--color-text-light);
+}
+
+.trade-in-step__content {
+  position: relative;
+  z-index: 1;
+}
+
+.trade-in-step__title {
+  font-size: clamp(var(--font-size-18), 0.838rem + 1.176vw, var(--font-size-36));
+  /* 18 → 36 */
+  font-weight: var(--font-weight-bold);
+  margin-block-end: clamp(0.3125rem, 0.78vw, 0.9375rem);
+  /* 5 → 15 */
+}
+
+.trade-in-step__text {
+  font-size: clamp(var(--font-size-12), 0.559rem + 0.784vw, var(--font-size-24));
+  /* 12 → 24 */
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-snug);
+}
+
+.trade-in-step__number {
+  position: absolute;
+  inset-block-start: 0.783em;
+  inset-inline-end: 0;
+
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-regular);
+  font-size: calc(var(--step-h) * 0.67);
+  /* 114 при карточке 170 */
+  white-space: nowrap;
+}
+
+/* Декор меряется от высоты карточки, а не от ширины: задана только ширина,
+   высота идёт от пропорций файла — cover больше нечего резать. */
+.trade-in-step__bubble,
+.trade-in-step__car {
+  position: absolute;
+  height: auto;
+}
+
+.trade-in-step__bubble--big {
+  inset-block-start: calc(var(--step-h) * 0.559);
+  inset-inline-start: calc(var(--step-h) * 0.206);
+  width: calc(var(--step-h) * 0.288);
+}
+
+.trade-in-step__bubble--small {
+  inset-block-start: calc(var(--step-h) * 0.765);
+  inset-inline-start: calc(var(--step-h) * 0.018);
+  width: calc(var(--step-h) * 0.212);
+  transform: scaleX(-1);
+}
+
+.trade-in-step__car {
+  inset-block-start: calc(var(--step-h) * 0.6);
+  inset-inline-start: calc(var(--step-h) * 0.024);
+  width: calc(var(--step-h) * 0.682);
+}
+
+@media (--lg) {
+  .trade-in-step {
+    --step-h: clamp(8.4375rem, 13.23vw, 15.875rem);
+    /* 135 → 254 */
+  }
+
+  .trade-in-step.card--filled {
+    border-color: transparent;
+  }
+
+  .trade-in-step--invert.card--filled {
+    background-color: var(--color-black);
+    color: var(--color-text-light);
+  }
+
+  .trade-in-steps {
+    /* Ряды делятся по-разному: 738 + 1042 сверху и 1042 + 738 снизу.
+       Третья колонка — общий знаменатель обоих разрезов. */
+    grid-template-columns: 738fr 284fr 738fr;
+  }
+
+  .trade-in-step--wide {
+    grid-column: span 2;
+  }
+
+  /* Второй ряд начинается с широкой карточки — разрез зеркалит верхний. */
+  .trade-in-step:nth-child(3) {
+    grid-column: 1 / span 2;
+  }
+
+  .trade-in-step__content {
+    max-width: 52%;
+    /* 382 / 738 */
+  }
+
+  .trade-in-step--wide .trade-in-step__content {
+    max-width: 40%;
+    /* 417 / 1042 */
+  }
+
+  .trade-in-step__title {
+    font-weight: var(--font-weight-regular);
+  }
+
+  .trade-in-step__text {
+    font-weight: var(--font-weight-light);
+    line-height: var(--line-height-tight);
+  }
+
+  .trade-in-step__number {
+    inset-block-start: -0.041em;
+    font-size: calc(var(--step-h) * 1.624);
+    /* 412.5 при карточке 254 */
+  }
+
+  .trade-in-step__bubble--big {
+    inset-block-start: calc(var(--step-h) * 0.051);
+    inset-inline-start: calc(var(--step-h) * 1.78);
+    width: calc(var(--step-h) * 1.102);
+  }
+
+  .trade-in-step__bubble--small {
+    inset-block-start: calc(var(--step-h) * 0.535);
+    inset-inline-start: calc(var(--step-h) * 1.402);
+    width: calc(var(--step-h) * 0.496);
+  }
+
+  .trade-in-step__car {
+    inset-block-start: calc(var(--step-h) * 0.102);
+    inset-inline-start: calc(var(--step-h) * 1.516);
+    width: calc(var(--step-h) * 1.63);
+  }
+}
+
+/* --- Какие документы понадобятся --------------------------------------- */
+.documents__section {
+  margin-bottom: clamp(1.875rem, 12vw, 14.25rem);
+}
+
+.documents__body {
+  position: relative;
+  overflow-x: clip;
+}
+
+.documents__decor {
+  --decor-w: clamp(20.5rem, 32.92vw, 39.5rem);
+  /* 328 → 632 */
+
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: calc(var(--decor-w) * -0.223);
+  /* -73 при 328: правый край уходит за контейнер */
+  width: var(--decor-w);
+  height: auto;
+}
+
+.documents__list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  gap: clamp(0.625rem, 1.04vw, 1.25rem);
+  /* 10 → 20 */
+}
+
+.document {
+  min-height: clamp(6.9375rem, 12.5vw, 15rem);
+  /* 111 → 240 */
+  padding: clamp(0.625rem, 1.04vw, 1.25rem);
+  /* 10 → 20 */
+  border: 1px solid var(--color-black);
+  background-color: var(--color-surface-translucent);
+}
+
+.document__title {
+  font-size: clamp(1.0625rem, 0.76rem + 1.242vw, var(--font-size-36));
+  /* 17 → 36 */
+  font-weight: var(--font-weight-bold);
+  margin-block-end: clamp(0.3125rem, 1.2vw, 1.4375rem);
+  /* 5 → 23 */
+}
+
+.document__text {
+  font-size: clamp(var(--font-size-12), 0.559rem + 0.784vw, var(--font-size-24));
+  /* 12 → 24 */
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-snug);
+  color: var(--color-text-dim);
+}
+
+@media (--lg) {
+  .documents__decor {
+    inset-block-start: calc(var(--decor-w) * -0.269);
+    inset-inline-end: calc(var(--decor-w) * 0.044);
+    /* 28 при 632 */
+  }
+
+  .document {
+    background-color: var(--color-white);
+  }
+
+  .document__text {
+    font-weight: var(--font-weight-light);
+    line-height: var(--line-height-tight);
+    color: var(--color-text-dark);
+  }
+}
+
+/* --- Оцените свой автомобиль ------------------------------------------- */
+
+.appraisal__lead {
+  font-size: clamp(var(--font-size-12), 0.559rem + 0.784vw, var(--font-size-24));
+  /* 12 → 24 */
+  margin-block-end: clamp(0.9375rem, 1.04vw, 1.25rem);
+  /* 15 → 20 */
+}
+
+.appraisal {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.5rem, 1.56vw, 1.875rem);
+  /* 8 → 30 */
+  padding: clamp(0.75rem, 1.04vw, 1.25rem);
+  /* 12 → 20 */
+  border-radius: var(--radius-20);
+  background-color: var(--color-surface-muted);
+  box-shadow: var(--shadow-form);
+}
+
+.appraisal__fields {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(0.5rem, 1.56vw, 1.875rem);
+  /* 8 → 30 */
+}
+
+.appraisal__details {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.5rem, 2.08vw, 2.5rem);
+  /* 8 → 40 */
+}
+
+.appraisal__comment {
+  display: flex;
+  flex-direction: column;
+}
+
+.appraisal__comment-field {
+  flex: 1;
+  width: 100%;
+  min-height: clamp(3.3125rem, 13.54vw, 16.25rem);
+  /* 53 → 260 */
+  padding: var(--spacing-10);
+  border: 1px solid transparent;
+  border-radius: var(--radius-10);
+  background-color: var(--color-white);
+  font-family: inherit;
+  font-size: clamp(var(--font-size-14), 1.9vw, var(--font-size-24));
+  resize: none;
+  transition: background-color 0.2s, border-color 0.2s;
+
+  &:hover {
+    background-color: var(--color-surface-muted);
+    border-color: var(--color-black);
+  }
+
+  &:focus {
+    border-color: var(--color-black);
+    outline: none;
+  }
+}
+
+.appraisal__comment-field::placeholder {
+  font-size: inherit;
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.appraisal__contacts {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.5rem, 0.52vw, 0.625rem);
+  /* 8 → 10 */
+}
+
+@media (--lg) {
+  .appraisal {
+    border-radius: var(--radius-30);
+  }
+
+  /* Пропорции полей из макета: 450 + 450 + 450 + 294 при зазоре 30. */
+  .appraisal__fields {
+    display: flex;
+  }
+
+  .appraisal__fields > * {
+    flex: 450 1 0;
+  }
+
+  .appraisal__mileage {
+    flex: 294 1 0;
+
+    & .input__control {
+      padding: var(--spacing-10);
+      border-radius: var(--radius-20);
+    }
+  }
+
+  .appraisal__details {
+    flex-direction: row;
+  }
+
+  .appraisal__comment {
+    flex: 920 1 0;
+  }
+
+  .appraisal__contacts {
+    flex: 774 1 0;
+  }
 }

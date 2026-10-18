@@ -163,6 +163,16 @@ body {
   object-fit: cover;
 }
 
+.media-overlay {
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.3);
+  }
+}
+
 .grid-cards {
   display: grid;
   /* min() обязателен */
@@ -256,6 +266,10 @@ body {
 
 .card--black {
   background-color: var(--color-black);
+}
+
+.card--primary {
+  background-color: var(--color-primary);
 }
 
 .card--light {

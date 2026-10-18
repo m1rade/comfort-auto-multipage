@@ -1,5 +1,9 @@
 {% extends "layouts/base.njk" %}
 {% from 'components/breadcrumbs/breadcrumbs.njk' import breadcrumbs %}
+{% from 'components/button/button.njk' import button %}
+{% from 'components/input/input.njk' import input %}
+{% from 'components/checkbox/checkbox.njk' import checkbox %}
+{% from 'components/select/select.njk' import select %}
 {% from 'partials/callback/callback.njk' import callback %}
 {% from 'partials/address/address.njk' import address %}
 
@@ -14,21 +18,193 @@
 {% block content %}
 
 
-<section class="hero">
-  <img class="image" src="/src/assets/img/hero-image.jpg" alt="Машины стоят в кругу" width="100%" height="auto" loading="eager" />
-  <div class="hero__content">
+<section class="trade-in-hero__section section-margins">
+  <div class="trade-in-hero__media media-overlay">
+    <picture>
+      <source srcset="/src/assets/img/hero-image.jpg" media="(min-width: 1024px)" width="1920" height="927"
+        type="image/jpeg" />
+      <img class="image" src="/src/assets/img/hero-img-mobile.jpg" alt="Машины стоят в кругу" width="390" height="623"
+        fetchpriority="high" />
+    </picture>
+  </div>
+  <div class="trade-in-hero container">
     {{ breadcrumbs(items=[
         { text: "Главная", href: "/" },
         { text: "Трейд-ин" }
         ]) }}
-    <h1 class="section-title container">Трейд-ин</h1>
+
+    <div class="trade-in-hero__container">
+      <div class="trade-in-hero__content">
+        <h1 class="trade-in-hero__form-title section-title">Обменяй свой автомобиль на новый с выгодой до
+          300&nbsp;000&nbsp;₽</h1>
+        <p class="trade-in-hero__form-text">Оставьте заявку и мы подберём для вас лучшие условия</p>
+
+        <form action="#" class="trade-in-hero__form">
+          <div class="lead-form__fields">
+            {{ input(
+                    name="name",
+                    placeholder="Имя",
+                    variant=inputVariant,
+                    autocomplete="name",
+                    required=true,
+                    class="lead-form__input"
+                  ) }}
+            {{ input(
+                    name="phone",
+                    type="tel",
+                    placeholder="+7 999 999-99-99",
+                    variant=inputVariant,
+                    autocomplete="tel",
+                    inputmode="tel",
+                    required=true,
+                    class="lead-form__input"
+                  ) }}
+          </div>
+
+          {{ button(
+                  text="Отправить заявку",
+                  type="submit",
+                  variant="primary",
+                  block=true,
+                  class="lead-form__submit"
+                ) }}
+
+          {{ checkbox(
+                  name="callback-agreement",
+                  label="Я соглашаюсь с обработкой персональных данных и принимаю условия пользовательского соглашения",
+                  required=true,
+                  class="lead-form__agreement"
+                ) }}
+        </form>
+
+        {{ button(
+              text="Отправить заявку",
+              type="button",
+              variant="primary",
+              block=true,
+              class="trade-in-hero__callback-btn"
+            ) }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-margins container">
+  <h2 class="section-title">Как обменять автомобиль</h2>
+
+  <ol class="trade-in-steps">
+    <li class="trade-in-step card card--filled">
+      <div class="trade-in-step__content">
+        <h3 class="trade-in-step__title">Выберите автомобиль</h3>
+        <p class="trade-in-step__text">Подберите подходящую модель и комплектацию.</p>
+      </div>
+      <span class="trade-in-step__number" aria-hidden="true">01</span>
+    </li>
+
+    <li class="trade-in-step trade-in-step--wide trade-in-step--invert card card--filled">
+      <div class="trade-in-step__content">
+        <h3 class="trade-in-step__title">Заполните заявку</h3>
+        <p class="trade-in-step__text">Оценим ваш автомобиль и перезвоним, чтобы обсудить цену.</p>
+      </div>
+      <span class="trade-in-step__number" aria-hidden="true">02</span>
+      <img class="trade-in-step__bubble trade-in-step__bubble--big image" src="/src/assets/img/vehicle-image-big.png"
+        alt="" width="560" height="448" loading="lazy" decoding="async" />
+      <img class="trade-in-step__bubble trade-in-step__bubble--small image"
+        src="/src/assets/img/vehicle-image-small.png" alt="" width="126" height="101" loading="lazy" decoding="async" />
+    </li>
+
+    <li class="trade-in-step trade-in-step--wide card card--primary">
+      <div class="trade-in-step__content">
+        <h3 class="trade-in-step__title">Приезжайте на сделку</h3>
+        <p class="trade-in-step__text">Подпишите договор трейд-ин и передайте вашу машину в салон.</p>
+      </div>
+      <span class="trade-in-step__number" aria-hidden="true">03</span>
+      <img class="trade-in-step__car image" src="/src/assets/img/silver-car-in-motion.png" alt="" width="1591"
+        height="989" loading="lazy" decoding="async" />
+    </li>
+
+    <li class="trade-in-step card card--filled">
+      <div class="trade-in-step__content">
+        <h3 class="trade-in-step__title">Новый автомобиль ваш</h3>
+        <p class="trade-in-step__text">Поможем оформить страховку и ПТС, чтобы вы сразу сели за руль.</p>
+      </div>
+      <span class="trade-in-step__number" aria-hidden="true">04</span>
+    </li>
+  </ol>
+</section>
+
+<section class="section-margins container">
+  <h2 class="section-title">Оцените свой автомобиль</h2>
+  <p class="appraisal__lead">Заполните данные — предварительная стоимость появится после расчёта</p>
+
+  <form class="appraisal" action="#">
+    <div class="appraisal__fields">
+      {{ select(name="brand", label="Марка", hideLabel=true, placeholder="Марка", options=tradeInBrands,
+      class="appraisal__select") }}
+      {{ select(name="model", label="Модель", hideLabel=true, placeholder="Модель", options=tradeInModels,
+      class="appraisal__select") }}
+      {{ select(name="year", label="Год выпуска", hideLabel=true, placeholder="Год выпуска", options=tradeInYears,
+      class="appraisal__select") }}
+      {{ input(name="mileage", label="Пробег, км", hideLabel=true, placeholder="Пробег", inputmode="numeric",
+      class="appraisal__mileage") }}
+    </div>
+
+    <div class="appraisal__details">
+      <div class="appraisal__comment">
+        <label class="visually-hidden" for="appraisal-comment">Комментарий</label>
+        <textarea class="appraisal__comment-field" id="appraisal-comment" name="comment"
+          placeholder="Комментарий"></textarea>
+      </div>
+
+      <div class="appraisal__contacts">
+        {{ input(name="name", label="Имя", hideLabel=true, placeholder="Имя", autocomplete="name", required=true) }}
+        {{ input(name="phone", label="Телефон", hideLabel=true, type="tel", placeholder="+7 999 999-99-99",
+        autocomplete="tel", inputmode="tel", required=true) }}
+        {{ button(text="Отправить заявку", type="submit", variant="primary", full=true) }}
+        {{ checkbox(name="appraisal-agreement", label="Я соглашаюсь с обработкой персональных данных и принимаю условия
+        пользовательского соглашения", required=true) }}
+      </div>
+    </div>
+  </form>
+</section>
+
+<section class="section-margins container documents__section">
+  <h2 class="section-title">Какие документы понадобятся</h2>
+
+  <div class="documents__body">
+    <img class="documents__decor" src="/src/assets/img/bg-decor-blur.png" alt="" width="1319" height="1293"
+      loading="lazy" decoding="async" />
+
+    <ul class="documents__list">
+      <li class="document card">
+        <h3 class="document__title">Паспорт владельца</h3>
+        <p class="document__text">Если автомобиль принадлежит другому владельцу, необходимо
+          предоставить нотариально заверенную доверенность.</p>
+      </li>
+
+      <li class="document card">
+        <h3 class="document__title">Свидетельство о регистрации автомобиля (СТС)</h3>
+        <p class="document__text">Если автомобиль оформлен на другого владельца, выкуп возможен после его
+          регистрации на продавца.</p>
+      </li>
+
+      <li class="document card">
+        <h3 class="document__title">Паспорт транспортного средства (ПТС)</h3>
+        <p class="document__text">Для электронного ПТС потребуется выписка из ЭПТС. Если ПТС бумажный,
+          достаточно указать его номер.</p>
+      </li>
+    </ul>
   </div>
 </section>
 
 <section class="section-margins">
   {{ callback(title='Получите <span class="lead-form__accent">индивидуальную</span> скидку по трейд-ин до 300&nbsp;000&nbsp;₽',
-  subtitle="Честная оценка вашего авто не больше чем за 15 минут") }}
+  subtitle="Честная оценка вашего авто не больше чем за 15 минут", decor=false) }}
 </section>
 
-{{ address(class="container") }}
+<section class="section-margins container">
+  {% include "partials/recently-viewed/recently-viewed.njk" %}
+</section>
+
+{{ address(class="section-margins--last container") }}
 {% endblock %}

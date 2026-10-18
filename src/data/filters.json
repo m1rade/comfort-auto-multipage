@@ -282,5 +282,399 @@
       "image": "/src/assets/img/minivan-car.png",
       "href": "/cars-new?type=minivan"
     }
+  ],
+  "tradeInBrands": [
+    {
+      "value": "baic",
+      "label": "Baic"
+    },
+    {
+      "value": "belgee",
+      "label": "Belgee"
+    },
+    {
+      "value": "changan",
+      "label": "Changan"
+    },
+    {
+      "value": "chery",
+      "label": "Chery"
+    },
+    {
+      "value": "chevrolet",
+      "label": "Chevrolet"
+    },
+    {
+      "value": "citroen",
+      "label": "Citroen"
+    },
+    {
+      "value": "datsun",
+      "label": "Datsun"
+    },
+    {
+      "value": "dongfeng",
+      "label": "DongFeng"
+    },
+    {
+      "value": "exeed",
+      "label": "Exeed"
+    },
+    {
+      "value": "faw",
+      "label": "Faw"
+    },
+    {
+      "value": "ford",
+      "label": "Ford"
+    },
+    {
+      "value": "gac",
+      "label": "GAC"
+    },
+    {
+      "value": "geely",
+      "label": "Geely"
+    },
+    {
+      "value": "great-wall",
+      "label": "Great Wall"
+    },
+    {
+      "value": "haval",
+      "label": "Haval"
+    },
+    {
+      "value": "hyundai",
+      "label": "Hyundai"
+    },
+    {
+      "value": "jac",
+      "label": "JAC"
+    },
+    {
+      "value": "jaecoo",
+      "label": "Jaecoo"
+    },
+    {
+      "value": "jeep",
+      "label": "Jeep"
+    },
+    {
+      "value": "jeland",
+      "label": "Jeland"
+    },
+    {
+      "value": "jetour",
+      "label": "Jetour"
+    },
+    {
+      "value": "jetta",
+      "label": "Jetta"
+    },
+    {
+      "value": "kaiyi",
+      "label": "Kaiyi"
+    },
+    {
+      "value": "kia",
+      "label": "Kia"
+    },
+    {
+      "value": "lada",
+      "label": "Lada"
+    },
+    {
+      "value": "lifan",
+      "label": "Lifan"
+    },
+    {
+      "value": "livan",
+      "label": "Livan"
+    },
+    {
+      "value": "mazda",
+      "label": "Mazda"
+    },
+    {
+      "value": "mg",
+      "label": "MG"
+    },
+    {
+      "value": "mitsubishi",
+      "label": "Mitsubishi"
+    },
+    {
+      "value": "nissan",
+      "label": "Nissan"
+    },
+    {
+      "value": "omoda",
+      "label": "Omoda"
+    },
+    {
+      "value": "opel",
+      "label": "Opel"
+    },
+    {
+      "value": "peugeot",
+      "label": "Peugeot"
+    },
+    {
+      "value": "ravon",
+      "label": "Ravon"
+    },
+    {
+      "value": "renault",
+      "label": "Renault"
+    },
+    {
+      "value": "skoda",
+      "label": "Skoda"
+    },
+    {
+      "value": "solaris",
+      "label": "Solaris"
+    },
+    {
+      "value": "sollers",
+      "label": "Sollers"
+    },
+    {
+      "value": "ssangyong",
+      "label": "SsangYong"
+    },
+    {
+      "value": "subaru",
+      "label": "Subaru"
+    },
+    {
+      "value": "suzuki",
+      "label": "Suzuki"
+    },
+    {
+      "value": "swm",
+      "label": "SWM"
+    },
+    {
+      "value": "tank",
+      "label": "Tank"
+    },
+    {
+      "value": "tenet",
+      "label": "Tenet"
+    },
+    {
+      "value": "toyota",
+      "label": "Toyota"
+    },
+    {
+      "value": "uaz",
+      "label": "UAZ"
+    },
+    {
+      "value": "volga",
+      "label": "Volga"
+    },
+    {
+      "value": "volkswagen",
+      "label": "Volkswagen"
+    },
+    {
+      "value": "moskvich",
+      "label": "Москвич"
+    }
+  ],
+  "tradeInModels": [
+    {
+      "value": "solaris",
+      "label": "Solaris"
+    },
+    {
+      "value": "rio",
+      "label": "Rio"
+    },
+    {
+      "value": "camry",
+      "label": "Camry"
+    },
+    {
+      "value": "corolla",
+      "label": "Corolla"
+    },
+    {
+      "value": "rav4",
+      "label": "RAV4"
+    },
+    {
+      "value": "x-trail",
+      "label": "X-Trail"
+    },
+    {
+      "value": "qashqai",
+      "label": "Qashqai"
+    },
+    {
+      "value": "tiggo-7-pro",
+      "label": "Tiggo 7 Pro"
+    },
+    {
+      "value": "coolray",
+      "label": "Coolray"
+    },
+    {
+      "value": "monjaro",
+      "label": "Monjaro"
+    },
+    {
+      "value": "jolion",
+      "label": "Jolion"
+    },
+    {
+      "value": "dargo",
+      "label": "Dargo"
+    },
+    {
+      "value": "cs35-plus",
+      "label": "CS35 Plus"
+    },
+    {
+      "value": "uni-k",
+      "label": "UNI-K"
+    },
+    {
+      "value": "octavia",
+      "label": "Octavia"
+    },
+    {
+      "value": "polo",
+      "label": "Polo"
+    },
+    {
+      "value": "granta",
+      "label": "Granta"
+    },
+    {
+      "value": "vesta",
+      "label": "Vesta"
+    },
+    {
+      "value": "largus",
+      "label": "Largus"
+    },
+    {
+      "value": "niva-travel",
+      "label": "Niva Travel"
+    }
+  ],
+  "tradeInYears": [
+    {
+      "value": "2026",
+      "label": "2026"
+    },
+    {
+      "value": "2025",
+      "label": "2025"
+    },
+    {
+      "value": "2024",
+      "label": "2024"
+    },
+    {
+      "value": "2023",
+      "label": "2023"
+    },
+    {
+      "value": "2022",
+      "label": "2022"
+    },
+    {
+      "value": "2021",
+      "label": "2021"
+    },
+    {
+      "value": "2020",
+      "label": "2020"
+    },
+    {
+      "value": "2019",
+      "label": "2019"
+    },
+    {
+      "value": "2018",
+      "label": "2018"
+    },
+    {
+      "value": "2017",
+      "label": "2017"
+    },
+    {
+      "value": "2016",
+      "label": "2016"
+    },
+    {
+      "value": "2015",
+      "label": "2015"
+    },
+    {
+      "value": "2014",
+      "label": "2014"
+    },
+    {
+      "value": "2013",
+      "label": "2013"
+    },
+    {
+      "value": "2012",
+      "label": "2012"
+    },
+    {
+      "value": "2011",
+      "label": "2011"
+    },
+    {
+      "value": "2010",
+      "label": "2010"
+    },
+    {
+      "value": "2009",
+      "label": "2009"
+    },
+    {
+      "value": "2008",
+      "label": "2008"
+    },
+    {
+      "value": "2007",
+      "label": "2007"
+    },
+    {
+      "value": "2006",
+      "label": "2006"
+    },
+    {
+      "value": "2005",
+      "label": "2005"
+    },
+    {
+      "value": "2004",
+      "label": "2004"
+    },
+    {
+      "value": "2003",
+      "label": "2003"
+    },
+    {
+      "value": "2002",
+      "label": "2002"
+    },
+    {
+      "value": "2001",
+      "label": "2001"
+    },
+    {
+      "value": "2000",
+      "label": "2000"
+    }
   ]
 }
