@@ -1,0 +1,42 @@
+{#- Колонка характеристик: пара «подпись — значение». accent красит значение
+    в акцентный цвет — так в макете выделена часть параметров. -#}
+{% macro tabsList(groups) %}
+<div class="tabs__columns">
+  {%- for group in groups %}
+  <dl class="tabs__list">
+    {%- for row in group %}
+    <div class="tabs__row">
+      <dt class="tabs__label">{{ row.label }}</dt>
+      <dd class="tabs__value{% if row.accent %} tabs__value--accent{% endif %}">{{ row.value }}</dd>
+    </div>
+    {%- endfor %}
+  </dl>
+  {%- endfor %}
+</div>
+{% endmacro %}
+
+{#- Комплектация: группы со своим заголовком и плоским списком опций. -#}
+{% macro tabsFeatures(groups) %}
+<div class="tabs__columns tabs__columns--features">
+  {%- for group in groups %}
+  <section class="tabs__group">
+    <h4 class="tabs__group-title">{{ group.title }}</h4>
+    <ul class="tabs__features">
+      {%- for item in group.items %}
+      <li>{{ item }}</li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endfor %}
+</div>
+{% endmacro %}
+
+{% macro tabs(specs=[], options=[], class="", attrs="") %}
+<wa-tab-group class="tabs {{ class }}" {{ attrs | safe }}>
+  <wa-tab panel="specs">Характеристики</wa-tab>
+  <wa-tab panel="options">Комплектация</wa-tab>
+
+  <wa-tab-panel name="specs" active>{{ tabsList(specs) }}</wa-tab-panel>
+  <wa-tab-panel name="options">{{ tabsFeatures(options) }}</wa-tab-panel>
+</wa-tab-group>
+{% endmacro %}

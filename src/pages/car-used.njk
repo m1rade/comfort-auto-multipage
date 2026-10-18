@@ -1,5 +1,6 @@
 {% extends "layouts/base.njk" %}
 {% from 'components/breadcrumbs/breadcrumbs.njk' import breadcrumbs %}
+{% from 'components/tabs/tabs.njk' import tabs %}
 {% from 'partials/callback-bar/callback-bar.njk' import callbackBar %}
 {% from 'partials/address/address.njk' import address %}
 
@@ -20,6 +21,11 @@
 ], class="container") }}
 
 <h1 class="section-title container">Карточка с пробегом</h1>
+
+<section class="section-margins container">
+  {{ tabs(specs=carSpecs, options=carOptions) }}
+</section>
+
 
 <section class="section-margins container">
   {{ callbackBar() }}
