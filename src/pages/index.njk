@@ -112,7 +112,7 @@
       </li>
       {% endfor %}
     </ul>
-    {{ link(href="/cars-new", text="Смотреть весь каталог", class="products__link", label="Смотреть весь каталог", underline=false) }}
+    {{ link(href="/cars-new", text="Смотреть весь каталог", variant="more", class="products__link", label="Смотреть весь каталог", underline=false) }}
   </div>
 </section>
 
@@ -143,19 +143,7 @@
           src="/src/assets/img/Delivery-metalic.png" alt="Декор" loading="lazy" /></div>
     </div>
 
-    <div class="credit-offer__card offer-card offer-card--light">
-      <h3 class="offer-card__title">Одобрение кредита</h3>
-      <div class="offer-card__attention">
-        <span>98%</span>
-        <span class="offer-card__text offer-card__attention-text">Решение за 15 минут по двум документам</span>
-      </div>
-      <img class="image offer-decor offer-decor__decor-1" src="/src/assets/img/Asterisk-metalic.png" alt="Декор"
-        loading="lazy" />
-      <img class="image offer-decor offer-decor__decor-2" src="/src/assets/img/Clock-metalic.png" alt="Декор"
-        loading="lazy" />
-      <img class="image offer-decor offer-decor__decor-3" src="/src/assets/img/Clock-metalic.png" alt="Декор"
-        loading="lazy" />
-    </div>
+    {% include "partials/credit-offer/credit-offer.njk" %}
 
     <div class="guarantee__card offer-card">
       <div class="offer-card__body guarantee__body">

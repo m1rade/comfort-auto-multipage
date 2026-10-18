@@ -1,0 +1,85 @@
+/* Подпись, значение и границы диапазона рисует range, поэтому вид полей
+   задаётся через его классы. Ползунок везде один — range--filled. */
+
+.credit-params {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.75rem, 1.04vw, 1.25rem);
+  /* 12 → 20 */
+}
+
+.credit-params__title {
+  font-size: clamp(var(--font-size-15), 0.858rem + 0.327vw, var(--font-size-20));
+  /* 15 → 20 */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-relaxed);
+}
+
+/* --- Вид «строкой» ------------------------------------------------------ */
+
+.credit-params--compact .range {
+  --range-font-size: clamp(var(--font-size-10), 0.561rem + 0.261vw, var(--font-size-14));
+  /* 10 → 14 */
+}
+
+.credit-params--compact .range__field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-10);
+}
+
+.credit-params--compact .range__container {
+  margin-top: 0;
+}
+
+.credit-params--compact .range__label {
+  font-size: clamp(var(--font-size-12), 0.718rem + 0.131vw, var(--font-size-14));
+  /* 12 → 14 */
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-subtle);
+}
+
+.credit-params--compact .range__input {
+  font-size: clamp(0.8125rem, 0.765rem + 0.196vw, var(--font-size-16));
+  /* 13 → 16, токена на 13 нет */
+}
+
+.credit-params--compact .range__value {
+  color: var(--color-text-subtle);
+}
+
+/* --- Вид «подпись над значением» ---------------------------------------- */
+
+.credit-params--detailed .range {
+  --range-font-size: var(--font-size-14);
+  gap: var(--spacing-8);
+}
+
+/* --- Десктоп: оба вида сходятся к одному ------------------------------- */
+
+@media (--lg) {
+  .credit-params .range {
+    --range-font-size: var(--font-size-14);
+  }
+
+  .credit-params--compact .range__field {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Нижнюю границу поля заменяет дорожка слайдера, она лежит поверх неё. */
+  .credit-params .range__container {
+    padding: var(--spacing-12);
+    border-radius: var(--radius-16);
+  }
+
+  .credit-params .range__input {
+    font-size: var(--font-size-16);
+    letter-spacing: 0.15px;
+  }
+
+  .credit-params .range__value {
+    color: var(--color-text-subtle);
+  }
+}

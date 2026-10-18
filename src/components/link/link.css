@@ -17,6 +17,13 @@
   }
 }
 
+.link--more {
+  font-size: clamp(var(--font-size-10), 0.498rem + 0.523vw, var(--font-size-18));
+  /* 10 → 18 */
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
 a.underline::after {
   content: "";
   position: absolute;
@@ -31,6 +38,7 @@ a.underline::after {
 }
 
 @media (hover:hover) {
+
   .link:hover::after,
   .link:focus-visible::after {
     transform: scaleX(1);

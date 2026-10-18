@@ -19,7 +19,7 @@
 
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 12px;
   font-family: var(--font-base);
   font-size: var(--range-font-size);
 }

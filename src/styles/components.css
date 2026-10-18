@@ -26,6 +26,8 @@
 @import "../components/type-card/type-card.css";
 @import "../components/review-card/review-card.css";
 @import "../components/lead-form/lead-form.css";
+@import "../partials/credit-params/credit-params.css";
+@import "../partials/credit-offer/credit-offer.css";
 @import "../partials/callback/callback.css";
 @import "../partials/callback-bar/callback-bar.css";
 @import "../components/header/header.css";

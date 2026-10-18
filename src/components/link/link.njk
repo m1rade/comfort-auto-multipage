@@ -1,9 +1,10 @@
 {% from 'components/icon/icon.njk' import icon as iconSvg %}
 
 {% macro link(href, text="", external=false, label=none, disabled=false, icon=none,
-                iconViewBox=none, underline=false, id=none, class="", attrs="") %}
+                iconViewBox=none, underline=false, variant=none, id=none, class="", attrs="") %}
 
 {%- set cls = "link" -%}
+{%- if variant %}{% set cls = cls ~ " link--" ~ variant %}{% endif -%}
 {%- if underline -%}{%- set cls = cls ~ " underline" -%}{%- endif -%}
 {%- if class %}{% set cls = cls ~ " " ~ class %}{% endif -%}
 

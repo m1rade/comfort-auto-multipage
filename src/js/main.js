@@ -6,6 +6,7 @@ import './link-switch.js';
 import '../components/header/header.js';
 import '../components/slider/slider.js';
 import '../components/range/range.js';
+import './credit-calculator.js';
 
 // Mask phone inputs
 document.querySelectorAll('input[type="tel"]').forEach(function (el) {

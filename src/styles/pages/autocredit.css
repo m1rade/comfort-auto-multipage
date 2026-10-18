@@ -50,8 +50,8 @@
     margin-block-end: 0;
   }
 }
-/* --- Автокредит за 4 шага ----------------------------------------------- */
 
+/* --- Автокредит за 4 шага ----------------------------------------------- */
 .credit-steps {
   display: grid;
   gap: clamp(0.625rem, 1.04vw, 1.25rem);
@@ -141,5 +141,190 @@
     inset-inline-start: 85.89%;
     width: 4.72%;
     /* 85 / 1800 */
+  }
+}
+
+/* --- Расчёт кредита ----------------------------------------------------- */
+.calc-card {
+  padding: clamp(1rem, 1.25vw, 1.5rem);
+  /* 16 → 24 */
+  border: 1px solid var(--color-surface-chip);
+  border-radius: var(--radius-20);
+  background: rgba(255, 255, 255, 0.80);
+}
+
+.credit-calculator {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-10);
+  position: relative;
+  overflow-x: clip;
+}
+
+.credit-calculator__title,
+.credit-calculator .offer-card__title {
+  font-size: clamp(var(--font-size-15), 0.858rem + 0.327vw, var(--font-size-20));
+  /* 15 → 20 */
+  font-weight: var(--font-weight-bold);
+}
+
+.credit-summary {
+  --credit-summary-gap: clamp(0.75rem, 1.04vw, 1.25rem);
+  /* 12 → 20 */
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--credit-summary-gap);
+  line-height: var(--line-height-relaxed);
+}
+
+.credit-summary__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--credit-summary-gap);
+  margin-block: auto;
+}
+
+.credit-summary__row {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.375rem, 0.52vw, 0.625rem);
+  /* 6 → 10 */
+}
+
+.credit-summary__label {
+  font-size: clamp(var(--font-size-12), 0.718rem + 0.131vw, var(--font-size-14));
+  /* 12 → 14 */
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-subtle);
+}
+
+.credit-summary__value {
+  margin: 0;
+  padding: var(--spacing-10) var(--spacing-12);
+  font-size: clamp(var(--font-size-22), 1.216rem + 0.654vw, var(--font-size-32));
+  /* 22 → 32 */
+  font-weight: var(--font-weight-regular);
+  border: 1px solid var(--color-surface-chip);
+  border-radius: clamp(1rem, 1.04vw, 1.25rem);
+  /* 16 → 20 */
+}
+
+.credit-summary__value--accent {
+  font-size: clamp(var(--font-size-26), 1.529rem + 0.392vw, var(--font-size-32));
+  /* 26 → 32 */
+  border-color: var(--color-border-muted);
+}
+
+.credit-summary__actions {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.5rem, 1.04vw, 1.25rem);
+  /* 8 → 20 */
+  margin-block-start: auto;
+}
+
+.bank-partners,
+.credit-offer__card {
+  display: none;
+}
+
+.credit-calculator__decor {
+  position: absolute;
+  z-index: -1;
+  height: auto;
+  transform: rotate(14.35deg);
+}
+
+.credit-calculator__decor-1 {
+  aspect-ratio: 143 / 138;
+  right: -31%;
+  top: 16%;
+  width: 96%;
+  translate: 0 -16%;
+}
+
+.credit-calculator__decor-2 {
+  aspect-ratio: 139.73 / 134.84;
+  left: -24%;
+  bottom: 9%;
+  width: 53%;
+}
+
+@media (--lg) {
+  .credit-calculator {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-20);
+
+    & > :nth-child(3) {
+      grid-column: 1;
+    }
+  }
+
+  .credit-summary__title {
+    line-height: var(--line-height-snug);
+  }
+
+  .credit-summary__label,
+  .credit-summary__value {
+    line-height: var(--line-height-tight);
+  }
+
+  .credit-summary__value {
+    padding: var(--spacing-10);
+  }
+
+  .bank-partners {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--spacing-20);
+  }
+
+  .credit-offer__card {
+    max-width: 100%;
+    display: flex;
+    gap: 0;
+
+    & .offer-decor__decor-1 {
+      width: 37.15%;
+      right: 17.07%;
+    }
+  }
+
+  .bank-partners__list {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-10) var(--spacing-20);
+  }
+
+  .bank-partners__logo {
+    display: block;
+    width: auto;
+    height: 32px;
+  }
+
+  .credit-calculator__decor {
+    display: none;
+  }
+}
+
+@media (--2xl) {
+  .credit-calculator {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-20);
+
+    & > :first-child,
+    & > :nth-child(2) {
+      grid-row: span 2;
+    }
+
+    & > :nth-child(3) {
+      grid-column: 3;
+    }
   }
 }

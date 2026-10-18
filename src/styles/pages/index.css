@@ -310,11 +310,6 @@
 }
 
 .products__link {
-  font-size: clamp(var(--font-size-10), 0.498rem + 0.523vw, var(--font-size-18));
-  /* 10 → 18 */
-  color: var(--color-primary);
-  text-decoration: underline;
-
   align-self: center;
 }
 
@@ -376,92 +371,6 @@
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: var(--spacing-20);
-  }
-}
-
-.offer-card {
-  color: var(--color-text-light);
-  background-color: var(--color-black);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: var(--spacing-20);
-  border-radius: var(--radius-20);
-  position: relative;
-  z-index: 0;
-}
-
-.offer-card--light {
-  color: var(--color-text-dark);
-  background-color: var(--color-surface-muted);
-}
-
-
-.offer-card__title {
-  font-size: clamp(var(--font-size-20), 1.059rem + 0.784vw, var(--font-size-32));
-  /* 20 → 32 */
-  font-weight: var(--font-weight-bold);
-}
-
-.offer-card__text {
-  font-family: var(--font-base);
-  font-size: clamp(var(--font-size-10), 0.498rem + 0.523vw, var(--font-size-18));
-  font-weight: var(--font-weight-light);
-  /* 10 → 18 */
-}
-
-.offer-card__button {
-  border-radius: var(--radius-20);
-  max-height: 44px;
-}
-
-.offer-card__attention {
-  position: relative;
-  z-index: 0;
-  font-family: var(--font-display);
-  font-size: clamp(6.1875rem, 5.471rem + 2.941vw, var(--font-size-144));
-  /* 99 → 144 */
-  font-weight: var(--font-weight-regular);
-}
-
-.offer-decor {
-  position: absolute;
-  height: auto;
-  z-index: -1;
-}
-
-.offer-decor__decor-1 {
-  width: 31%;
-  left: -2%;
-  top: 12%;
-}
-
-.offer-decor__decor-2 {
-  width: 17%;
-  right: 9%;
-  top: 52%;
-  translate: 0 -52%;
-}
-
-.offer-decor__decor-3 {
-  width: 11%;
-  right: 4%;
-  bottom: 7%;
-}
-
-@media (--lg) {
-  .offer-decor__decor-1 {
-    width: 42.15%;
-    left: auto;
-    right: 10.07%;
-    top: 5.47%;
-  }
-
-  .offer-decor__decor-2 {
-    width: 14.89%;
-    right: 2.69%;
-    top: 2.19%;
-    translate: none;
   }
 }
 
@@ -531,18 +440,6 @@
 .car-valuation__agreement {
   --checkbox-font-size: clamp(var(--font-size-12), 0.718rem + 0.131vw, var(--font-size-14));
   /* 12 → 14 */
-}
-
-.credit-offer__card {
-  gap: var(--spacing-5);
-}
-
-.offer-card__attention-text {
-  position: absolute;
-  z-index: 0;
-  left: 0;
-  right: 0;
-  bottom: -1em;
 }
 
 .special-offer__card {
@@ -678,12 +575,6 @@
   }
 }
 
-@media (--sm) {
-  .offer-decor__decor-3 {
-    display: none;
-  }
-}
-
 @media (--lg) {
   .car-valuation__card__top {
     margin: var(--spacing-20) var(--spacing-20) 0;
@@ -698,12 +589,6 @@
   .car-valuation__input .input__control,
   .car-valuation__submit {
     border-radius: var(--radius-10);
-  }
-
-  .credit-offer__card {
-    max-width: 586px;
-    align-items: flex-start;
-    gap: var(--spacing-20);
   }
 
   .guarantee__card {

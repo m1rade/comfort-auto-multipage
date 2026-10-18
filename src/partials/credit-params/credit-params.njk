@@ -1,0 +1,54 @@
+{% from 'components/range/range.njk' import range %}
+
+{#- variant: compact — подпись и значение в одну строку (мобилка);
+    detailed — подпись над крупным значением. На десктопе оба вида одинаковы.
+    Рамку и отступы карточки даёт обёртка на странице. -#}
+{% macro creditParams(title="Параметры", variant="compact", withPrice=true, fields=none,
+                      class="", attrs="") %}
+
+{%- set defaultFields = [
+      {
+        name: "car-price", label: "Стоимость автомобиля", unit: "rub",
+        min: 100000, max: 25000000, step: 10000, value: 1000000, text: "1 000 000 ₽",
+        refMin: "100 000 ₽", refMax: "25 000 000 ₽"
+      },
+      {
+        name: "down-payment", label: "Первоначальный взнос", unit: "rub",
+        min: 10000, max: 990000, step: 10000, value: 500000, text: "500 000 ₽",
+        refMin: "10 000 ₽", refMax: "990 000 ₽"
+      },
+      {
+        name: "credit-term", label: "Срок кредита", unit: "term",
+        min: 1, max: 96, step: 1, value: 60, text: "5 лет",
+        refMin: "1 месяц", refMax: "8 лет"
+      }
+    ] -%}
+{%- set items = fields or defaultFields -%}
+
+<div class="credit-params credit-params--{{ variant }} {{ class }}" {{ attrs | safe }}>
+  {%- if title %}
+  <h3 class="credit-params__title">{{ title }}</h3>
+  {%- endif %}
+
+  {%- for field in items %}
+  {#- Стоимость автомобиля идёт первой и на части страниц не нужна. -#}
+  {%- if fields or withPrice or loop.index > 1 %}
+  {{ range(
+      name=field.name,
+      label=field.label,
+      min=field.min,
+      max=field.max,
+      step=field.step,
+      value=field.value,
+      valueText=field.text,
+      refMin=field.refMin,
+      refMax=field.refMax,
+      unit=field.unit,
+      variant="filled",
+      withInput=true
+    ) }}
+  {%- endif %}
+  {%- endfor %}
+</div>
+
+{% endmacro %}

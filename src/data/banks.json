@@ -1,0 +1,12 @@
+{
+  "partnerBanks": [
+    { "name": "СберБанк", "logo": "/src/assets/img/%D0%A1%D0%B1%D0%B5%D1%80%D0%91%D0%B0%D0%BD%D0%BA.svg", "width": 204 },
+    { "name": "Т-Банк", "logo": "/src/assets/img/%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA.svg", "width": 107 },
+    { "name": "ВТБ", "logo": "/src/assets/img/%D0%92%D0%A2%D0%91.svg", "width": 88 },
+    { "name": "Альфа-Банк", "logo": "/src/assets/img/%D0%90%D0%BB%D1%8C%D1%84%D0%B0%D0%91%D0%B0%D0%BD%D0%BA.svg", "width": 158 },
+    { "name": "ОТП Банк", "logo": "/src/assets/img/%D0%9E%D1%82%D0%BF%D0%91%D0%B0%D0%BD%D0%BA.svg", "width": 160 },
+    { "name": "Банк Зенит", "logo": "/src/assets/img/%D0%91%D0%B0%D0%BD%D0%BA%D0%97%D0%B5%D0%BD%D0%B8%D1%82.svg", "width": 107 },
+    { "name": "Совкомбанк", "logo": "/src/assets/img/%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA.svg", "width": 204 },
+    { "name": "Уралсиб", "logo": "/src/assets/img/%D0%A3%D1%80%D0%B0%D0%BB%D1%81%D0%B8%D0%B1%D0%91%D0%B0%D0%BD%D0%BA.svg", "width": 169 }
+  ]
+}

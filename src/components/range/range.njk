@@ -1,4 +1,7 @@
-{% macro range(name, label, min=0, max=100, step=1, value=0, refMin="", refMax="", variant="plain",
+{#- valueText — то же значение, но уже отформатированное: до загрузки
+    скрипта в поле не должно мелькать сырое число. -#}
+{% macro range(name, label, min=0, max=100, step=1, value=0, valueText=none,
+                refMin="", refMax="", variant="plain",
                 withInput=false, unit=none, hint=none, disabled=false,
                 id=none, class="", attrs="") %}
 
@@ -12,7 +15,7 @@
   <div class="range__field">
     <label class="range__label input__label" for="{{ fieldId }}">{{ label }}</label>
     <div class="range__container">
-      <span class="range__input">{{ value }}</span>
+      <span class="range__input">{{ valueText if valueText else value }}</span>
     </div>
   </div>
   {%- endif %}
