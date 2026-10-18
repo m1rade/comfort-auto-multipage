@@ -1,0 +1,39 @@
+.bank-ticker {
+  --bank-ticker-gap: clamp(0.625rem, 2.08vw, 2.5rem);
+  /* 10 → 40 */
+  --bank-ticker-duration: 40s;
+
+  overflow: hidden;
+}
+
+.bank-ticker__track {
+  display: flex;
+  width: max-content;
+  gap: var(--bank-ticker-gap);
+  animation: bank-ticker-scroll var(--bank-ticker-duration) linear infinite;
+}
+
+.bank-ticker__list {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--bank-ticker-gap);
+}
+
+.bank-ticker__logo {
+  display: block;
+  width: auto;
+  height: 32px;
+}
+
+/* Сдвиг равен ширине одной копии вместе с зазором до второй: половина
+   дорожки — это копия плюс половина зазора, отсюда вторая половина. */
+@keyframes bank-ticker-scroll {
+  from {
+    translate: 0 0;
+  }
+
+  to {
+    translate: calc(-50% - var(--bank-ticker-gap) / 2) 0;
+  }
+}

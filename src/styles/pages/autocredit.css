@@ -224,9 +224,13 @@
   margin-block-start: auto;
 }
 
-.bank-partners,
+.bank-partners__card,
 .credit-offer__card {
   display: none;
+}
+
+.bank-partners-ticker {
+  margin-block-start: var(--spacing-20);
 }
 
 .credit-calculator__decor {
@@ -275,11 +279,15 @@
     padding: var(--spacing-10);
   }
 
-  .bank-partners {
+  .bank-partners__card {
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
     gap: var(--spacing-20);
+  }
+
+  .bank-partners-ticker {
+    display: none;
   }
 
   .credit-offer__card {

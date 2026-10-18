@@ -1,0 +1,15 @@
+{#- Копий две: вторая закрывает пустоту, пока первая уезжает влево. -#}
+<div class="bank-ticker">
+  <div class="bank-ticker__track">
+    {%- for copy in [1, 2] %}
+    <ul class="bank-ticker__list" {% if copy == 2 %}aria-hidden="true"{% endif %}>
+      {%- for bank in partnerBanks %}
+      <li>
+        <img class="bank-ticker__logo" src="{{ bank.logo }}" alt="{{ bank.name if copy == 1 else '' }}"
+          width="{{ bank.width }}" height="32" loading="lazy" decoding="async" />
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- endfor %}
+  </div>
+</div>
