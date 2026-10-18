@@ -99,6 +99,7 @@
   --radius-20: 20px;
   --radius-30: 30px;
   --radius-40: 40px;
+  --radius-60: 60px;
 
   /* Shadows/sm из макета — под ползунком слайдера и мелкими плашками. */
   --shadow-sm: 0 1px 2px rgba(18, 18, 23, 0.06), 0 1px 3px rgba(18, 18, 23, 0.1);

@@ -18,8 +18,8 @@
 {% block content %}
 
 
-<section class="trade-in-hero__section section-margins">
-  <div class="trade-in-hero__media media-overlay">
+<section class="hero trade-in-hero section-margins">
+  <div class="hero__media media-overlay">
     <picture>
       <source srcset="/src/assets/img/hero-image.jpg" media="(min-width: 1024px)" width="1920" height="927"
         type="image/jpeg" />
@@ -27,17 +27,17 @@
         fetchpriority="high" />
     </picture>
   </div>
-  <div class="trade-in-hero container">
+  <div class="hero__overlay container">
     {{ breadcrumbs(items=[
         { text: "Главная", href: "/" },
         { text: "Трейд-ин" }
         ]) }}
 
-    <div class="trade-in-hero__container">
+    <div class="hero__body trade-in-hero__body">
       <div class="trade-in-hero__content">
-        <h1 class="trade-in-hero__form-title section-title">Обменяй свой автомобиль на новый с выгодой до
+        <h1 class="hero__title trade-in-hero__title">Обменяй свой автомобиль на новый с выгодой до
           300&nbsp;000&nbsp;₽</h1>
-        <p class="trade-in-hero__form-text">Оставьте заявку и мы подберём для вас лучшие условия</p>
+        <p class="hero__subtitle trade-in-hero__subtitle">Оставьте заявку и мы подберём для вас лучшие условия</p>
 
         <form action="#" class="trade-in-hero__form">
           <div class="lead-form__fields">

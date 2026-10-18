@@ -150,10 +150,63 @@ body {
   margin-inline: auto;
 }
 
+/* --- Герой ------------------------------------------------------------- */
 .hero {
   position: relative;
+  overflow: hidden;
   height: 100svh;
   color: var(--color-text-light);
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+}
+
+/* picture — inline-обёртка без своих размеров: без этого height у .image не от чего считать. */
+.hero__media picture {
+  display: block;
+  height: 100%;
+}
+
+.hero__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--hero-video-position, center);
+}
+
+/* Шапка на таких страницах лежит поверх героя, поэтому медиа занимает
+   весь экран, а от шапки отступает только слой с контентом. */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.page--hero .hero__overlay {
+  padding-block-start: var(--header-h, var(--header-height));
+}
+
+.hero__body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(var(--font-size-40), 2.118rem + 1.569vw, var(--font-size-64));
+  /* 40 → 64 */
+  font-weight: var(--font-weight-regular);
+  text-transform: uppercase;
+}
+
+.hero__subtitle {
+  font-size: clamp(var(--font-size-12), 0.559rem + 0.784vw, var(--font-size-24));
+  /* 12 → 24 */
 }
 
 /* --- Утилиты ----------------------------------------------------------- */

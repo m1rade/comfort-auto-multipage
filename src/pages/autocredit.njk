@@ -1,27 +1,102 @@
 {% extends "layouts/base.njk" %}
 {% from 'components/breadcrumbs/breadcrumbs.njk' import breadcrumbs %}
+{% from 'components/button/button.njk' import button %}
 {% from 'partials/callback/callback.njk' import callback %}
 {% from 'partials/address/address.njk' import address %}
 
 {% block title %}Автокредит — Комфорт Авто{% endblock %}
 
 {% block pageStyles %}
-<link rel="stylesheet" href="/src/styles/pages/credit.css" />
+<link rel="stylesheet" href="/src/styles/pages/autocredit.css" />
 {% endblock %}
 
-{% block content %}
-{# Макет: десктоп 55:24842, мобилка 315:18011
-      #}
-{{ breadcrumbs(items=[
-  { text: "Главная", href: "/" },
-  { text: "Автокредит" }
-], class="container") }}
+{% block bodyClass %}page--hero{% endblock %}
 
-<h1 class="section-title container">Автокредит</h1>
+{% block content %}
+
+<section class="hero section-margins autocredit-hero">
+  <div class="hero__media">
+    <video class="hero__video" autoplay muted loop playsinline preload="metadata">
+      <source src="/src/assets/video/%D0%9C%D0%B5%D1%80%D1%86%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BC%D0%BE%D0%B1.mp4"
+        media="(max-width: 1023px)" type="video/mp4">
+      <source src="/src/assets/video/%D0%9C%D0%B5%D1%80%D1%86%D0%B0%D0%BD%D0%B8%D0%B5.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="hero__overlay container">
+    {{ breadcrumbs(items=[
+        { text: "Главная", href: "/" },
+        { text: "Автокредит" }
+        ]) }}
+
+    <div class="hero__body">
+      <div class="autocredit-hero__content">
+        <h1 class="hero__title autocredit-hero__title">Автокредит на выгодных условиях — полностью онлайн</h1>
+        <p class="hero__subtitle autocredit-hero__subtitle">Ставка от 3,9%, одобрение за 5 минут,
+          10+ банков‑партнёров</p>
+
+        {{ button(text="Рассчитать кредит", type="button", variant="primary", full=true,
+        class="autocredit-hero__action") }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-margins container">
+  <h2 class="section-title">Автокредит за 4 шага</h2>
+
+  <ol class="credit-steps">
+    <li class="credit-step card card--filled">
+      {#- Номер дублирует порядок ol — для скринридера это шум. -#}
+      <span class="credit-step__number" aria-hidden="true">01</span>
+      <div class="credit-step__content">
+        <h3 class="credit-step__title">Выберите автомобиль</h3>
+        <p class="credit-step__text">Выберите подходящий автомобиль на сайте или в автосалоне.
+          Если понадобится, наши специалисты помогут определиться с моделью и комплектацией.</p>
+      </div>
+    </li>
+
+    <li class="credit-step card card--filled">
+      <span class="credit-step__number" aria-hidden="true">02</span>
+      <div class="credit-step__content">
+        <h3 class="credit-step__title">Подайте заявку</h3>
+        <p class="credit-step__text">Заполните заявку онлайн или вместе с нашим менеджером.
+          Мы направим её в банки-партнёры и поможем получить одобрение.</p>
+      </div>
+    </li>
+
+    <li class="credit-step card card--black">
+      <span class="credit-step__number" aria-hidden="true">03</span>
+      <div class="credit-step__content">
+        <h3 class="credit-step__title">Одобрение и условия</h3>
+        <p class="credit-step__text">После одобрения подбираем комфортные условия кредита: сумму,
+          первоначальный взнос и подходящий срок.</p>
+      </div>
+    </li>
+
+    <li class="credit-step card card--filled">
+      <span class="credit-step__number" aria-hidden="true">04</span>
+      <div class="credit-step__content">
+        <h3 class="credit-step__title">Получите авто</h3>
+        <p class="credit-step__text">Оформите договор в автосалоне или дистанционно и заберите
+          автомобиль. Весь процесс — быстро, удобно и без лишних визитов.</p>
+      </div>
+
+      <img class="credit-step__star credit-step__star--small" src="/src/assets/img/metalic-star.png" alt=""
+        width="445" height="447" loading="lazy" decoding="async" />
+      <img class="credit-step__star credit-step__star--big" src="/src/assets/img/metalic-star.png" alt="" width="445"
+        height="447" loading="lazy" decoding="async" />
+    </li>
+  </ol>
+</section>
+
+<section class="section-margins container">
+  {% include "partials/recently-viewed/recently-viewed.njk" %}
+</section>
 
 <section class="section-margins">
   {{ callback() }}
 </section>
 
-{{ address(class="container") }}
+{{ address(class="section-margins--last container") }}
 {% endblock %}
