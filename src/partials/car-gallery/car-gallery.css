@@ -1,0 +1,77 @@
+/* Высоту задаёт сама сетка: пропорция всего блока взята из макета, а ряды
+   делят её в заданных долях, поэтому у картинок размеров нет */
+
+.car-gallery {
+  display: grid;
+  gap: clamp(0.625rem, 1.04vw, 1.25rem);
+  /* 10 → 20 */
+  aspect-ratio: 350 / 282;
+  grid-template-areas:
+    "main main"
+    "pic2 pic3";
+  grid-template-rows: 189fr 83fr;
+}
+
+.car-gallery__item {
+  min-height: 0;
+}
+
+.car-gallery__item:nth-child(1) {
+  grid-area: main;
+}
+
+.car-gallery__item:nth-child(2) {
+  grid-area: pic2;
+}
+
+.car-gallery__item:nth-child(3) {
+  grid-area: pic3;
+}
+
+/* Остальные кадры в мобильном макете не показываются, но из разметки
+   не убраны — на десктопе они занимают свои места в сетке. */
+.car-gallery__item:nth-child(n + 4) {
+  display: none;
+}
+
+.car-gallery__link {
+  display: block;
+  height: 100%;
+}
+
+/* Размеры и кадрирование берёт утилита .image из globals.css. */
+.car-gallery__image {
+  border-radius: var(--radius-10);
+}
+
+@media (--lg) {
+  .car-gallery {
+    aspect-ratio: 1193 / 700;
+    grid-template-columns: 283fr 284fr 587fr;
+    grid-template-rows: 150fr 150fr 150fr 170fr;
+    grid-template-areas:
+      "pic2 main main"
+      "pic3 main main"
+      "pic4 main main"
+      "pic5 pic5 pic6";
+  }
+
+  .car-gallery__item:nth-child(4) {
+    grid-area: pic4;
+    display: block;
+  }
+
+  .car-gallery__item:nth-child(5) {
+    grid-area: pic5;
+    display: block;
+  }
+
+  .car-gallery__item:nth-child(6) {
+    grid-area: pic6;
+    display: block;
+  }
+
+  .car-gallery__image {
+    border-radius: var(--radius-20);
+  }
+}

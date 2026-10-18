@@ -254,6 +254,16 @@ body {
   /* 20-40px */
 }
 
+.section-car-view {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5625rem, 3.13vw, 3.75rem);
+  /* 25 → 60 */
+
+  margin-bottom: clamp(1.875rem, 3.13vw, 3.75rem);
+  /* 30-60 */
+}
+
 /* Анимация раскрытия Внутри .expand обязателен один элемент-обёртка —
    именно он прячет содержимое за overflow.
    Открытое состояние — класс .is-open, его ставит скрипт. */

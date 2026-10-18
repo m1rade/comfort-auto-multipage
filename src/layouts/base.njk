@@ -1,28 +1,33 @@
 <!doctype html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{% block title %}Комфорт Авто{% endblock %}</title>
 
-    {# Порядок обязателен: variables -> globals -> components -> страница #}
-    <link rel="stylesheet" href="/src/styles/variables.css" />
-    <link rel="stylesheet" href="/src/styles/globals.css" />
-    <link rel="stylesheet" href="/src/styles/components.css" />
-    {% block pageStyles %}{% endblock %}
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Комфорт Авто{% endblock %}</title>
 
-    <script type="module" src="/src/js/webawesome.loader.js" defer></script>
-  </head>
-  <body class="{% block bodyClass %}{% endblock %}">
-    {% include "components/header/header.njk" %}
+  {# Порядок обязателен: variables -> globals -> components -> страница #}
+  <link rel="stylesheet" href="/src/styles/variables.css" />
+  <link rel="stylesheet" href="/src/styles/globals.css" />
+  <link rel="stylesheet" href="/src/styles/components.css" />
+  {% block pageStyles %}{% endblock %}
+  {% block miscStyles %}{% endblock %}
 
-    <main>
-      {% block content %}{% endblock %}
-    </main>
+  <script type="module" src="/src/js/webawesome.loader.js" defer></script>
+</head>
 
-    {% include "components/footer/footer.njk" %}
+<body class="{% block bodyClass %}{% endblock %}">
+  {% include "components/header/header.njk" %}
 
-    <script type="module" src="/src/js/main.js"></script>
-    <script src="https://unpkg.com/imask"></script>
-  </body>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "components/footer/footer.njk" %}
+
+  <script type="module" src="/src/js/main.js"></script>
+  <script src="https://unpkg.com/imask"></script>
+  {% block miscScripts %}{% endblock %}
+</body>
+
 </html>

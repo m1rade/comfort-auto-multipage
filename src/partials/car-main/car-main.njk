@@ -1,0 +1,72 @@
+{% from 'components/button/button.njk' import button %}
+{% from 'components/chip/chip.njk' import chip %}
+{% from 'components/favorite/favorite.njk' import favorite %}
+{% from 'components/toggle/toggle.njk' import toggle %}
+
+{#- Галерея приходит телом вызова: {% call carMain(...) %}…{% endcall %}.
+    На мобилке она встаёт между тегами и тумблерами, на десктопе — слева.
+    offers: [{ name, label, amount, amountText, checked }] — включённый тумблер
+    вычитает amount из цены, сумма вычетов показывается в «Скидке». -#}
+{% macro carMain(name, year, price=0, priceText="", discountText="0 ₽",
+                 specs=[], tags=[], offers=[],
+                 bookingText="Забронировать", creditText="Купить в кредит",
+                 favoriteAdded=false, framed=false, class="", attrs="") %}
+
+<article class="car-main{% if framed %} car-main--framed{% endif %}{% if class %} {{ class }}{% endif %}"
+  data-car-price="{{ price }}" {{ attrs | safe }}>
+
+  <div class="car-main__gallery">{% if caller %}{{ caller() }}{% endif %}</div>
+
+  <div class="car-main__info">
+    <header class="car-main__header">
+      <h2 class="car-main__name">{{ name }}</h2>
+      <p class="car-main__year">{{ year }}</p>
+      {{ favorite(added=favoriteAdded, class="car-main__favorite") }}
+    </header>
+
+    <p class="car-main__specs">{{ specs | join(', ') }}</p>
+
+    <ul class="car-main__tags">
+      {%- for tag in tags %}
+      <li>{{ chip(text=tag.text, variant=tag.variant or "soft") }}</li>
+      {%- endfor %}
+    </ul>
+
+    <ul class="car-main__offers">
+      {%- for offer in offers %}
+      <li class="car-main__offer">
+        <span class="car-main__offer-text">
+          <span class="car-main__offer-label">{{ offer.label }}</span>
+          <span class="car-main__offer-amount">— {{ offer.amountText }}</span>
+        </span>
+        {{ toggle(
+            name=offer.name,
+            label=offer.label,
+            value=offer.amount,
+            checked=offer.checked,
+            class="car-main__toggle"
+          ) }}
+      </li>
+      {%- endfor %}
+    </ul>
+
+    <div class="car-main__summary">
+      <p class="car-main__total">
+        <span>Итого</span>
+        <span class="car-main__total-value" data-car-total>{{ priceText }}</span>
+      </p>
+
+      <p class="car-main__discount">
+        <span>Скидка</span>
+        <span data-car-discount>{{ discountText }}</span>
+      </p>
+
+      <div class="car-main__actions">
+        {{ button(text=bookingText, type="button", variant="light", full=true) }}
+        {{ button(text=creditText, type="button", variant="primary", full=true) }}
+      </div>
+    </div>
+  </div>
+</article>
+
+{% endmacro %}

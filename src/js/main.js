@@ -7,6 +7,8 @@ import '../components/header/header.js';
 import '../components/slider/slider.js';
 import '../components/range/range.js';
 import './credit-calculator.js';
+import './car-price.js';
+import './fancybox-config.js';
 
 // Mask phone inputs
 document.querySelectorAll('input[type="tel"]').forEach(function (el) {

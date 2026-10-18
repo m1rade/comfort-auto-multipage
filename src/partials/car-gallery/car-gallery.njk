@@ -1,0 +1,16 @@
+{#- Первая картинка крупная, следующие три — колонка превью, последние две
+    уходят в нижний ряд. На мобилке видны только первые три, остальные
+    остаются в разметке. -#}
+{% macro carGallery(images=[], class="", attrs="") %}
+
+<ul class="car-gallery{% if class %} {{ class }}{% endif %}" {{ attrs | safe }}>
+  {%- for image in images %}
+  <li class="car-gallery__item">
+    <a class="car-gallery__link" href="{{ image.src }}" data-fancybox="car-gallery" data-caption="{{ image.alt }}">
+      <img class="image car-gallery__image" src="{{ image.src }}" alt="{{ image.alt }}" />
+    </a>
+  </li>
+  {%- endfor %}
+</ul>
+
+{% endmacro %}

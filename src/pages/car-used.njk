@@ -1,18 +1,18 @@
 {% extends "layouts/base.njk" %}
 {% from 'components/breadcrumbs/breadcrumbs.njk' import breadcrumbs %}
 {% from 'components/tabs/tabs.njk' import tabs %}
+{% from 'partials/car-gallery/car-gallery.njk' import carGallery %}
+{% from 'partials/car-main/car-main.njk' import carMain %}
 {% from 'partials/callback-bar/callback-bar.njk' import callbackBar %}
 {% from 'partials/address/address.njk' import address %}
 
 {% block title %}Карточка с пробегом — Комфорт Авто{% endblock %}
 
-{% block pageStyles %}
-<link rel="stylesheet" href="/src/styles/pages/car-used.css" />
+{% block miscStyles %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.css" />
 {% endblock %}
 
 {% block content %}
-{# Макет: десктоп —, мобилка 315:16657
-     Десктопного фрейма в макете нет #}
 {{ breadcrumbs(items=[
   { text: "Главная", href: "/" },
   { text: "Автомобили" },
@@ -20,11 +20,27 @@
   { text: "GAC GS8" }
 ], class="container") }}
 
-<h1 class="section-title container">Карточка с пробегом</h1>
+{% set car = cars["gac-gs8"] %}
 
-<section class="section-margins container">
-  {{ tabs(specs=carSpecs, options=carOptions) }}
+<section class="section-car-view container">
+  {% call carMain(
+      name=car.name,
+      year=car.year,
+      price=car.price,
+      priceText=car.priceText,
+      discountText=car.discountText,
+      specs=car.summary,
+      tags=car.tags,
+      offers=car.offers,
+      creditText=car.creditText
+  ) %}
+  {{ carGallery(images=car.gallery) }}
+  {% endcall %}
+
+
+  {{ tabs(specs=car.specs, options=car.options) }}
 </section>
+
 
 
 <section class="section-margins container">
@@ -40,4 +56,8 @@
 </section>
 
 {{ address(class="section-margins--last container") }}
+{% endblock %}
+
+{% block miscScripts %}
+<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.umd.js"></script>
 {% endblock %}

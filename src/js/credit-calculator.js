@@ -60,6 +60,9 @@ function connect(root) {
     if (slider) slider.addEventListener('input', update);
   });
 
+  // Цену машины может менять карточка автомобиля — тумблерами скидок.
+  root.addEventListener('credit-price-change', update);
+
   update();
 }
 

@@ -24,6 +24,8 @@
 @import "../components/filter/filter.css";
 @import "../components/car-card/car-card.css";
 @import "../components/type-card/type-card.css";
+@import "../partials/car-main/car-main.css";
+@import "../partials/car-gallery/car-gallery.css";
 @import "../components/review-card/review-card.css";
 @import "../components/tabs/tabs.css";
 @import "../components/lead-form/lead-form.css";
