@@ -22,12 +22,32 @@ function connect(root) {
   if (!payment || !term || !amountOut || !monthlyOut) return;
 
   const rate = Number(root.dataset.creditRate) || DEFAULT_RATE;
+  // Вторая подпись под слайдером — его верхняя граница.
+  const paymentLimitText = payment.querySelectorAll('.range__value')[1];
+
+  // Взнос не может быть больше цены машины, поэтому потолок слайдера едет
+  // за ней. Если цена неизвестна, граница остаётся той, что в разметке.
+  const limitPayment = total => {
+    if (total === Number(payment.max)) return;
+
+    payment.max = total;
+    if (paymentLimitText) paymentLimitText.textContent = units.rub(total);
+
+    if (Number(payment.value) > total) {
+      payment.value = total;
+      payment.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  };
 
   const update = () => {
-    // Без слайдера стоимости её берём из data-credit-price: на странице
-    // автомобиля цена фиксирована и в параметрах её не показывают.
-    const total = price ? Number(price.value) : Number(root.dataset.creditPrice);
+    // Без слайдера стоимости её берём из data-credit-price, а если нет и его —
+    // из верхней границы взноса, и тогда менять там нечего.
+    const total = price
+      ? Number(price.value)
+      : Number(root.dataset.creditPrice || payment.max);
     if (!total) return;
+
+    limitPayment(total);
 
     const amount = Math.max(total - Number(payment.value), 0);
     const months = Number(term.value);

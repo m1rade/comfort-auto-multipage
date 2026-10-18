@@ -1,0 +1,201 @@
+/* На мобилке всё лежит в одной полупрозрачной карточке, на десктопе она
+   распадается на две: слайдеры слева, предложение справа. */
+.credit-calc-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.banks-strip {
+  order: 1;
+  margin-block-start: var(--spacing-20);
+}
+
+.credit-calc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  position: relative;
+  z-index: 0;
+  gap: var(--spacing-20);
+  padding: var(--spacing-20);
+  border: 2px solid color-mix(in srgb, var(--color-surface-muted) 80%, transparent);
+  border-radius: var(--radius-20);
+  overflow-x: clip;
+}
+
+/* Фон вынесен на псевдоэлемент: так он ложится поверх декора, а сам декор
+   остаётся нижним слоем и просвечивает сквозь полупрозрачную заливку. */
+.credit-calc::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background-color: color-mix(in srgb, var(--color-surface-subtle) 60%, transparent);
+}
+
+.credit-calc__title {
+  font-size: clamp(var(--font-size-14), 0.811rem + 0.261vw, var(--font-size-18));
+  /* 14 → 18 */
+  font-weight: var(--font-weight-bold);
+  margin-block-end: -10px;
+}
+
+.credit-calc__offer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-20);
+
+  position: relative;
+}
+
+.credit-calc__results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-10);
+  margin: 0;
+}
+
+.credit-calc__result {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.25rem, 0.42vw, 0.5rem);
+  /* 4 → 8 */
+  padding: var(--spacing-16) var(--spacing-20);
+  border-radius: var(--radius-10);
+  background-color: var(--color-surface-muted);
+}
+
+.credit-calc__result-label {
+  font-size: clamp(var(--font-size-14), 0.716rem + 0.654vw, var(--font-size-24));
+  /* 14 → 24 */
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-subtle);
+}
+
+.credit-calc__result-value {
+  margin: 0;
+  font-size: var(--font-size-32);
+  font-weight: var(--font-weight-bold);
+}
+
+.credit-calc__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.credit-calc__phone .input__control {
+  border-radius: var(--radius-5);
+  box-shadow: 0 4px 7.2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.credit-calc__decor--guarantee {
+  display: none;
+}
+
+.credit-calc__decor--asterisk {
+  position: absolute;
+  z-index: -2;
+  bottom: 0%;
+  left: 0%;
+  width: 40%;
+  height: auto;
+  translate: -30% -31%;
+}
+
+@media (--lg) {
+  .credit-calc {
+    grid-template-columns: minmax(0, 819fr) minmax(0, 886fr);
+    column-gap: clamp(1.25rem, 1.46vw, 1.75rem);
+    row-gap: var(--spacing-40);
+    /* 20 → 28 */
+    padding: 0;
+    border: 0;
+  }
+
+  .credit-calc::before {
+    content: none;
+  }
+
+  .credit-calc__card {
+    padding: clamp(1.25rem, 1.25vw, 1.5rem);
+    /* 20 → 24 */
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-30);
+  }
+
+  /* Своя система координат: декор ложится на серую подложку, но под её
+     содержимое. */
+  .credit-calc__offer {
+    z-index: 0;
+    padding: var(--spacing-30);
+    border-radius: var(--radius-30);
+    background-color: var(--color-surface-muted);
+  }
+
+  .credit-calc__title {
+    font-weight: var(--font-weight-light);
+    margin-block-end: 0;
+  }
+
+  .credit-calc__results {
+    width: 50.6%;
+    /* 418 / 826 */
+    gap: var(--spacing-32);
+    padding: var(--spacing-20);
+    border-radius: var(--radius-20);
+    background-color: var(--color-white);
+  }
+
+  .credit-calc__result {
+    padding: 0;
+    background-color: transparent;
+  }
+
+  .credit-calc__result-value {
+    font-size: var(--font-size-28);
+  }
+
+  .credit-calc__form {
+    margin-block-start: auto;
+  }
+
+  .credit-calc__phone .input__control {
+    border-radius: var(--radius-20);
+  }
+
+  /* В десктопном макете заявку оставляют одной кнопкой. */
+  .credit-calc__phone,
+  .credit-calc__agreement {
+    display: none;
+  }
+
+  .credit-calc__decor {
+    display: block;
+    position: absolute;
+    z-index: -1;
+    height: auto;
+    pointer-events: none;
+  }
+
+  .credit-calc__decor--asterisk {
+    bottom: unset;
+    translate: unset;
+    top: 11%;
+    left: 52.7%;
+    width: 27.9%;
+  }
+
+  .credit-calc__decor--guarantee {
+    top: 2.6%;
+    left: 78.3%;
+    width: 21.4%;
+    rotate: 11.98deg;
+  }
+
+  .banks-strip {
+    order: 0;
+    margin-block-start: 0;
+    margin-block-end: var(--spacing-40);
+  }
+}

@@ -1,0 +1,55 @@
+{% from 'components/button/button.njk' import button %}
+{% from 'components/input/input.njk' import input %}
+{% from 'components/checkbox/checkbox.njk' import checkbox %}
+{% from 'partials/credit-params/credit-params.njk' import creditParams %}
+
+<h2 class="section-title">Рассчитайте автокредит онлайн</h2>
+
+<div class="banks-strip">{% include "partials/bank-ticker/bank-ticker.njk" %}</div>
+
+<div class="credit-calc" data-credit-calc data-credit-rate="3.9">
+
+  <div class="credit-calc__card">{{ creditParams(variant="detailed", title=none, withPrice=false) }}</div>
+
+  <div class="credit-calc__offer">
+    <h3 class="credit-calc__title">Наше предложение</h3>
+
+    <dl class="credit-calc__results">
+      <div class="credit-calc__result">
+        <dt class="credit-calc__result-label">Сумма кредита</dt>
+        <dd class="credit-calc__result-value" data-credit-result="amount">933 000 ₽</dd>
+      </div>
+      <div class="credit-calc__result">
+        <dt class="credit-calc__result-label">Ежемесячный платёж</dt>
+        <dd class="credit-calc__result-value" data-credit-result="monthly">от 16 770 ₽</dd>
+      </div>
+    </dl>
+
+    <form class="credit-calc__form" action="#">
+      {{ input(
+          name="credit-phone",
+          label="Телефон",
+          hideLabel=true,
+          type="tel",
+          placeholder="+7 999 999-99-99",
+          autocomplete="tel",
+          inputmode="tel",
+          required=true,
+          bold=true,
+          class="credit-calc__phone"
+        ) }}
+      {{ button(text="Оставить заявку", type="submit", variant="primary", full=true) }}
+      {{ checkbox(
+          name="credit-agreement",
+          label="Я соглашаюсь с обработкой персональных данных и принимаю условия пользовательского соглашения",
+          required=true,
+          class="credit-calc__agreement"
+        ) }}
+    </form>
+
+    <img class="credit-calc__decor credit-calc__decor--asterisk" src="/src/assets/img/Asterisk-metalic.png" alt=""
+      width="521" height="519" loading="lazy" decoding="async" />
+    <img class="credit-calc__decor credit-calc__decor--guarantee" src="/src/assets/img/Guarantee-metalic.png" alt=""
+      width="517" height="535" loading="lazy" decoding="async" />
+  </div>
+</div>

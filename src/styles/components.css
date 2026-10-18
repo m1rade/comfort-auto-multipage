@@ -28,6 +28,7 @@
 @import "../components/lead-form/lead-form.css";
 @import "../partials/bank-ticker/bank-ticker.css";
 @import "../partials/credit-params/credit-params.css";
+@import "../partials/credit-calc/credit-calc.css";
 @import "../partials/credit-offer/credit-offer.css";
 @import "../partials/callback/callback.css";
 @import "../partials/callback-bar/callback-bar.css";
