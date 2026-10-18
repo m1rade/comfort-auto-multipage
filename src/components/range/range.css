@@ -44,8 +44,10 @@
   font-size: var(--range-font-size);
 }
 
-/* Высота ползунка больше дорожки, поэтому место занимает он. */
+/* Высота ползунка больше дорожки, поэтому место занимает он. Блок нужен
+   до апгрейда: на инлайне ни content-visibility, ни min-height не работают. */
 .range__slider:not(:defined) {
+  display: block;
   content-visibility: hidden;
   min-height: var(--range-thumb-size);
 }

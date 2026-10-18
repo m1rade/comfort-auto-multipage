@@ -2,7 +2,8 @@
   "heroActions": [
     {
       "text": "Оставить заявку",
-      "variant": "dark"
+      "variant": "dark",
+      "href": "#callback"
     },
     {
       "text": "Смотреть каталог",

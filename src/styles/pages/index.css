@@ -149,6 +149,8 @@
 }
 
 .brands__dropdown {
+  --wa-form-control-height: var(--form-field-min-height);
+
   --wa-color-neutral-fill-normal: var(--color-surface-muted);
   --wa-color-neutral-on-normal: var(--color-text-light);
 
@@ -163,9 +165,12 @@
   --wa-form-control-border-radius: var(--radius-8);
   --wa-form-control-padding-inline: var(--spacing-10);
 
+  /* Неизвестный браузеру тег — инлайн, а на инлайне ни content-visibility,
+     ни min-height не работают. Блок нужен, пока компонент не определён. */
   &:not(:defined) {
+    display: block;
     content-visibility: hidden;
-    min-height: 0;
+    min-height: var(--wa-form-control-height);
   }
 
   & ::part(start) {
@@ -182,7 +187,7 @@
     }
   }
 
-  & ::part(menu) {
+  &::part(menu) {
     padding: var(--spacing-5);
     border: 1px solid var(--color-border-subtle);
     border-radius: var(--radius-10);

@@ -73,8 +73,8 @@
           {{ link(href="/cars-new?brand=" ~ brand.slug, text=brand.label, label=brand.label) }}
         </li>
         {% endfor %}
-        <li class="brands__dropdown">
-          <wa-dropdown distance="4">
+        <li>
+          <wa-dropdown class="brands__dropdown" distance="4">
             <wa-button appearance="filled" slot="trigger" with-caret class="brand__dropdown__trigger">Ещё</wa-button>
 
             {% for item in moreBrands %}
@@ -164,7 +164,7 @@
 
     <div class="checked-auto__card special-offer__card offer-card offer-card--light">
       <h3 class="offer-card__title">Проверенные автомобили</h3>
-      {{ button(text="Подробнее", href="/cars-new", variant="outline", bold=false, icon="chevron", class="offer-card__button") }}
+      {{ button(text="Подробнее", href="/autocredit", variant="outline", bold=false, icon="chevron", class="offer-card__button") }}
       <p class="offer-card__text">Каждый автомобиль проходит диагностику по 250 параметрам</p>
     </div>
   </div>

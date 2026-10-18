@@ -204,12 +204,10 @@
 
   .select::part(form-control-label)[aria-hidden=true] {
     margin-block-end: var(--spacing-10);
-    /* font-size: var(--font-size-18); */
   }
 
   .select::part(hint) {
     margin-block-start: var(--spacing-10);
-    /* font-size: var(--font-size-14); */
   }
 
   .select__icon {
