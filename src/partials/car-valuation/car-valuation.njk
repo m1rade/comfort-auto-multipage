@@ -1,0 +1,51 @@
+{% from 'components/input/input.njk' import input %}
+{% from 'components/button/button.njk' import button %}
+{% from 'components/checkbox/checkbox.njk' import checkbox %}
+
+{#- Секция без параметров — подключается через include.
+    Раскладка монеток: left — где падает, dur — за сколько, delay —
+    отрицательная, чтобы монетка стартовала уже в воздухе, drift — снос
+    в сторону по дороге. Значения подобраны вразнобой, иначе дождь
+    выстраивается в линейку. -#}
+{%- set coins = [
+  { src: "coin-small", size: 24, left: 4,  dur: "6.5s", delay: "-0.4s", drift: -18 },
+  { src: "coin",       size: 36, left: 37, dur: "8s",   delay: "-3.2s", drift: 12 },
+  { src: "coin-big",   size: 48, left: 71, dur: "7.2s", delay: "-1.7s", drift: -6 },
+  { src: "coin",       size: 32, left: 12, dur: "9s",   delay: "-5.1s", drift: 22 },
+  { src: "coin-small", size: 20, left: 55, dur: "6.8s", delay: "-2.3s", drift: -14 },
+  { src: "coin-big",   size: 44, left: 88, dur: "7.6s", delay: "-6.4s", drift: 8 },
+  { src: "coin",       size: 28, left: 25, dur: "8.4s", delay: "-0.9s", drift: 16 },
+  { src: "coin-small", size: 26, left: 62, dur: "6.2s", delay: "-4.5s", drift: -22 },
+  { src: "coin-big",   size: 40, left: 93, dur: "9.4s", delay: "-2.8s", drift: 4 },
+  { src: "coin",       size: 34, left: 33, dur: "7s",   delay: "-7.2s", drift: -10 },
+  { src: "coin-small", size: 22, left: 78, dur: "8.8s", delay: "-1.2s", drift: 20 },
+  { src: "coin-big",   size: 46, left: 47, dur: "6.6s", delay: "-5.8s", drift: -4 }
+] %}
+
+<div class="offer-card car-valuation__card card">
+  <div class="car-valuation__coins" aria-hidden="true">
+    {%- for coin in coins %}
+    <img class="car-valuation__coin" src="/src/assets/img/{{ coin.src }}.png" alt="" loading="lazy"
+      style="--size: {{ coin.size }}px; --left: {{ coin.left }}%; --dur: {{ coin.dur }}; --delay: {{ coin.delay }}; --drift: {{ coin.drift }}px" />
+    {%- endfor %}
+  </div>
+
+  <div class="offer-card__body car-valuation__card__top">
+    <h3 class="offer-card__title">Оцените своё авто за 2 клика</h3>
+    <p class="offer-card__text">Введите номер телефона и узнайте актуальную стоимость вашего автомобиля на рынке</p>
+  </div>
+
+  <div class="car-valuation__card__media">
+    <img class="image" src="/src/assets/img/metalic-left.png" alt="" width="272" height="272" aria-hidden="true" />
+    <img class="image" src="/src/assets/img/metalic-right.png" alt="" width="287" height="272" aria-hidden="true" />
+  </div>
+
+  <form class="car-valuation__form" action="#">
+    {{ input(name="phone", type="tel", placeholder="+7 999 999-99-99", variant="bordered", autocomplete="tel",
+       inputmode="tel", required=true, hideLabel=false, class="car-valuation__input", bold=true) }}
+    {{ button(text="Рассчитать стоимость", type="submit", variant="primary", full=true, class="car-valuation__submit") }}
+    {{ checkbox(name="autocredit-agreement",
+       label="Я соглашаюсь с обработкой персональных данных и принимаю условия пользовательского соглашения",
+       required=true, class="car-valuation__agreement") }}
+  </form>
+</div>

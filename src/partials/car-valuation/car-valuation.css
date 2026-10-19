@@ -1,0 +1,131 @@
+.car-valuation__card {
+  max-width: 587px;
+  padding: 0;
+}
+
+.car-valuation__card__top {
+  margin: var(--spacing-20) auto 0;
+}
+
+@media (--lg) {
+  .car-valuation__card__top {
+    margin: var(--spacing-20) var(--spacing-20) 0;
+    text-align: start;
+  }
+}
+
+/* Падающие монетки за содержимым карточки. Слой сам себе контейнер по
+   размеру, поэтому длину падения монетка считает в cqh от него, а не от
+   экрана. Лежит ниже машин (z-index -1), клип по скруглению карточки. */
+.car-valuation__coins {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  container-type: size;
+}
+
+/* Каждая монетка несёт свои left/dur/delay/drift из шаблона — там значения
+   подобраны вразнобой. Снос в сторону на полпути превращает падение в дождь,
+   а нечётные монетки крутятся в обратную сторону. */
+.car-valuation__coin {
+  --spin: 540deg;
+
+  position: absolute;
+  top: calc(var(--size) * -1);
+  left: var(--left);
+  width: var(--size);
+  height: auto;
+  animation: coin-fall var(--dur) linear infinite;
+  animation-delay: var(--delay);
+}
+
+.car-valuation__coin:nth-child(odd) {
+  --spin: -420deg;
+}
+
+@keyframes coin-fall {
+  from {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+
+  50% {
+    translate: var(--drift) 50cqh;
+  }
+
+  to {
+    translate: 0 calc(100cqh + var(--size) * 2);
+    rotate: var(--spin);
+  }
+}
+
+/* Машины наезжают сверху на текст, снизу — на поле ввода. В потоке остаётся
+   только просвет между ними, остальное съедают отрицательные margin: в
+   процентах они считаются от ширины карточки, поэтому едут вместе с ней. */
+.car-valuation__card__media {
+  position: relative;
+  z-index: -1;
+  align-self: stretch;
+  aspect-ratio: 70 / 32;
+  margin-block: -9.54% -1.3%;
+  pointer-events: none;
+
+  /* Машины вынуты из потока — иначе их ширина раздувала бы карточку. */
+  & > .image {
+    position: absolute;
+    inset-block-start: 0;
+    width: auto;
+    height: 100%;
+  }
+
+  & > :first-child {
+    inset-inline-start: 0;
+  }
+
+  & > :last-child {
+    inset-inline-end: 0;
+  }
+}
+
+@media (--lg) {
+  .car-valuation__card__media {
+    aspect-ratio: 587 / 272;
+    margin-block: 9.9% -9.9%;
+  }
+}
+
+.car-valuation__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-10);
+  margin: 0 var(--spacing-10) var(--spacing-20);
+}
+
+@media (--lg) {
+  .car-valuation__form {
+    gap: var(--spacing-15);
+    margin: 0 var(--spacing-20) var(--spacing-20);
+  }
+}
+
+.car-valuation__input .input__control,
+.car-valuation__submit {
+  max-height: 62px;
+  border-radius: 5px;
+  box-shadow: var(--shadow-glow);
+}
+
+@media (--lg) {
+  .car-valuation__input .input__control,
+  .car-valuation__submit {
+    border-radius: var(--radius-10);
+  }
+}
+
+.car-valuation__agreement {
+  --checkbox-font-size: clamp(var(--font-size-12), 0.718rem + 0.131vw, var(--font-size-14));
+  /* 12 → 14 */
+}

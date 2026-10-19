@@ -355,7 +355,6 @@
   gap: var(--spacing-30);
 }
 
-
 @media (--lg) {
   .offer__section {
     flex-direction: row;
@@ -379,72 +378,12 @@
   }
 }
 
-.car-valuation__card {
-  max-width: 587px;
-  padding: 0;
-}
-
 .offer-card__body {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-10);
   text-wrap: balance;
   text-align: center;
-}
-
-.car-valuation__card__top {
-  margin: var(--spacing-20) auto 0;
-}
-
-/* Машины наезжают сверху на текст, снизу — на поле ввода. В потоке остаётся
-   только просвет между ними, остальное съедают отрицательные margin: в
-   процентах они считаются от ширины карточки, поэтому едут вместе с ней. */
-.car-valuation__card__media {
-  position: relative;
-  z-index: -1;
-  align-self: stretch;
-  aspect-ratio: 70 / 32;
-  margin-block: -9.54% -1.3%;
-  pointer-events: none;
-
-  /* Машины вынуты из потока — иначе их ширина раздувала бы карточку. */
-  & > .image {
-    position: absolute;
-    inset-block-start: 0;
-    width: auto;
-    height: 100%;
-  }
-
-  & > :first-child {
-    inset-inline-start: 0;
-  }
-
-  & > :last-child {
-    inset-inline-end: 0;
-  }
-}
-
-.car-valuation__form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-10);
-  margin: 0 var(--spacing-10) var(--spacing-20);
-}
-
-.car-valuation__input .input__control,
-.car-valuation__submit {
-  border-radius: 5px;
-}
-
-.car-valuation__input .input__control,
-.car-valuation__submit {
-  max-height: 62px;
-  box-shadow: var(--shadow-glow);
-}
-
-.car-valuation__agreement {
-  --checkbox-font-size: clamp(var(--font-size-12), 0.718rem + 0.131vw, var(--font-size-14));
-  /* 12 → 14 */
 }
 
 .special-offer__card {
@@ -463,10 +402,6 @@
     }
   }
 
-  .car-valuation__card__media {
-    aspect-ratio: 587 / 272;
-    margin-block: 9.9% -9.9%;
-  }
 }
 
 .special-offer__media {
@@ -581,20 +516,6 @@
 }
 
 @media (--lg) {
-  .car-valuation__card__top {
-    margin: var(--spacing-20) var(--spacing-20) 0;
-    text-align: start;
-  }
-
-  .car-valuation__form {
-    gap: var(--spacing-15);
-    margin: 0 var(--spacing-20) var(--spacing-20);
-  }
-
-  .car-valuation__input .input__control,
-  .car-valuation__submit {
-    border-radius: var(--radius-10);
-  }
 
   .guarantee__card {
     max-width: 587px;

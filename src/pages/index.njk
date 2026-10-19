@@ -127,29 +127,15 @@
 
 <section class="offer__section section-margins container">
   <div class="offer__left">
-    <div class="offer-card car-valuation__card card">
-      <div class="offer-card__body car-valuation__card__top">
-        <h3 class=".offer-card__title">Оцените своё авто за 2 клика</h3>
-        <p class="offer-card__text">Введите номер телефона и узнайте актуальную стоимость вашего автомобиля на
-          рынке</p>
-      </div>
-      <div class="car-valuation__card__media">
-        <img class="image" src="/src/assets/img/metalic-left.png" alt="Декор" width="272" height="272" />
-        <img class="image" src="/src/assets/img/metalic-right.png" alt="Декор" width="287" height="272" />
-      </div>
-      <form class="car-valuation__form" action="#">
-        {{ input(name="phone", type="tel", placeholder="+7 999 999-99-99", variant="bordered", autocomplete="tel",inputmode="tel",required=true,hideLabel=false,class="car-valuation__input", bold=true) }}
-        {{ button(text="Рассчитать стоимость",type="submit", variant="primary",full=true, class="car-valuation__submit") }}
-        {{ checkbox(name="autocredit-agreement",label="Я соглашаюсь с обработкой персональных данных и принимаю условия пользовательского соглашения",required=true,class="car-valuation__agreement") }}
-      </form>
-    </div>
+    {% include "partials/car-valuation/car-valuation.njk" %}
   </div>
+
   <div class="offer__right">
     <div class="special-offer__card offer-card offer-card--light">
       <h3 class="offer-card__title">Акция</h3>
       <p class="offer-card__text">Оплатим дорогу иногородним клиентам</p>
       <div class="special-offer__media"><img class="image offer-decor offer-decor__decor-4"
-          src="/src/assets/img/Delivery-metalic.png" alt="Декор" loading="lazy" /></div>
+          src="/src/assets/img/Delivery-metalic.png" alt="Декор" loading="lazy" aria-hidden="true" /></div>
     </div>
 
     {% include "partials/credit-offer/credit-offer.njk" %}
@@ -161,11 +147,11 @@
       </div>
       <div class="guarantee__media-container">
         <img class="image offer-decor offer-decor__decor-5" src="/src/assets/img/Guarantee-metalic.png" alt="Декор"
-          loading="lazy" />
+          loading="lazy" aria-hidden="true" />
         <img id="offer-decor__decor-6" class="image offer-decor offer-decor__decor-6"
-          src="/src/assets/img/metalic-star.png" alt="Декор" loading="lazy" />
+          src="/src/assets/img/metalic-star.png" alt="Декор" loading="lazy" aria-hidden="true" />
         <img class="image offer-decor offer-decor__decor-7" src="/src/assets/img/metalic-star.png" alt="Декор"
-          loading="lazy" />
+          loading="lazy" aria-hidden="true" />
       </div>
 
       {{ button(text="Подробнее", href="/autocredit", variant="outline", bold=false, full=true, icon="chevron", class="offer-card__button guarantee__button") }}
