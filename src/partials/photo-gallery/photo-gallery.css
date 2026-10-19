@@ -1,0 +1,104 @@
+.photo-gallery {
+  display: grid;
+  grid-template-areas:
+    "title"
+    "grid";
+}
+
+.photo-gallery__title {
+  grid-area: title;
+}
+
+/* Ссылка лежит на нижнем крае коллажа и гасит его градиентом — так в макете
+   видно, что кадры продолжаются за обрезом. z-index поднимает её над сеткой:
+   в разметке ссылка идёт раньше, иначе картинки закрасили бы её. */
+.photo-gallery__more {
+  grid-area: grid;
+  align-self: end;
+  justify-self: stretch;
+  z-index: 1;
+  padding-block: var(--spacing-20) var(--spacing-5);
+  text-align: center;
+  background: linear-gradient(to top, var(--color-surface) 64%, transparent);
+}
+
+.photo-gallery__grid {
+  grid-area: grid;
+  display: grid;
+  gap: var(--spacing-10);
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 200px 180px;
+  grid-template-areas:
+    "cover cover"
+    "pic2  pic3";
+}
+
+.photo-gallery__item:nth-child(1) {
+  grid-area: cover;
+}
+
+.photo-gallery__item:nth-child(2) {
+  grid-area: pic2;
+}
+
+.photo-gallery__item:nth-child(3) {
+  grid-area: pic3;
+}
+
+.photo-gallery__item:nth-child(n + 4) {
+  display: none;
+}
+
+.photo-gallery__link {
+  display: block;
+  height: 100%;
+}
+
+.photo-gallery__image {
+  border-radius: var(--radius-10);
+}
+
+@media (--lg) {
+  .photo-gallery__more {
+    display: none;
+  }
+
+  .photo-gallery {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "title more"
+      "grid  grid";
+  }
+
+  /* В ряду с заголовком гасить нечего — ссылка снова обычная. */
+  .photo-gallery__more {
+    grid-area: more;
+    justify-self: end;
+    align-self: center;
+    padding-block: 0;
+    background: none;
+  }
+
+  .photo-gallery__grid {
+    gap: var(--spacing-20);
+    grid-template-columns: 738fr 435fr 587fr;
+    grid-template-rows: 216px 216px;
+    grid-template-areas:
+      "cover pic2 pic3"
+      "cover pic4 pic5";
+  }
+
+  .photo-gallery__item:nth-child(4) {
+    grid-area: pic4;
+    display: block;
+  }
+
+  .photo-gallery__item:nth-child(5) {
+    grid-area: pic5;
+    display: block;
+  }
+
+  .photo-gallery__image {
+    border-radius: var(--radius-30);
+  }
+}

@@ -1,0 +1,56 @@
+.car-colors {
+  position: relative;
+  display: grid;
+  gap: var(--spacing-10);
+  height: 100%;
+}
+
+.car-colors__select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-10);
+}
+
+.car-colors__list {
+  display: flex;
+  gap: clamp(0.3125rem, 0.63vw, 0.75rem);
+  /* 5 → 12 */
+}
+
+.car-colors__swatch {
+  width: clamp(1.25rem, 1.67vw, 2rem);
+  /* 20 → 32 */
+  aspect-ratio: 1;
+  border: 0.5px solid var(--swatch-border, transparent);
+  border-radius: 50%;
+  background-color: var(--swatch-color);
+}
+
+.car-colors__name {
+  font-size: clamp(var(--font-size-12), 0.586rem + 0.674vw, var(--font-size-18));
+  /* 12 → 18, рост заканчивается на --xl, а не на 1920 */
+  color: var(--color-text-subtle);
+}
+
+.car-colors__image {
+  cursor: pointer;
+  width: 100%;
+  border-radius: clamp(0.625rem, 1.04vw, 1.25rem);
+  /* 10 → 20 */
+}
+
+@media (--xl) {
+  /* Кружки ложатся на фото слева снизу, подписи цвета в макете здесь нет. */
+  .car-colors__select {
+    position: absolute;
+    left: 2.14vw;
+    /* 41 */
+    bottom: 0.83vw;
+    /* 16 */
+  }
+
+  .car-colors__name {
+    display: none;
+  }
+}

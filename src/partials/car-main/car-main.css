@@ -119,6 +119,8 @@
   background-color: var(--color-black);
   color: var(--color-text-light);
   font-weight: var(--font-weight-bold);
+
+  margin-block-start: auto;
 }
 
 .car-main__total {
@@ -155,11 +157,14 @@
   gap: var(--spacing-10);
 
   & .button {
+    --button-padding-block: var(--spacing-10);
+    --button-padding-inline: var(--spacing-10);
     white-space: wrap;
   }
 }
 
 @media (--xl) {
+
   /* Пропорции из макета: 1194 под галерею, 586 под карточку с ценой. */
   .car-main {
     grid-template-columns: minmax(0, 1000fr) minmax(0, 500fr);

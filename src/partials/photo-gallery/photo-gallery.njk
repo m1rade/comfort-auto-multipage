@@ -1,0 +1,31 @@
+{% from 'components/link/link.njk' import link %}
+
+{#- Секция без параметров — подключается через include, данные берёт из
+    car.json. Первый кадр галереи занят карточкой авто, поэтому коллаж
+    начинается со второго. Это не слайдер: все кадры лежат сеткой.
+    Ссылка открывает ту же группу fancybox — за это отвечает
+    data-fancybox-delegate с именем группы (fancybox 6). -#}
+{% set photos = cars["haval-dargo"].gallery.slice(1) %}
+
+<div class="photo-gallery">
+  <h2 class="section-title photo-gallery__title">Фото — галерея</h2>
+
+  {{ link(
+      href=photos[0].src,
+      text="Смотреть ещё",
+      variant="more",
+      class="photo-gallery__more",
+      attrs='data-fancybox-delegate="photo-gallery"'
+    ) }}
+
+  <ul class="photo-gallery__grid">
+    {%- for photo in photos %}
+    <li class="photo-gallery__item">
+      <a class="photo-gallery__link" href="{{ photo.src }}" data-fancybox="photo-gallery"
+         data-caption="{{ photo.alt }}">
+        <img class="image photo-gallery__image" src="{{ photo.src }}" alt="{{ photo.alt }}" loading="lazy" />
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+</div>

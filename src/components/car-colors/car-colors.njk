@@ -1,0 +1,28 @@
+{#- Фото авто с выбором цвета. На мобилке ряд селекторов стоит над фото:
+    слева кружки, справа название текущего цвета; на десктопе кружки лежат
+    на фото слева снизу, а подписи в макете нет.
+    colors: [{ name, value, border, selected }] — value и border идут в
+    инлайновые ручки, поэтому цвет можно задать и токеном. -#}
+{% macro carColors(image, colors=[], class="", attrs="") %}
+{%- set current = (colors | selectattr("selected") | first) or colors[0] %}
+<div class="car-colors{% if class %} {{ class }}{% endif %}" {{ attrs | safe }}>
+  <div class="car-colors__select">
+    <ul class="car-colors__list">
+      {%- for color in colors %}
+      <li>
+        <button class="car-colors__swatch" type="button" aria-label="{{ color.name }}"
+          aria-pressed="{{ 'true' if color.selected else 'false' }}"
+          style="--swatch-color: {{ color.value }}{% if color.border %}; --swatch-border: {{ color.border }}{% endif %}"></button>
+      </li>
+      {%- endfor %}
+    </ul>
+
+    {%- if current %}
+    <p class="car-colors__name">Цвет: {{ current.name }}</p>
+    {%- endif %}
+  </div>
+
+  <img data-fancybox="car-gallery" data-caption="{{ image.alt }}" class="car-colors__image image" src="{{ image.src }}"
+    alt="{{ image.alt }}" width="{{ iamge.width }}" height="{{ image.height }}" />
+</div>
+{% endmacro %}
