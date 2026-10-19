@@ -449,11 +449,16 @@
   width: 33%;
 }
 
+/* Декор уезжает против курсора: долю смещения пишет parallax.js в
+   --parallax-*, а множитель со знаком минус задаёт дальность и направление.
+   Едем свойством translate, чтобы не спорить с поворотом в transform. */
 .offer-decor__decor-6 {
   top: -6%;
   right: 9%;
   width: 20%;
   transform: rotate(19deg);
+  translate: calc(var(--parallax-x, 0) * -14px) calc(var(--parallax-y, 0) * -14px);
+  transition: translate 0.25s ease-out;
 }
 
 .offer-decor__decor-7 {

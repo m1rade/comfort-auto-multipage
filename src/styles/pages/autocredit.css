@@ -127,6 +127,9 @@
 
   .credit-step__star {
     display: block;
+
+    transform: translateX(calc(var(--parallax-x, 0) * -50px)) translateY(calc(var(--parallax-y, 0) * -50px));
+    transition: translate 0.25s ease-out;
   }
 
   .credit-step__star--big {

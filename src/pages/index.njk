@@ -140,7 +140,7 @@
 
     {% include "partials/credit-offer/credit-offer.njk" %}
 
-    <div class="guarantee__card offer-card">
+    <div class="guarantee__card offer-card" data-parallax>
       <div class="offer-card__body guarantee__body">
         <h3 class="offer-card__title">Юридическая гарантия</h3>
         <p class="offer-card__text">Все автомобили проверены криминалистами и продаются с юридической гарантией</p>
@@ -151,7 +151,7 @@
         <img id="offer-decor__decor-6" class="image offer-decor offer-decor__decor-6"
           src="/src/assets/img/metalic-star.png" alt="Декор" loading="lazy" aria-hidden="true" />
         <img class="image offer-decor offer-decor__decor-7" src="/src/assets/img/metalic-star.png" alt="Декор"
-          loading="lazy" aria-hidden="true" />
+          loading="lazy" />
       </div>
 
       {{ button(text="Подробнее", href="/autocredit", variant="outline", bold=false, full=true, icon="chevron", class="offer-card__button guarantee__button") }}
