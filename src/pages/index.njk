@@ -65,20 +65,20 @@
 </section>
 
 <section class="brands__section container">
-  <form action="/cars-new" method="get" class="brands__filters card card--filled">
+  <form action="/cars" method="get" class="brands__filters card card--filled">
     {{ select(name="brand", placeholder="Марка", options=brandsSelector) }}
     {{ select(name="model", placeholder="Модель", options=brandsSelector) }}
     {{ button(type="submit", text="Показать 10122 авто", variant="primary", class="brands__filters__btn") }}
   </form>
 
-  <div class="brands__container card" data-link-switch='{"all": "/cars-new", "new": "/cars-new", "used": "/cars-used"}'>
+  <div class="brands__container card" data-link-switch='{"all": "", "new": "type=new", "used": "type=used"}'>
     {{ switcher(name="auto-type", label="Тип автомобиля", options=[{value: 'all', label: 'Все'}, {value: 'new', label: 'Новые'}, {value: 'used', label: 'С пробегом'}], value="all", class="brands__switcher") }}
 
     <nav aria-label="Марки автомобилей" data-link-switch-links>
       <ul class="brands__list grid-cards">
         {% for brand in brandsList %}
         <li class="brand__item">
-          {{ link(href="/cars-new?brand=" ~ brand.slug, text=brand.label, label=brand.label) }}
+          {{ link(href="/cars?brand=" ~ brand.slug, text=brand.label, label=brand.label) }}
         </li>
         {% endfor %}
         <li>
@@ -86,7 +86,7 @@
             <wa-button appearance="filled" slot="trigger" with-caret class="brand__dropdown__trigger">Ещё</wa-button>
 
             {% for item in moreBrands %}
-            <wa-dropdown-item href="/cars-new?brand={{ item.slug }}">
+            <wa-dropdown-item href="/cars?brand={{ item.slug }}">
               {{ item.label }}
             </wa-dropdown-item>
             {% endfor %}
@@ -120,7 +120,7 @@
       </li>
       {% endfor %}
     </ul>
-    {{ link(href="/cars-new", text="Смотреть весь каталог", variant="more", class="products__link", label="Смотреть весь каталог", underline=false) }}
+    {{ link(href="/cars", text="Смотреть весь каталог", variant="more", class="products__link", label="Смотреть весь каталог", underline=false) }}
   </div>
 </section>
 

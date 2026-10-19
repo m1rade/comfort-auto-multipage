@@ -1,22 +1,29 @@
-// Группа ссылок, у которых путь задаёт радиогруппа рядом: список марок ведёт
-// либо в новые автомобили, либо в автомобили с пробегом. Query-часть ссылки
-// (марка) не трогается — меняется только pathname.
+// Группа ссылок, у которых часть query задаёт радиогруппа рядом: список марок
+// ведёт на один листинг /cars, а тип автомобиля приклеивается к ссылке
+// параметром. Свои параметры ссылки (марка) сохраняются.
 //
-// Соответствие «значение радио → путь» лежит в разметке, а не здесь: иначе
-// маршруты пришлось бы держать в двух местах.
+// Соответствие «значение радио → query» лежит в разметке, а не здесь: иначе
+// параметры пришлось бы держать в двух местах.
 
-const apply = (links, path) => {
+const apply = (links, query, keys) => {
+  const params = new URLSearchParams(query);
+
   for (const link of links) {
     const url = new URL(link.getAttribute('href'), location.origin);
-    url.pathname = path;
+
+    // Чужие ключи не трогаем, свои сначала снимаем: иначе при переключении
+    // накапливались бы прошлые значения.
+    for (const key of keys) url.searchParams.delete(key);
+    for (const [key, value] of params) url.searchParams.set(key, value);
+
     link.setAttribute('href', url.pathname + url.search);
   }
 };
 
 const init = group => {
-  let paths;
+  let queries;
   try {
-    paths = JSON.parse(group.dataset.linkSwitch);
+    queries = JSON.parse(group.dataset.linkSwitch);
   } catch {
     return;
   }
@@ -25,16 +32,21 @@ const init = group => {
   const links = [...group.querySelectorAll('[data-link-switch-links] [href]')];
   if (!radios.length || !links.length) return;
 
+  const keys = new Set();
+  for (const query of Object.values(queries)) {
+    for (const key of new URLSearchParams(query).keys()) keys.add(key);
+  }
+
   const update = value => {
-    if (paths[value]) apply(links, paths[value]);
+    if (value in queries) apply(links, queries[value], keys);
   };
 
+  // Возврат по «назад» восстанавливает отмеченное радио, но не ссылки —
+  // поэтому стартовое состояние берём из разметки, а не из умолчания.
   group.addEventListener('change', event => {
     if (event.target.type === 'radio') update(event.target.value);
   });
 
-  // Возврат по «назад» восстанавливает отмеченное радио, но не ссылки —
-  // поэтому стартовое состояние берём из разметки, а не из умолчания.
   const checked = radios.find(radio => radio.checked);
   if (checked) update(checked.value);
 };

@@ -1,0 +1,41 @@
+{% extends "layouts/catalog.njk" %}
+
+{% set headerClass = "header--inverted" %}
+
+{% from 'components/breadcrumbs/breadcrumbs.njk' import breadcrumbs %}
+{% from 'components/car-card/car-card.njk' import carCard %}
+{% from "partials/recently-viewed/recently-viewed.njk" import recentlyViewed %}
+{% from 'partials/address/address.njk' import address %}
+
+{% block title %}Автомобили — Комфорт Авто{% endblock %}
+
+{% block catalogStyles %}
+<link rel="stylesheet" href="/src/styles/pages/cars.css" />
+{% endblock %}
+
+{% block catalogBreadcrumbs %}
+{{ breadcrumbs(items=[
+  { text: "Главная", href: "/" },
+  { text: "Автомобили" }
+], class="container") }}
+{% endblock %}
+
+{% block catalogTitle %}Автомобили{% endblock %}
+
+{% block catalogCount %}1 248 автомобилей{% endblock %}
+
+{% block catalogGrid %}
+{% for car in recentCars %}
+{{ carCard(title=car.title, href=car.href, image=car.img, imageAlt=car.title, imageWidth=car.imgWidth,
+           imageHeight=car.imgHeight, price=car.price, oldPrice=car.oldPrice, monthly=car.monthly,
+           imageLayout="bleed", actions=car.actions, badge=car.badge, favorite=true) }}
+{% endfor %}
+{% endblock %}
+
+{% block afterCatalog %}
+<section class="section-margins container">
+  {{ recentlyViewed(cars=recentCars) }}
+</section>
+
+{{ address(class="section-margins--last container") }}
+{% endblock %}
