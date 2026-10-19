@@ -1,0 +1,18 @@
+{% from 'components/icon/icon.njk' import icon %}
+
+{#- Шапка своя, а не из wa-drawer: штатная тянет wa-button и wa-icon с их
+    библиотекой иконок, а в проекте свой спрайт. -#}
+{% macro catalogDrawer(id, title, variant="sheet", placement="bottom", bodyAttrs="") %}
+<wa-drawer id="{{ id }}" class="catalog-drawer catalog-drawer--{{ variant }}" placement="{{ placement }}"
+  without-header label="{{ title }}">
+  <div class="catalog-drawer__head">
+    <h2 class="catalog-drawer__title">{{ title }}</h2>
+    <button type="button" class="catalog-drawer__close" data-drawer-close>
+      {{ icon(name="close", label="Закрыть") }}
+    </button>
+  </div>
+  <div class="catalog-drawer__body" {{ bodyAttrs | safe }}>
+    {%- if caller %}{{ caller() }}{% endif -%}
+  </div>
+</wa-drawer>
+{% endmacro %}

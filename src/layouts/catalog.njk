@@ -1,0 +1,51 @@
+{% extends "layouts/base.njk" %}
+
+{% from 'partials/catalog-toolbar/catalog-toolbar.njk' import catalogToolbar %}
+{% from 'partials/catalog-sort/catalog-sort.njk' import catalogSort %}
+{% from 'partials/catalog-drawer/catalog-drawer.njk' import catalogDrawer %}
+
+{#- Каркас листинга: слева колонка фильтров, справа заголовок со счётчиком,
+    сетка карточек и пагинация. До --xl колонки нет — её форма переезжает
+    скриптом в ящик «Все фильтры», поэтому разметка фильтров одна на оба
+    состояния. Макет: десктоп 378:25574, ряд фильтров мобилки 385:26518 -#}
+
+{% block pageStyles %}
+<link rel="stylesheet" href="/src/styles/layouts/catalog.css" />
+{% block catalogStyles %}{% endblock %}
+{% endblock %}
+
+{% block content %}
+{% block catalogBreadcrumbs %}{% endblock %}
+
+<div class="catalog container">
+  <header class="catalog__head">
+    <h1 class="catalog__title section-title">{% block catalogTitle %}Автомобили{% endblock %}</h1>
+    <div class="catalog__meta">
+      <p class="catalog__count">{% block catalogCount %}{% endblock %}</p>
+      <div class="catalog__sort" data-sort-home>{{ catalogSort() }}</div>
+    </div>
+  </header>
+
+  <aside class="catalog__sidebar" data-filters-home>
+    <form class="catalog__filters" id="catalog-filters" action="/cars" method="get">
+      {% block catalogFilters %}{% endblock %}
+    </form>
+  </aside>
+
+  {{ catalogToolbar(chips=catalogChips | default([])) }}
+
+  <div class="catalog__results">
+    <div class="catalog__grid grid-cards">{% block catalogGrid %}{% endblock %}</div>
+    <div class="catalog__pagination">{% block catalogPagination %}{% endblock %}</div>
+  </div>
+</div>
+
+{% block afterCatalog %}{% endblock %}
+
+{{ catalogDrawer(id="catalog-filters-drawer", title="Фильтры", variant="full", placement="start",
+                 bodyAttrs='data-filters-slot') }}
+
+{#- Один ящик на все одиночные фильтры: содержимое в него кладёт скрипт
+    той кнопки, которой его открыли. -#}
+{{ catalogDrawer(id="catalog-filter-drawer", title="Фильтр", bodyAttrs='data-filter-slot') }}
+{% endblock %}

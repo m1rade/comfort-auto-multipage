@@ -1,0 +1,105 @@
+/* Каркас листинга. Макет: десктоп 378:25574, ряд фильтров мобилки 385:26518 */
+
+.catalog {
+  display: grid;
+  grid-template-areas:
+    "head"
+    "toolbar"
+    "results";
+  /* 20 → 40 */
+  column-gap: var(--grid-gap);
+  margin-block: clamp(1.25rem, 3.13vw, 3.75rem);
+  /* 20 → 60 */
+}
+
+.catalog__head {
+  grid-area: head;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-10) var(--spacing-20);
+}
+
+.catalog__title {
+  font-size: clamp(var(--font-size-24), 1.118rem + 1.569vw, var(--font-size-48));
+  /* 24 → 48 */
+  margin-bottom: 0;
+}
+
+.catalog__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-30);
+}
+
+.catalog__count {
+  font-size: clamp(var(--font-size-10), 0.275rem + 1.438vw, var(--font-size-32));
+  /* 10 → 32 */
+  color: var(--color-text-muted);
+}
+
+/* Колонка фильтров живёт в ящике до --xl: скрипт переносит саму форму,
+   поэтому пустой контейнер просто выключен. */
+.catalog__sidebar {
+  grid-area: filters;
+  display: none;
+}
+
+.catalog__filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-20);
+}
+
+.catalog-toolbar {
+  padding: var(--spacing-10) var(--spacing-10) var(--spacing-10);
+  margin: 0 calc(var(--spacing-10) * -1);
+  grid-area: toolbar;
+}
+
+.catalog__results {
+  grid-area: results;
+  display: grid;
+  row-gap: clamp(1.25rem, 2.08vw, 2.5rem);
+  /* 20 → 40 */
+}
+
+.catalog__pagination {
+  display: grid;
+  justify-items: center;
+  row-gap: var(--spacing-20);
+}
+
+@media (--xl) {
+  .catalog {
+    grid-template-areas:
+      "filters head"
+      "filters results";
+    /* Колонка фильтров шириной в карточку: в остатке строки укладывается
+       ровно три карточки .grid-cards, как в макете. */
+    grid-template-columns: var(--card-width) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .catalog__head {
+    margin-bottom: var(--spacing-30);
+  }
+
+  .catalog__count {
+    font-weight: var(--font-weight-bold);
+  }
+
+  .catalog__count--accent {
+    color: #292D34;
+  }
+
+  .catalog__sidebar {
+    display: block;
+  }
+
+  .catalog-toolbar {
+    display: none;
+    visibility: hidden;
+  }
+}

@@ -50,6 +50,7 @@
 /* До апгрейда кастомного элемента браузер показал бы список опций простым
    текстом: content-visibility снимает с детей и отрисовку, и раскладку. */
 .select:not(:defined) {
+  display: block;
   content-visibility: hidden;
   min-height: var(--wa-form-control-height);
 }

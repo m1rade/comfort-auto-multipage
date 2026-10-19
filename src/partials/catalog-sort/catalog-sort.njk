@@ -1,0 +1,18 @@
+{% from 'components/select/select.njk' import select %}
+
+{#- Сортировка листинга. Один и тот же селект на десктопе стоит в ряду
+    заголовка, на мобилке скрипт переносит его в ряд фильтров.
+    Макет: десктоп 391:26989, мобилка 385:26709 -#}
+{% set sortOptions = [
+  { value: "popular", label: "Сначала популярные" },
+  { value: "price-asc", label: "По возрастанию цены" },
+  { value: "price-desc", label: "По убыванию цены" },
+  { value: "mileage-asc", label: "С меньшим пробегом" },
+  { value: "mileage-desc", label: "С большим пробегом" }
+] %}
+
+{% macro catalogSort(selected="popular", options=sortOptions) %}
+{{ select(name="sort", label="Сортировка", options=options, selected=selected, hideLabel=true,
+          icon="sort", id="catalog-sort", class="catalog-sort",
+          attrs='data-default="' ~ selected ~ '"') }}
+{% endmacro %}

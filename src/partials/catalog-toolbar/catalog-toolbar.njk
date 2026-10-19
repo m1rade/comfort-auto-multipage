@@ -1,0 +1,19 @@
+{% from 'components/chip/chip.njk' import chip %}
+
+{#- Ряд фильтров мобилки: сортировка, «Все фильтры» на весь ящик и одиночные
+    фильтры, каждый открывает ящик снизу. Сам селект сортировки сюда кладёт
+    скрипт — на десктопе он стоит в ряду заголовка. Макет 385:26518 -#}
+{% macro catalogToolbar(chips=[]) %}
+<div class="catalog-toolbar">
+  <div class="catalog-toolbar__sort" data-sort-slot></div>
+
+  {{ chip(text="Все фильтры", variant="bordered", fontWeight="bold", button=true, icon="menu",
+          class="catalog-toolbar__chip", attrs='data-drawer-open="catalog-filters-drawer"') }}
+
+  {%- for item in chips %}
+  {{ chip(text=item.text, variant="bordered", fontWeight="bold", button=true,
+          class="catalog-toolbar__chip",
+          attrs='data-drawer-open="' ~ (item.drawer | default("catalog-filter-drawer")) ~ '" data-filter="' ~ item.name ~ '"') }}
+  {%- endfor %}
+</div>
+{% endmacro %}

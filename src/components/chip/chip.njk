@@ -1,5 +1,7 @@
+{% from 'components/icon/icon.njk' import icon as iconSvg %}
+
 {% macro chip(text, variant="solid", size=none, fontWeight="bold", button=false, pressed=none,
-              id=none, class="", attrs="") %}
+              icon=none, iconViewBox=none, id=none, class="", attrs="") %}
 
 {%- set cls = "chip chip--" ~ variant -%}
 {%- if size %}{% set cls = cls ~ " chip--" ~ size %}{% endif -%}
@@ -9,9 +11,13 @@
 
 {%- if button %}
 <button class="{{ cls }}" type="button" {% if id %} id="{{ id }}" {% endif %} {%- if pressed != none %}
-  aria-pressed="{{ 'true' if pressed else 'false' }}" {% endif %} {{ attrs | safe }}>{{ text }}</button>
+  aria-pressed="{{ 'true' if pressed else 'false' }}" {% endif %} {{ attrs | safe }}>
+  {%- if icon %}{{ iconSvg(name=icon, viewBox=iconViewBox, class="chip__icon") }}{% endif -%}
+  {{ text }}</button>
 {%- else %}
 {#- Ярлык без действия: обычный текст, роль ему не нужна. -#}
-<span class="{{ cls }}" {% if id %} id="{{ id }}" {% endif %} {{ attrs | safe }}>{{ text }}</span>
+<span class="{{ cls }}" {% if id %} id="{{ id }}" {% endif %} {{ attrs | safe }}>
+  {%- if icon %}{{ iconSvg(name=icon, viewBox=iconViewBox, class="chip__icon") }}{% endif -%}
+  {{ text }}</span>
 {%- endif %}
 {% endmacro %}

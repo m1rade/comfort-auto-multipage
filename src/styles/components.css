@@ -45,3 +45,6 @@
 @import "../components/header/header.css";
 @import "../partials/address/address.css";
 @import "../components/footer/footer.css";
+@import "../partials/catalog-toolbar/catalog-toolbar.css";
+@import "../partials/catalog-drawer/catalog-drawer.css";
+@import "../partials/catalog-sort/catalog-sort.css";

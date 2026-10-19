@@ -12,6 +12,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.375em;
   padding: var(--chip-padding-block) var(--chip-padding-inline);
   border: 1px solid var(--chip-border);
   border-radius: var(--chip-radius);
@@ -28,6 +29,11 @@
   .chip {
     --chip-radius: var(--radius-20);
   }
+}
+
+.chip__icon {
+  width: 1.125em;
+  height: 1.125em;
 }
 
 /* --- Размеры ----------------------------------------------------------- */

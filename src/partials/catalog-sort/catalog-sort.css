@@ -1,0 +1,91 @@
+/* Сортировка листинга. До --xl триггер — одна иконка, дальше обычное поле
+   с выбранным значением. Макет: десктоп 391:26989, мобилка 385:26518 */
+
+.catalog-sort {
+  --wa-form-control-border-color: var(--color-primary);
+  /* Высота триггера равна чипам ряда, поля — только под иконку. */
+  --wa-form-control-height: 1.5625rem;
+  /* 25 */
+  --wa-form-control-padding-inline: var(--spacing-5);
+
+  flex-shrink: 0;
+
+  &:hover,
+  &:focus-within {
+    --wa-form-control-border-color: var(--color-primary) !important;
+  }
+}
+
+/* Слот иконки в shadow DOM — flex-элемент с basis 0, без этого иконка
+   схлопывается в ноль. */
+.catalog-sort::part(start) {
+  flex: 0 0 auto;
+}
+
+/* Поле со значением не выключаем: на нём держится фокус и клавиатура,
+   поэтому сжимаем до нуля, а не прячем. */
+.catalog-sort::part(display-input) {
+  width: 0;
+}
+
+.catalog-sort::part(expand-icon) {
+  display: none;
+}
+
+.catalog-sort::part(combobox) {
+  padding: 0.1875rem 0.625rem;
+}
+
+/* Попап синхронит ширину с триггером, а он схлопнут до иконки: держим
+   список по ширине самого длинного пункта. */
+.catalog-sort::part(listbox) {
+  min-width: max-content;
+}
+
+.catalog-sort .select__start {
+  margin-inline-end: 0;
+}
+
+.catalog-sort .select__icon {
+  --icon-size: 18px;
+
+  color: var(--color-text-dark);
+}
+
+/* Сортировка отличается от исходной — кнопка залита. */
+.catalog-sort[data-active]::part(combobox) {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+}
+
+.catalog-sort[data-active] .select__icon {
+  color: var(--color-text-light);
+}
+
+@media (--xl) {
+  .catalog-sort {
+    --wa-form-control-height: var(--form-field-min-height);
+    --wa-form-control-padding-inline: var(--spacing-20);
+  }
+
+  .catalog-sort::part(display-input) {
+    width: 100%;
+  }
+
+  .catalog-sort::part(expand-icon) {
+    display: flex;
+  }
+
+  .catalog-sort::part(listbox) {
+    min-width: 0;
+  }
+
+  .catalog-sort .select__start {
+    display: none;
+  }
+
+  .catalog-sort[data-active]::part(combobox) {
+    border-color: var(--color-primary);
+    background-color: transparent;
+  }
+}

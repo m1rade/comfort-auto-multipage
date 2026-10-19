@@ -1,0 +1,46 @@
+/* Ящик фильтров: на всю страницу для «Все фильтры», снизу вверх для одиночных. */
+
+/* Тема Web Awesome не подключена: --wa-* из shadow DOM объявляем сами,
+   иначе объявление невалидно и свойство откатывается к начальному. */
+.catalog-drawer {
+  --wa-color-surface-raised: var(--color-surface);
+  --wa-shadow-l: var(--shadow-form);
+  --wa-transition-normal: 0.25s;
+  --spacing: 0;
+}
+
+.catalog-drawer--full {
+  --size: 100%;
+}
+
+.catalog-drawer--sheet {
+  --size: min(85svh, 37.5rem);
+}
+
+.catalog-drawer--sheet::part(dialog) {
+  border-start-start-radius: var(--radius-30);
+  border-start-end-radius: var(--radius-30);
+}
+
+.catalog-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-20);
+  padding: var(--spacing-20);
+}
+
+.catalog-drawer__title {
+  font-size: var(--font-size-20);
+  font-weight: var(--font-weight-bold);
+}
+
+.catalog-drawer__close {
+  display: inline-flex;
+  padding: var(--spacing-5);
+  cursor: pointer;
+}
+
+.catalog-drawer__body {
+  padding: var(--spacing-20);
+}
