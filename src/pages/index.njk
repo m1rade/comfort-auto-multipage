@@ -12,6 +12,7 @@
 {% from 'partials/callback/callback.njk' import callback %}
 {% from 'partials/promo-modal/promo-modal.njk' import promoModal %}
 {% from 'partials/address/address.njk' import address %}
+{% from 'components/float-button/float-button.njk' import floatButton %}
 
 {% block title %}Главная — Комфорт Авто{% endblock %}
 
@@ -62,8 +63,6 @@
   </li>
   {%- endfor %}
   {% endcall %}
-
-  {{ promoModal(id="index-promo-modal", formTitle="Заявка сейчас — доступ к мегараспродаже!", formText="Сразу забронируем авто за вами и предложим подарок на выбор: каско или зимняя резина", checkboxName="main-agreement", heading=["Мега", "Распродажа"]) }}
 </section>
 
 <section class="brands__section container">
@@ -200,6 +199,11 @@
 </section>
 
 {{ address(class="section-margins--last container") }}
+
+
+{{ floatButton(label="Заказать звонок", modal="#callback-modal") }}
+
+{{ promoModal(id="callback-modal", formTitle="Заявка сейчас — доступ к мегараспродаже!", formText="Сразу забронируем авто за вами и предложим подарок на выбор: каско или зимняя резина", checkboxName="main-agreement", heading=["Мега", "Распродажа"]) }}
 {% endblock %}
 
 {% block miscScripts %}

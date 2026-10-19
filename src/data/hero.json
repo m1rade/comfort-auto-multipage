@@ -4,7 +4,7 @@
       "text": "Оставить заявку",
       "variant": "dark",
       "href": "#callback",
-      "modal": "#index-promo-modal"
+      "modal": "#callback-modal"
     },
     {
       "text": "Смотреть каталог",

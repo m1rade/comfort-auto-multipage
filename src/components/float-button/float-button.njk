@@ -1,0 +1,10 @@
+{% from 'components/icon/icon.njk' import icon as iconSvg %}
+
+{#- Плавающая кнопка в углу экрана. modal — селектор инлайновой модалки:
+    её открывает общий обработчик [data-promo-modal] из fancybox-config.js. -#}
+{% macro floatButton(label="Заказать звонок", icon="phone", modal=none, class="", attrs="") %}
+<button class="float-button{% if class %} {{ class }}{% endif %}" type="button" aria-label="{{ label }}"
+        {% if modal %}data-promo-modal="{{ modal }}"{% endif %} {{ attrs | safe }}>
+  {{ iconSvg(icon, class="float-button__icon") }}
+</button>
+{% endmacro %}
