@@ -1,0 +1,284 @@
+.accordion {
+  display: grid;
+  gap: clamp(1.25rem, 1.57vw, 1.875rem);
+  /* 20 → 30 */
+
+  --accordion-background-color: var(--color-surface-translucent);
+  --accordion-filter: blur(150px);
+  --accordion-shadow: 5px 5px 15px rgba(0, 0, 0, 0.1);
+
+}
+
+/* Группа комплектаций одного двигателя: заголовок и его карточки. */
+.accordion__spec {
+  display: grid;
+  gap: var(--spacing-10);
+}
+
+.accordion__spec-title {
+  font-size: clamp(var(--font-size-16), 0.681rem + 1.307vw, var(--font-size-36));
+  /* 16 → 36 */
+  font-weight: var(--font-weight-light);
+}
+
+/* На мобилке карточка комплектации — одна стеклянная подложка, и панель
+   раскрывается внутри неё, сразу под переключателем. */
+.accordion__item {
+  display: grid;
+  grid-template-areas:
+    "toggle toggle"
+    "panel  panel"
+    "price  old"
+    "credit credit"
+    "cta    cta";
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: var(--spacing-16);
+  border-radius: var(--radius-10);
+}
+
+.accordion__item,
+.accordion__toggle {
+  background-color: var(--accordion-background-color);
+  backdrop-filter: var(--accordion-filter);
+  -webkit-backdrop-filter: var(--accordion-filter);
+  box-shadow: var(--accordion-shadow);
+}
+
+/* Строка шапки собирается решёткой самой карточки: панель лежит между
+   переключателем и ценами, обёртке остаётся только пропустить детей. */
+.accordion__head {
+  display: contents;
+}
+
+.accordion__heading {
+  grid-area: toggle;
+  margin-block-end: var(--spacing-16);
+}
+
+.accordion__toggle {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.625rem, 1.04vw, 1.25rem);
+  /* 10 → 20 */
+  width: 100%;
+  padding: clamp(1rem, 1.04vw, 1.25rem);
+  /* 16 → 20 */
+  border-radius: var(--radius-10);
+  font-size: clamp(var(--font-size-14), 0.716rem + 0.654vw, var(--font-size-24));
+  /* 14 → 24 */
+  font-weight: var(--font-weight-bold);
+}
+
+.accordion__chevron {
+  --icon-size: 17px;
+
+  transition: rotate 0.3s;
+}
+
+.accordion__toggle[aria-expanded='true'] .accordion__chevron {
+  rotate: 180deg;
+}
+
+.accordion__price {
+  grid-area: price;
+  display: grid;
+  font-size: clamp(var(--font-size-12), 0.559rem + 0.784vw, var(--font-size-24));
+  /* 12 → 24 */
+  line-height: var(--line-height-relaxed);
+
+  margin-block-end: var(--spacing-10);
+}
+
+.accordion__price--old {
+  grid-area: old;
+  text-align: end;
+}
+
+.accordion__price-value {
+  font-size: clamp(var(--font-size-20), 1.186rem + 0.261vw, var(--font-size-24));
+  /* 20 → 24 */
+  font-weight: var(--font-weight-bold);
+}
+
+.accordion__credit,
+.accordion__cta {
+  --button-radius: clamp(0.625rem, 0.78vw, 0.9375rem);
+  /* 10 → 15 */
+  --button-font-size: clamp(var(--font-size-14), 0.716rem + 0.654vw, var(--font-size-24));
+  /* 14 → 24 */
+  --button-padding-inline: clamp(0.625rem, 1.3vw, 1.5625rem);
+  /* 10 → 25 */
+
+  white-space: normal;
+  margin-block-end: var(--spacing-5);
+}
+
+.accordion__credit {
+  --button-padding-block: var(--spacing-10);
+
+  grid-area: credit;
+  box-shadow: 0 4px 3.65px rgba(0, 0, 0, 0.25);
+}
+
+.accordion__cta {
+  grid-area: cta;
+  box-shadow: 0 4px 5.2px rgba(0, 0, 0, 0.25);
+}
+
+/* Раскрытие — как у .expand в globals.css: тянется строка решётки, а высоту
+   содержимого считает браузер. Внутри обязательна обёртка с overflow. */
+.accordion__panel {
+  grid-area: panel;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease-in-out;
+}
+
+.accordion__panel.is-open {
+  grid-template-rows: 1fr;
+}
+
+/* RAM с потолком в три колонки: минимум трека — треть ширины панели, поэтому
+   четвёртая группа не помещается и уезжает на следующую строку. */
+.accordion__groups {
+  --accordion-column-gap: clamp(1.25rem, 1.56vw, 1.875rem);
+  /* 20 → 30 */
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(17rem, (100% - var(--accordion-column-gap) * 2) / 3), 1fr));
+  column-gap: var(--accordion-column-gap);
+  row-gap: clamp(1.25rem, 2.08vw, 2.5rem);
+  /* 20 → 40 */
+  min-height: 0;
+  padding: 0;
+  /* 16 → 25 */
+  border-radius: clamp(0.625rem, 0.78vw, 0.9375rem);
+  /* 10 → 15 */
+  overflow: hidden;
+  /* Свёрнутая панель не должна отдавать содержимое ни скринридеру, ни табу. */
+  visibility: hidden;
+  opacity: 0;
+  transition: visibility 0.3s, opacity 150ms ease-in-out;
+}
+
+.accordion__panel.is-open .accordion__groups {
+  visibility: visible;
+  opacity: 1;
+  padding: clamp(1rem, 1.3vw, 1.5625rem);
+}
+
+.accordion__group {
+  display: grid;
+  align-content: start;
+  gap: clamp(0.75rem, 1.04vw, 1.25rem);
+  /* 12 → 20 */
+}
+
+.accordion__group-title {
+  font-size: clamp(var(--font-size-14), 0.779rem + 0.392vw, var(--font-size-20));
+  /* 14 → 20 */
+}
+
+.accordion__features {
+  display: grid;
+  gap: clamp(0.3125rem, 0.52vw, 0.625rem);
+  /* 5 → 10 */
+  padding-left: 1.5em;
+  list-style: disc;
+  font-size: clamp(var(--font-size-14), 0.716rem + 0.654vw, var(--font-size-24));
+  /* 14 → 24 */
+}
+
+@media (--xl) {
+  .accordion__spec-title {
+    margin-block-end: var(--spacing-10);
+  }
+  /* Карточка распадается на две: плотная строка фильтра и стеклянная панель
+     под ней, поэтому подложка уезжает с .accordion__item на .accordion__head. */
+  .accordion__item {
+    grid-template-areas:
+      "head"
+      "panel";
+    grid-template-columns: 1fr;
+    padding: 0;
+    row-gap: var(--spacing-10);
+    background: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  /* Ширины блоков заданы по макету, а остаток ширины space-between делит
+     поровну — так промежутки между всеми пятью блоками равны. */
+  .accordion__head {
+    grid-area: head;
+    display: grid;
+    grid-template-areas: "toggle old price credit cta";
+    grid-template-columns: repeat(4, auto) clamp(9rem, 24.9vw, 29.875rem);
+    /* последняя колонка — кнопка предложения, 477 по макету */
+    justify-content: space-between;
+    align-items: center;
+    column-gap: clamp(1.25rem, 1.41vw, 1.6875rem);
+    /* 20 → 27 */
+    padding: var(--spacing-20);
+    border-radius: var(--radius-30);
+    background-color: var(--color-surface-muted);
+  }
+
+  .accordion__heading {
+    margin-block-end: 0;
+  }
+
+  .accordion__toggle {
+    width: auto;
+    border-radius: var(--radius-20);
+    color: var(--color-primary);
+    box-shadow: 0 4px 7.7px rgba(0, 0, 0, 0.25);
+  }
+
+  .accordion__chevron {
+    --icon-size: 27px;
+  }
+
+  .accordion__price {
+    width: clamp(7.5rem, 12.03vw, 14.4375rem);
+    /* 231 по макету */
+    font-weight: var(--font-weight-bold);
+    line-height: 1.5rem;
+    text-align: start;
+
+    margin-block-end: 0;
+  }
+
+  /* Цена со скидкой идёт одной строкой и переносится по ширине колонки. */
+  .accordion__price--new {
+    display: block;
+  }
+
+  .accordion__price--old {
+    width: clamp(5.5rem, 8.9vw, 10.6875rem);
+    /* 171 по макету */
+    text-align: start;
+  }
+
+  .accordion__price-sum {
+    color: var(--color-primary);
+  }
+
+  .accordion__credit {
+    margin-block-end: 0;
+  }
+
+  /* Кнопки тянутся по высоте строки — иначе блоки встают вразнобой. */
+  .accordion__credit,
+  .accordion__cta {
+    align-self: stretch;
+  }
+
+  .accordion__groups {
+    background-color: var(--accordion-background-color);
+    backdrop-filter: var(--accordion-filter);
+    -webkit-backdrop-filter: var(--accordion-filter);
+    box-shadow: var(--accordion-shadow);
+  }
+}

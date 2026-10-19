@@ -6,6 +6,8 @@ import './link-switch.js';
 import '../components/header/header.js';
 import '../components/slider/slider.js';
 import '../components/range/range.js';
+import '../partials/accordion/accordion.js';
+import './parallax.js';
 import './credit-calculator.js';
 import './car-price.js';
 import './fancybox-config.js';

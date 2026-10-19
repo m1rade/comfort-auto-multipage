@@ -1,0 +1,64 @@
+{% extends "layouts/base.njk" %}
+
+{% set headerClass = "header--inverted" %}
+
+{% from 'components/breadcrumbs/breadcrumbs.njk' import breadcrumbs %}
+{% from 'components/tabs/tabs.njk' import tabs %}
+{% from 'components/car-colors/car-colors.njk' import carColors %}
+{% from 'partials/car-main/car-main.njk' import carMain %}
+{% from 'partials/callback-bar/callback-bar.njk' import callbackBar %}
+{% from 'partials/callback/callback.njk' import callback %}
+{% from 'partials/address/address.njk' import address %}
+{% from 'partials/recently-viewed/recently-viewed.njk' import recentlyViewed %}
+
+{% block title %}Haval Dargo Спец — Комфорт Авто{% endblock %}
+
+{% block content %}
+
+{{ breadcrumbs(items=[
+  { text: "Главная", href: "/" },
+  { text: "Купить" },
+  { text: "Новые" },
+  { text: "Haval Dargo" }
+], class="container") }}
+
+{% set car = cars["haval-dargo"] %}
+
+<section class="section-car-view container">
+  {% call carMain(
+      name=car.name,
+      year=car.year,
+      price=car.price,
+      priceText=car.priceText,
+      discountText=car.discountText,
+      specs=car.summary,
+      tags=car.tags,
+      offers=car.offers,
+      creditText=car.creditText
+  ) %}
+
+  {{ carColors(image=car.gallery[0], colors=car.colors) }}
+  {% endcall %}
+
+  {{ tabs(specs=car.specs, options=car.options) }}
+
+  {% include "partials/photo-gallery/photo-gallery.njk" %}
+
+  {{ callbackBar() }}
+</section>
+
+<section class="section-margins container credit-calc-section">
+  {% include "partials/credit-calc/credit-calc.njk" %}
+</section>
+
+<section class="section-margins">
+  {{ callback(title='Получите <span class="lead-form__accent">индивидуальную</span> скидку по трейд-ин до 300&nbsp;000&nbsp;₽',
+  subtitle="Честная оценка вашего авто не больше чем за 15 минут", decor=false) }}
+</section>
+
+<section class="section-margins container">
+  {{ recentlyViewed(cars=recentCars) }}
+</section>
+
+{{ address(class="section-margins--last container") }}
+{% endblock %}

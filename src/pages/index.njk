@@ -23,10 +23,6 @@
 <link rel="stylesheet" href="/src/styles/pages/index.css" />
 {% endblock %}
 
-{% block miscStyles %}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.css" />
-{% endblock %}
-
 {% block bodyClass %}page--hero{% endblock %}
 
 {% block content %}
@@ -189,12 +185,7 @@
 
 {{ address(class="section-margins--last container") }}
 
-
 {{ floatButton(label="Заказать звонок", modal="#callback-modal") }}
 
 {{ promoModal(id="callback-modal", formTitle="Заявка сейчас — доступ к мегараспродаже!", formText="Сразу забронируем авто за вами и предложим подарок на выбор: каско или зимняя резина", checkboxName="main-agreement", heading=["Мега", "Распродажа"]) }}
-{% endblock %}
-
-{% block miscScripts %}
-<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.umd.js"></script>
 {% endblock %}

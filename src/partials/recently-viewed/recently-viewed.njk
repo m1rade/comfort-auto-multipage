@@ -1,12 +1,11 @@
 {% from 'components/slider/slider.njk' import slider %}
 {% from 'components/car-card/car-card.njk' import carCard %}
 
-{#- Секция без параметров — подключается через include, данные берёт из
-    cars.json. Кнопка у карточки здесь одна на всю секцию, из макета. -#}
-<h2 class="section-title">Вы недавно смотрели</h2>
+{% macro recentlyViewed(cars=[], title="Вы недавно смотрели") %}
+<h2 class="section-title">{{ title | safe}}</h2>
 
-{% call slider(label="Вы недавно смотрели", class="slider--cards", arrows=true) %}
-{%- for car in recentCars %}
+{% call slider(label=title, class="slider--cards", arrows=true) %}
+{%- for car in cars %}
 <li class="slider__slide">
   {{ carCard(
         title=car.title,
@@ -21,9 +20,10 @@
         price=car.price,
         oldPrice=car.oldPrice,
         monthly=car.monthly,
-        actions=[{ text: "Получить предложение", variant: "outline" }],
+        actions=[{ text: "Получить предложение", variant: "outline", attrs: "data-promo-modal=#car-offer" }],
         spacing="compact"
       ) }}
 </li>
 {%- endfor %}
 {% endcall %}
+{% endmacro %}

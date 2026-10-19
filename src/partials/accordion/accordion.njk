@@ -1,0 +1,72 @@
+{% from 'components/icon/icon.njk' import icon %}
+{% from 'components/button/button.njk' import button %}
+{% from 'partials/promo-modal/promo-modal.njk' import promoModal %}
+
+{#- Комплектации сгруппированы по двигателю:
+    specs: [{ specTitle, trims: [{ id, title, price, oldPrice, credit, open,
+              groups: [{ title, items }] }] }]
+    Цены и кнопки видны всегда, список опций раскрывается.
+    Кнопка предложения открывает одну модалку на весь аккордеон: больше одной
+    сразу не показать, поэтому разметка не дублируется, а комплектацию кнопка
+    передаёт в скрытое поле формы через data-promo-source.
+    На мобилке панель встаёт сразу под переключателем, на десктопе — под всей
+    строкой, поэтому .accordion__head там превращается в display: contents. -#}
+{% macro accordion(specs=[], ctaText="Получить предложение",
+                   modalId="accordion-promo-modal", class="", attrs="") %}
+<div class="accordion{% if class %} {{ class }}{% endif %}" {{ attrs | safe }}>
+  {%- for spec in specs %}
+  {%- set specIndex = loop.index %}
+  <section class="accordion__spec">
+    {% if spec.specTitle %}<h3 class="accordion__spec-title">{{ spec.specTitle }}</h3>{% endif %}
+
+    {%- for item in spec.trims %}
+    {%- set panelId = "trim-" ~ (item.id or specIndex ~ "-" ~ loop.index) %}
+    <article class="accordion__item">
+      <div class="accordion__head">
+        <h4 class="accordion__heading">
+          <button class="accordion__toggle" id="{{ panelId }}-toggle" type="button"
+                  aria-expanded="{{ 'true' if item.open else 'false' }}" aria-controls="{{ panelId }}">
+            {{ icon('chevron', viewBox="0 0 23 13", class="accordion__chevron") }}
+            {{ item.title }}
+          </button>
+        </h4>
+
+        <p class="accordion__price accordion__price--old">
+          <span>Старая цена</span>
+          <s>от {{ item.oldPrice }} ₽</s>
+        </p>
+
+        <p class="accordion__price accordion__price--new">
+          <span>Цена со скидкой</span>
+          <span class="accordion__price-value">от <span class="accordion__price-sum">{{ item.price }}</span> ₽</span>
+        </p>
+
+        {{ button(text=item.credit, variant="primary", full=true, class="accordion__credit") }}
+        {{ button(text=ctaText, variant="light", full=true, class="accordion__cta",
+            attrs='data-promo-modal="#' ~ modalId ~ '" data-promo-source="'
+              ~ (spec.specTitle ~ ", " if spec.specTitle) ~ item.title ~ '"') }}
+      </div>
+
+      <div class="accordion__panel{% if item.open %} is-open{% endif %}" id="{{ panelId }}" role="region"
+           aria-labelledby="{{ panelId }}-toggle">
+        <div class="accordion__groups">
+          {%- for group in item.groups %}
+          <section class="accordion__group">
+            <h5 class="accordion__group-title">{{ group.title }}</h5>
+            <ul class="accordion__features">
+              {%- for feature in group.items %}
+              <li>{{ feature }}</li>
+              {%- endfor %}
+            </ul>
+          </section>
+          {%- endfor %}
+        </div>
+      </div>
+    </article>
+    {%- endfor %}
+  </section>
+  {%- endfor %}
+
+  {{ promoModal(id=modalId, checkboxName=modalId ~ "-agreement", hiddenName="trim") }}
+</div>
+{% endmacro %}

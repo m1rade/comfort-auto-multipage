@@ -26,6 +26,7 @@
 @import "../components/type-card/type-card.css";
 @import "../components/car-colors/car-colors.css";
 @import "../components/float-button/float-button.css";
+@import "../components/model-card/model-card.css";
 @import "../partials/car-main/car-main.css";
 @import "../partials/car-gallery/car-gallery.css";
 @import "../components/review-card/review-card.css";
@@ -35,6 +36,7 @@
 @import "../partials/credit-params/credit-params.css";
 @import "../partials/credit-calc/credit-calc.css";
 @import "../partials/credit-offer/credit-offer.css";
+@import "../partials/accordion/accordion.css";
 @import "../partials/photo-gallery/photo-gallery.css";
 @import "../partials/car-valuation/car-valuation.css";
 @import "../partials/callback/callback.css";

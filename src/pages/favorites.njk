@@ -8,6 +8,7 @@
 {% from 'components/toggle/toggle.njk' import toggle %}
 {% from 'partials/callback-bar/callback-bar.njk' import callbackBar %}
 {% from 'partials/address/address.njk' import address %}
+{% from 'partials/recently-viewed/recently-viewed.njk' import recentlyViewed %}
 
 {% block title %}Избранное — Комфорт Авто{% endblock %}
 
@@ -45,7 +46,7 @@
   <li class="slider__slide">
     {{ carCard(
               title=car.title,
-              href="/car-new",
+              href=car.href,
               image=car.img,
               imageAlt=car.title,
               imageWidth=car.imgWidth,
@@ -74,7 +75,7 @@
 </section>
 
 <section class="section-margins--last container">
-  {% include "partials/recently-viewed/recently-viewed.njk" %}
+  {{ recentlyViewed(cars=recentCars) }}
 </section>
 
 {% endblock %}

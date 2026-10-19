@@ -13,7 +13,8 @@
 
 {% macro leadForm(title="Остались вопросы?",
                   subtitle="Оставьте ваш номер, и наш специалист перезвонит вам", decor=false,
-                  checkboxName="agreement", variant="filled", class="") %}
+                  checkboxName="agreement", hiddenName=none, hiddenValue="",
+                  variant="filled", class="") %}
 
 {%- set inputVariant = "filled" if variant == "filled" else "bordered" -%}
 
@@ -22,6 +23,11 @@
 {%- if class %}{% set cls = cls ~ " " ~ class %}{% endif -%}
 
 <form class="{{ cls }}" action="#">
+  {%- if hiddenName %}
+  {#- Заполняется скриптом по триггеру: одна модалка обслуживает много кнопок. -#}
+  <input type="hidden" name="{{ hiddenName }}" value="{{ hiddenValue }}" data-lead-hidden />
+  {%- endif %}
+
   <div class="lead-form__top">
     <h3 class="lead-form__title">{{ title | safe }}</h3>
     <p class="lead-form__subtitle">{{ subtitle | safe }}</p>

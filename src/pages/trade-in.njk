@@ -10,6 +10,7 @@
 {% from 'partials/callback/callback.njk' import callback %}
 {% from 'partials/promo-modal/promo-modal.njk' import promoModal %}
 {% from 'partials/address/address.njk' import address %}
+{% from 'partials/recently-viewed/recently-viewed.njk' import recentlyViewed %}
 
 {% block title %}Трейд-ин — Комфорт Авто{% endblock %}
 
@@ -17,14 +18,9 @@
 <link rel="stylesheet" href="/src/styles/pages/trade-in.css" />
 {% endblock %}
 
-{% block miscStyles %}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.css" />
-{% endblock %}
-
 {% block bodyClass %}page--hero{% endblock %}
 
 {% block content %}
-
 
 <section class="hero trade-in-hero section-margins">
   <div class="hero__media media-overlay">
@@ -215,12 +211,8 @@
 </section>
 
 <section class="section-margins container">
-  {% include "partials/recently-viewed/recently-viewed.njk" %}
+  {{ recentlyViewed(cars=recentCars) }}
 </section>
 
 {{ address(class="section-margins--last container") }}
-{% endblock %}
-
-{% block miscScripts %}
-<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.umd.js"></script>
 {% endblock %}

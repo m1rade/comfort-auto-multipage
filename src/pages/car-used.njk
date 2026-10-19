@@ -8,12 +8,9 @@
 {% from 'partials/car-main/car-main.njk' import carMain %}
 {% from 'partials/callback-bar/callback-bar.njk' import callbackBar %}
 {% from 'partials/address/address.njk' import address %}
+{% from 'partials/recently-viewed/recently-viewed.njk' import recentlyViewed %}
 
 {% block title %}Авто с пробегом — Комфорт Авто{% endblock %}
-
-{% block miscStyles %}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.css" />
-{% endblock %}
 
 {% block content %}
 {{ breadcrumbs(items=[
@@ -40,11 +37,8 @@
   {{ carGallery(images=car.gallery) }}
   {% endcall %}
 
-
   {{ tabs(specs=car.specs, options=car.options) }}
 </section>
-
-
 
 <section class="section-margins container">
   {{ callbackBar() }}
@@ -55,12 +49,8 @@
 </section>
 
 <section class="section-margins container">
-  {% include "partials/recently-viewed/recently-viewed.njk" %}
+  {{ recentlyViewed(cars=recentCars) }}
 </section>
 
 {{ address(class="section-margins--last container") }}
-{% endblock %}
-
-{% block miscScripts %}
-<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.umd.js"></script>
 {% endblock %}

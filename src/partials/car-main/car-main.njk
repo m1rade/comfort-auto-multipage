@@ -19,18 +19,20 @@
 
   <div class="car-main__info">
     <header class="car-main__header">
-      <h2 class="car-main__name">{{ name }}</h2>
-      <p class="car-main__year">{{ year }}</p>
+      {% if name %}<h2 class="car-main__name">{{ name }}</h2>{% endif %}
+      {% if year %}<p class="car-main__year">{{ year }}</p>{% endif %}
       {{ favorite(added=favoriteAdded, class="car-main__favorite") }}
     </header>
 
-    <p class="car-main__specs">{{ specs | join(', ') }}</p>
+    {% if specs | length %}<p class="car-main__specs">{{ specs | join(', ') }}</p>{% endif %}
 
+    {% if tags | length %}
     <ul class="car-main__tags">
       {%- for tag in tags %}
       <li>{{ chip(text=tag.text, variant=tag.variant or "soft") }}</li>
       {%- endfor %}
     </ul>
+    {% endif %}
 
     <ul class="car-main__offers">
       {%- for offer in offers %}

@@ -51,7 +51,7 @@
           <a class="header__link link" href="/favorites">
             {{ icon(class="header__icon", name="heart", viewBox="0 0 35 32", label="Избранное") }}
           </a>
-          <a class="header__cart header__link link" href="#">
+          <a class="header__cart header__link link" href="/car-promo">
             {{ icon(class="header__icon", name="cart", viewBox="0 0 27 33", label="Корзина") }}
           </a>
           {#- Мобильная замена крестику из header__search--btn: сама кнопка под
@@ -135,7 +135,7 @@
             <ul class="search__cards grid-cards">
               {% for car in headerCars %}
               <li class="card">
-                {{ carCard(title=car.title, image=car.img, imageAlt=car.title, imageWidth=car.imgWidth, imageHeight=car.imgHeight, price=car.price, oldPrice=car.oldPrice, monthly=car.monthly, imageLayout="bleed", actions=car.actions, badge=car.badge, favorite=true, class="header__car-card") }}
+                {{ carCard(title=car.title, href=car.href, image=car.img, imageAlt=car.title, imageWidth=car.imgWidth, imageHeight=car.imgHeight, price=car.price, oldPrice=car.oldPrice, monthly=car.monthly, imageLayout="bleed", actions=car.actions, badge=car.badge, favorite=true, class="header__car-card") }}
               </li>
               {% endfor %}
             </ul>

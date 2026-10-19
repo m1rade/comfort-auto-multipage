@@ -6,6 +6,7 @@
 {% from 'components/button/button.njk' import button %}
 {% from 'partials/callback/callback.njk' import callback %}
 {% from 'partials/address/address.njk' import address %}
+{% from 'partials/recently-viewed/recently-viewed.njk' import recentlyViewed %}
 
 {% block title %}Акции — Комфорт Авто{% endblock %}
 
@@ -19,7 +20,6 @@
   { text: "Главная", href: "/" },
   { text: "Акции" }
 ], class="container") }}
-
 
 <section class="section-margins container">
   <h1 class="section-title">Акции в комфорт авто</h1>
@@ -75,7 +75,7 @@
 </section>
 
 <section class="section-margins container">
-  {% include "partials/recently-viewed/recently-viewed.njk" %}
+  {{ recentlyViewed(cars=recentCars) }}
 </section>
 
 {{ address(class="section-margins--last container") }}

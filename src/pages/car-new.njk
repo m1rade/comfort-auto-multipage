@@ -3,22 +3,17 @@
 {% set headerClass = "header--inverted" %}
 
 {% from 'components/breadcrumbs/breadcrumbs.njk' import breadcrumbs %}
-{% from 'components/tabs/tabs.njk' import tabs %}
 {% from 'components/car-colors/car-colors.njk' import carColors %}
 {% from 'partials/car-main/car-main.njk' import carMain %}
 {% from 'partials/callback-bar/callback-bar.njk' import callbackBar %}
 {% from 'partials/accordion/accordion.njk' import accordion %}
+{% from 'components/slider/slider.njk' import slider %}
+{% from 'components/model-card/model-card.njk' import modelCard %}
+{% from "partials/recently-viewed/recently-viewed.njk" import recentlyViewed %}
 {% from 'partials/callback/callback.njk' import callback %}
 {% from 'partials/address/address.njk' import address %}
 
-{% block title %}Haval Dargo — Комфорт Авто{% endblock %}
-
-{% block pageStyles %}
-<link rel="stylesheet" href="/src/styles/pages/car-new.css" />
-{% endblock %}
-{% block miscStyles %}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.css" />
-{% endblock %}
+{% block title %}Haval Dargo Новое — Комфорт Авто{% endblock %}
 
 {% block content %}
 
@@ -31,14 +26,13 @@
 
 {% set car = cars["haval-dargo"] %}
 
-<section class="section-car-view container">
+<section class="section-margins container">
   {% call carMain(
       name=car.name,
       year=car.year,
       price=car.price,
       priceText=car.priceText,
       discountText=car.discountText,
-      specs=car.summary,
       tags=car.tags,
       offers=car.offers,
       creditText=car.creditText
@@ -47,18 +41,40 @@
   {{ carColors(image=car.gallery[0], colors=car.colors) }}
   {% endcall %}
 
+</section>
 
-  {{ tabs(specs=car.specs, options=car.options) }}
+<section class="section-margins container">
+  <h2 class="section-title">Комплектации</h2>
 
+  {{ accordion(specs=trims) }}
+</section>
+
+<section class="section-margins container">
   {% include "partials/photo-gallery/photo-gallery.njk" %}
+</section>
 
+<section class="section-car-view container credit-calc-section">
+  {% include "partials/credit-calc/credit-calc.njk" %}
 
   {{ callbackBar() }}
 </section>
 
+<section class="section-margins container">
+  <h2 class="section-title">
+    Модельный ряд
+  </h2>
 
-<section class="section-margins container credit-calc-section">
-  {% include "partials/credit-calc/credit-calc.njk" %}
+  {% call slider(label="Модельный ряд", class="slider--cards", arrows=true) %}
+  {%- for car in range(8) %}
+  <li class="slider__slide">
+    {{ modelCard() }}
+  </li>
+  {%- endfor %}
+  {% endcall %}
+</section>
+
+<section class="section-margins container">
+  {{ recentlyViewed(cars=recentCars, title="Спецпредложения на Belgee") }}
 </section>
 
 <section class="section-margins">
@@ -67,12 +83,8 @@
 </section>
 
 <section class="section-margins container">
-  {% include "partials/recently-viewed/recently-viewed.njk" %}
+  {{ recentlyViewed(cars=recentCars) }}
 </section>
 
 {{ address(class="section-margins--last container") }}
-{% endblock %}
-
-{% block miscScripts %}
-<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.umd.js"></script>
 {% endblock %}

@@ -1,3 +1,5 @@
+{% from 'partials/promo-modal/promo-modal.njk' import promoModal %}
+
 <!doctype html>
 <html lang="ru">
 
@@ -10,6 +12,8 @@
   <link rel="stylesheet" href="/src/styles/variables.css" />
   <link rel="stylesheet" href="/src/styles/globals.css" />
   <link rel="stylesheet" href="/src/styles/components.css" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.css" />
   {% block pageStyles %}{% endblock %}
   {% block miscStyles %}{% endblock %}
 
@@ -25,6 +29,9 @@
 
   {% include "components/footer/footer.njk" %}
 
+  {{ promoModal(id="car-offer", checkboxName="car-offer" ~ "-agreement") }}
+
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.umd.js"></script>
   <script type="module" src="/src/js/main.js"></script>
   <script src="https://unpkg.com/imask"></script>
   {% block miscScripts %}{% endblock %}
