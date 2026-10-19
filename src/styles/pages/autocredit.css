@@ -4,6 +4,10 @@
   transform: rotate(180deg);
 }
 
+.autocredit-hero__action {
+  padding: var(--spacing-10);
+}
+
 @media (--lg) {
   .autocredit-hero .hero__video {
     transform: none;
@@ -25,6 +29,7 @@
 .autocredit-hero__action {
   margin-block-start: auto;
   margin-block-end: var(--spacing-20);
+  padding: var(--spacing-15);
 }
 
 @media (--md) {

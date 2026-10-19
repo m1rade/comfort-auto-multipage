@@ -1,4 +1,7 @@
 {% extends "layouts/base.njk" %}
+
+{% set headerClass = "header--inverted" %}
+
 {% from 'components/breadcrumbs/breadcrumbs.njk' import breadcrumbs %}
 {% from 'components/button/button.njk' import button %}
 {% from 'components/input/input.njk' import input %}
@@ -118,7 +121,8 @@
       <img class="trade-in-step__bubble trade-in-step__bubble--big image" src="/src/assets/img/vehicle-image-big.png"
         alt="" width="560" height="448" loading="lazy" decoding="async" aria-hidden="true" />
       <img class="trade-in-step__bubble trade-in-step__bubble--small image"
-        src="/src/assets/img/vehicle-image-small.png" alt="" width="126" height="101" loading="lazy" decoding="async" aria-hidden="true" />
+        src="/src/assets/img/vehicle-image-small.png" alt="" width="126" height="101" loading="lazy" decoding="async"
+        aria-hidden="true" />
     </li>
 
     <li class="trade-in-step trade-in-step--wide card card--primary">

@@ -5,6 +5,7 @@ import { isAnyOpen } from '../../js/expand.js';
 // прокрутки в мобильных браузерах.
 
 const container = document.querySelector('.header__container');
+const heroSections = document.querySelectorAll('.hero');
 
 if (container) {
   const threshold = 10;
@@ -48,3 +49,24 @@ new ResizeObserver(([entry]) => {
   const h = entry.borderBoxSize?.[0].blockSize ?? entry.contentRect.height;
   document.body.style.setProperty('--header-h', `${h}px`);
 }).observe(container);
+
+// Инвертируем цвет хэдера, если он над секцией «Hero»
+const observer = new IntersectionObserver(
+  entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        container.classList.remove('header--inverted');
+      } else {
+        container.classList.add('header--inverted');
+      }
+    });
+  },
+  {
+    threshold: 0
+  }
+);
+
+// Start observing
+heroSections.forEach(hero => {
+  observer.observe(hero);
+});

@@ -33,6 +33,7 @@
 .car-valuation__coin {
   --spin: 540deg;
 
+  display: block;
   position: absolute;
   top: calc(var(--size) * -1);
   left: var(--left);
@@ -119,6 +120,7 @@
 }
 
 @media (--lg) {
+
   .car-valuation__input .input__control,
   .car-valuation__submit {
     border-radius: var(--radius-10);
