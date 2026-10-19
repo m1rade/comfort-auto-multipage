@@ -12,7 +12,8 @@
 
 
 {% macro leadForm(title="Остались вопросы?",
-                  subtitle="Оставьте ваш номер, и наш специалист перезвонит вам", decor=false, variant="filled", class="") %}
+                  subtitle="Оставьте ваш номер, и наш специалист перезвонит вам", decor=false,
+                  checkboxName="agreement", variant="filled", class="") %}
 
 {%- set inputVariant = "filled" if variant == "filled" else "bordered" -%}
 
@@ -56,7 +57,7 @@
     ) }}
 
   {{ checkbox(
-      name="agreement",
+      name=checkboxName,
       label="Я соглашаюсь с обработкой персональных данных и принимаю условия пользовательского соглашения",
       required=true,
       class="lead-form__agreement"

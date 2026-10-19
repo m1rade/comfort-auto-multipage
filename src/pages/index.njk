@@ -10,12 +10,17 @@
 {% from 'components/input/input.njk' import input %}
 {% from 'components/checkbox/checkbox.njk' import checkbox %}
 {% from 'partials/callback/callback.njk' import callback %}
+{% from 'partials/promo-modal/promo-modal.njk' import promoModal %}
 {% from 'partials/address/address.njk' import address %}
 
 {% block title %}Главная — Комфорт Авто{% endblock %}
 
 {% block pageStyles %}
 <link rel="stylesheet" href="/src/styles/pages/index.css" />
+{% endblock %}
+
+{% block miscStyles %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.css" />
 {% endblock %}
 
 {% block bodyClass %}page--hero{% endblock %}
@@ -46,7 +51,10 @@
 
         <div class="hero__actions">
           {%- for action in slide.actions or heroActions %}
-          {{ button(text=action.text, href=action.href, variant=action.variant, class="hero__action") }}
+          {#- href у кнопки с модалкой остаётся запасным путём: без js она
+              просто проскроллит к форме обратного звонка. -#}
+          {{ button(text=action.text, href=action.href, variant=action.variant, class="hero__action",
+              attrs=('data-promo-modal="' ~ action.modal ~ '"') if action.modal else "") }}
           {%- endfor %}
         </div>
       </div>
@@ -54,6 +62,8 @@
   </li>
   {%- endfor %}
   {% endcall %}
+
+  {{ promoModal(id="index-promo-modal", formTitle="Заявка сейчас — доступ к мегараспродаже!", formText="Сразу забронируем авто за вами и предложим подарок на выбор: каско или зимняя резина", checkboxName="main-agreement", heading=["Мега", "Распродажа"]) }}
 </section>
 
 <section class="brands__section container">
@@ -190,4 +200,8 @@
 </section>
 
 {{ address(class="section-margins--last container") }}
+{% endblock %}
+
+{% block miscScripts %}
+<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.umd.js"></script>
 {% endblock %}

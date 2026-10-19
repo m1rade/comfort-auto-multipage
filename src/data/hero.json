@@ -3,7 +3,8 @@
     {
       "text": "Оставить заявку",
       "variant": "dark",
-      "href": "#callback"
+      "href": "#callback",
+      "modal": "#index-promo-modal"
     },
     {
       "text": "Смотреть каталог",

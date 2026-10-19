@@ -1,0 +1,148 @@
+.promo-modal {
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+
+  width: 100%;
+  max-width: 1407px;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-10);
+
+  --f-html-padding: 0;
+}
+
+/* Слой Fancybox по умолчанию рисует белую подложку с отступами — модалка
+   свою рамку и фон несёт сама. */
+.fancybox__content:has(> .promo-modal) {
+  width: min(1407px, 90vw);
+  padding: 0;
+  background: none;
+}
+
+.promo-modal__title {
+  position: absolute;
+  top: var(--spacing-10);
+  /* заголовок приходит параметром: даём ему всю ширину модалки за вычетом
+     полей, чтобы длинное слово не вылезало за край */
+  left: 0;
+  right: 0;
+
+  padding-inline: var(--spacing-10);
+  font-family: var(--font-brand);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  text-align: center;
+  text-wrap: balance;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  color: var(--color-text-light);
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.promo-modal__title-line {
+  display: block;
+  font-size: clamp(1.5625rem, 0.941rem + 2.549vw, var(--font-size-64));
+  /* 25 → 64: заголовок в одну строку идёт единым кеглем */
+}
+
+/* Строк больше одной — первая крупнее остальных. */
+.promo-modal__title-line:first-child:not(:only-child) {
+  font-size: clamp(2.625rem, 1.43rem + 4.902vw, 7.3125rem);
+  /* 42 → 117 */
+}
+
+.promo-modal__title-line:not(:first-child) {
+  font-size: clamp(var(--font-size-16), 0.554rem + 1.83vw, 2.75rem);
+  /* 16 → 44 */
+}
+
+.promo-modal__close {
+  position: absolute;
+  top: clamp(0.4375rem, 1.15vw, 1.375rem);
+  right: clamp(0.4375rem, 1.15vw, 1.375rem);
+  /* 7 → 22 */
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* в макете крестик на мобилке 10px — поднимаем до размера, в который
+     попадает палец, дальше растём до макетных 24px */
+  font-size: clamp(1.125rem, 1.25vw, 1.5rem);
+  width: 1em;
+  height: 1em;
+  padding: 0;
+  color: var(--color-text-light);
+  background: none;
+  border: 0.042em solid currentColor;
+  border-radius: 0.18em;
+  cursor: pointer;
+}
+
+.promo-modal__close-icon {
+  width: 0.42em;
+  height: 0.42em;
+}
+
+.promo-modal__body {
+  position: relative;
+}
+
+.promo-modal__item {
+  display: list-item;
+  margin-inline-start: 1.5em;
+  /* 36 / 24 — отступ до маркера в макете */
+  list-style: disc;
+}
+
+.promo-modal__item + .promo-modal__item {
+  margin-top: clamp(0.625rem, 1.04vw, 1.25rem);
+  /* 10 → 20 */
+}
+
+.promo-modal .lead-form {
+  max-width: none;
+  padding: clamp(0.625rem, 1.04vw, 1.25rem);
+  /* 10 → 20 */
+  border-radius: 0;
+}
+
+@media (--lg) {
+  .promo-modal {
+    --f-html-padding: 60px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    border-radius: var(--radius-30);
+  }
+
+  .promo-modal__media {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+
+  .promo-modal__image {
+    /* в макете снимок отзеркален */
+    transform: scaleX(-1);
+  }
+
+  .promo-modal__title {
+    /* верх заголовка на одном уровне с формой: 64 / 745 */
+    top: 8.59%;
+    left: 3.06%;
+    right: auto;
+    width: 46.77%;
+    /* 658 / 1407 — свободное поле слева от формы */
+    padding-inline: 0;
+  }
+
+  .promo-modal__body {
+    width: 43.2%;
+    /* 608 / 1407 */
+  }
+
+  .promo-modal .lead-form {
+    border-radius: var(--radius-20);
+  }
+}

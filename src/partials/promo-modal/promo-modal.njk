@@ -1,0 +1,38 @@
+{% from 'components/icon/icon.njk' import icon %}
+{% from 'components/lead-form/lead-form.njk' import leadForm %}
+
+{#- formText приходит готовой разметкой: lead-form кладёт её внутрь <p>,
+    поэтому пункты списка — span'ы с display: list-item, а не <ul>. -#}
+{% macro promoModal(id="promo-modal",
+                    heading=["Комфорт Авто"],
+                    formTitle="Оставьте заявку и получите предложение!",
+                    formText="",
+                    checkboxName="",
+                    class="") %}
+
+{#- Контейнер только прячет разметку на странице: Fancybox по data-src
+    вынимает саму модалку из него и кладёт в свой слой, там она видима. -#}
+<div class="promo-modal-holder" hidden>
+  <div id="{{ id }}" class="promo-modal{% if class %} {{ class }}{% endif %}" role="dialog" aria-modal="true"
+    aria-labelledby="{{ id }}-title">
+    <picture class="promo-modal__media">
+      <source media="(min-width: 1024px)" srcset="/src/assets/img/promo-modal.jpg">
+      <img class="promo-modal__image image" src="/src/assets/img/promo-modal-mobile.jpg" alt="Комфорт Авто" loading="lazy"
+        decoding="async">
+    </picture>
+
+    <p id="{{ id }}-title" class="promo-modal__title">
+      {% for line in heading %}<span class="promo-modal__title-line">{{ line }}</span>{% endfor %}
+    </p>
+
+    <button class="promo-modal__close" type="button" data-fancybox-close aria-label="Закрыть">
+      {{ icon("close", class="promo-modal__close-icon") }}
+    </button>
+
+    <div class="promo-modal__body">
+      {{ leadForm(title=formTitle, subtitle=formText, checkboxName=checkboxName) }}
+    </div>
+  </div>
+</div>
+
+{% endmacro %}

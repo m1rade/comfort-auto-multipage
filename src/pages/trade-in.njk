@@ -5,12 +5,17 @@
 {% from 'components/checkbox/checkbox.njk' import checkbox %}
 {% from 'components/select/select.njk' import select %}
 {% from 'partials/callback/callback.njk' import callback %}
+{% from 'partials/promo-modal/promo-modal.njk' import promoModal %}
 {% from 'partials/address/address.njk' import address %}
 
 {% block title %}Трейд-ин — Комфорт Авто{% endblock %}
 
 {% block pageStyles %}
 <link rel="stylesheet" href="/src/styles/pages/trade-in.css" />
+{% endblock %}
+
+{% block miscStyles %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.css" />
 {% endblock %}
 
 {% block bodyClass %}page--hero{% endblock %}
@@ -82,11 +87,14 @@
               type="button",
               variant="primary",
               block=true,
-              class="trade-in-hero__callback-btn"
+              class="trade-in-hero__callback-btn",
+              attrs='data-promo-modal="#trade-in-promo-modal" data-promo-modal-media="(max-width: 767.98px)"'
             ) }}
       </div>
     </div>
   </div>
+
+  {{ promoModal(id="trade-in-promo-modal", formText="Сразу забронируем авто за вами и предложим подарок на выбор: каско или зимняя резина", checkboxName="trade-in-agreement") }}
 </section>
 
 <section class="section-margins container">
@@ -207,4 +215,8 @@
 </section>
 
 {{ address(class="section-margins--last container") }}
+{% endblock %}
+
+{% block miscScripts %}
+<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.umd.js"></script>
 {% endblock %}
