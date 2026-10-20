@@ -4,7 +4,7 @@
   --chip-padding-block: 0.28rem;
   --chip-padding-inline: 0.56rem;
   --chip-font-size: var(--font-size-16);
-  --chip-radius: var(--radius-10);
+  --chip-radius: var(--radius-20);
   --chip-bg: var(--color-primary);
   --chip-text: var(--color-text-light);
   --chip-border: transparent;
@@ -142,7 +142,8 @@
 }
 
 .chip--outline.chip--interactive:hover,
-.chip--bordered.chip--interactive:hover {
+.chip--bordered.chip--interactive:hover,
+.chip--active {
   --chip-bg: var(--color-primary);
   color: var(--color-text-light);
 }

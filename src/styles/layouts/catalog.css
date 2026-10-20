@@ -1,6 +1,5 @@
-/* Каркас листинга. Макет: десктоп 378:25574, ряд фильтров мобилки 385:26518 */
-
 .catalog {
+  --card-width: 270px;
   display: grid;
   grid-template-areas:
     "head"
@@ -72,12 +71,12 @@
 
 @media (--xl) {
   .catalog {
+    --card-width: 330px;
     grid-template-areas:
       "filters head"
       "filters results";
-    /* Колонка фильтров шириной в карточку: в остатке строки укладывается
-       ровно три карточки .grid-cards, как в макете. */
-    grid-template-columns: var(--card-width) minmax(0, 1fr);
+    grid-template-columns: 435px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
     align-items: start;
   }
 

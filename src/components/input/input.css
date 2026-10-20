@@ -139,7 +139,7 @@
 .input--range .input__control {
   padding: var(--spacing-10) var(--spacing-15);
   font-weight: var(--font-weight-bold);
-  color: var(--color-text-subtle);
+  color: var(--color-text-dark);
 }
 
 .input--range .input__control:first-child {

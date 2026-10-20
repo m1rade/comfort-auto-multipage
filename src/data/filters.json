@@ -651,8 +651,8 @@
     {
       "name": "price",
       "label": "Цена",
-      "placeholderFrom": "1 400 000 ₽",
-      "placeholderTo": "5 000 000 ₽"
+      "placeholderFrom": "От",
+      "placeholderTo": "До"
     },
     {
       "name": "year",

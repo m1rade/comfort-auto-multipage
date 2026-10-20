@@ -4,6 +4,7 @@
 
 {% from 'components/breadcrumbs/breadcrumbs.njk' import breadcrumbs %}
 {% from 'components/car-card/car-card.njk' import carCard %}
+{% from 'partials/callback/callback.njk' import callback %}
 {% from 'partials/catalog-filters/catalog-filters.njk' import catalogFilters %}
 {% from "partials/recently-viewed/recently-viewed.njk" import recentlyViewed %}
 {% from 'partials/address/address.njk' import address %}
@@ -30,15 +31,23 @@
                   found="Нашли 211 объявлений") }}
 {% endblock %}
 
+{#- В выдаче лежат обе подборки: сервера нет, поэтому переключатель типа
+    скрывает лишние карточки по data-car-type. -#}
 {% block catalogGrid %}
-{% for car in recentCars %}
+{% for car in catalogNewCars.concat(catalogUsedCars) %}
 {{ carCard(title=car.title, href=car.href, image=car.img, imageAlt=car.title, imageWidth=car.imgWidth,
            imageHeight=car.imgHeight, price=car.price, oldPrice=car.oldPrice, monthly=car.monthly,
-           imageLayout="bleed", actions=car.actions, badge=car.badge, favorite=true) }}
+           year=car.year, specs=car.specs, imageLayout="bleed", actions=car.actions, badges=car.badges,
+           tags=car.tags, variant=car.variant, favorite=true, favoriteAdded=car.favoriteAdded,
+           attrs='data-car-type="' ~ car.type ~ '" data-car-brand="' ~ car.brand ~ '"') }}
 {% endfor %}
 {% endblock %}
 
 {% block afterCatalog %}
+<section class="section-margins">
+  {{ callback() }}
+</section>
+
 <section class="section-margins container">
   {{ recentlyViewed(cars=recentCars) }}
 </section>

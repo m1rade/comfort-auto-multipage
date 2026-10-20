@@ -165,7 +165,7 @@
 
 .car-card__badge,
 .car-card__tag {
-  --chip-font-size: clamp(var(--font-size-8), -0.09rem + 5.556cqi, var(--font-size-18));
+  --chip-font-size: clamp(var(--font-size-8), -0.09rem + 4.556cqi, var(--font-size-18));
   /* 8 → 18 */
 }
 

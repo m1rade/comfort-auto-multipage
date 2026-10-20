@@ -12,6 +12,12 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Единственный !important в ресете: hidden обязан перебивать display
+   компонента, иначе скрытие элемента скриптом не срабатывает */
+[hidden] {
+  display: none !important;
+}
+
 ul,
 ol {
   list-style: none;

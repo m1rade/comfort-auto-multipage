@@ -33,8 +33,23 @@ if (catalog) {
     const initial = sort.getAttribute('data-default');
     const mark = () => sort.toggleAttribute('data-active', sort.value !== initial);
 
-    sort.addEventListener('change', mark);
-    customElements.whenDefined('wa-select').then(mark);
+    customElements.whenDefined('wa-select').then(() => {
+      const current = new URLSearchParams(location.search).get('sort');
+      if (current) sort.value = current;
+      mark();
+    });
+
+    // Сортировка живёт в том же URL, что и фильтры, поэтому меняем только
+    // свой ключ, а остальные параметры переносим как есть.
+    sort.addEventListener('change', () => {
+      const params = new URLSearchParams(location.search);
+
+      if (sort.value === initial) params.delete('sort');
+      else params.set('sort', sort.value);
+
+      const search = params.toString();
+      location.assign(search ? `${location.pathname}?${search}` : location.pathname);
+    });
   }
 
   document.addEventListener('click', (event) => {
