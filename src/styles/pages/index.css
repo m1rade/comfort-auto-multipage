@@ -18,26 +18,37 @@
   padding-block: 6.625rem 3rem;
   /* 106, 48 */
   text-align: center;
-  text-wrap: balance;
 
   pointer-events: none;
-}
-
-.hero__title {
-  text-shadow: var(--color-text-shadow);
 }
 
 .hero__pitch {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--spacing-10);
+  flex: 1;
+}
+
+.hero__title {
+  text-shadow: var(--color-text-shadow);
+}
+
+.hero__subtitle {
+  margin-block-start: auto;
+  padding-inline: 1em;
+  text-wrap: balance;
 }
 
 .hero__actions {
   display: flex;
   gap: var(--spacing-10);
   pointer-events: auto;
+  margin-block-start: 0.5em;
+
+}
+
+.hero__action {
+  --button-radius: var(--radius-10);
 }
 
 .hero__action {
@@ -55,6 +66,12 @@
   z-index: 0;
 }
 
+@media (--sm) {
+  .hero__subtitle {
+    padding-inline: 2em;
+  }
+}
+
 @media (--lg) {
   .hero__content {
     --container-width: 1800px;
@@ -65,24 +82,39 @@
   }
 
   /* Текст занимает правую половину кадра — левая остаётся под машину. */
-  .hero__title,
   .hero__pitch {
-    width: 50%;
+    flex: 0;
+    align-items: flex-start;
+    max-width: 40.6875rem;
+    margin-inline-end: 9%;
     margin-inline-start: auto;
   }
 
-  .hero__pitch {
-    align-items: stretch;
-    gap: var(--spacing-40);
+  .hero__title {
+    margin-block-end: var(--spacing-10);
+  }
+
+  .hero__subtitle {
+    text-wrap: auto;
+    padding-inline-end: 7.1em;
+    padding-inline-start: 0;
   }
 
   .hero__actions {
     justify-content: flex-start;
+    margin-block-start: var(--spacing-20);
   }
 
   .hero__action {
+    --button-radius: var(--radius-20);
     flex: 0 0 auto;
     padding: var(--spacing-15) var(--spacing-20);
+  }
+}
+
+@media (--xl) {
+  .hero__actions {
+    margin-block-start: var(--spacing-40);
   }
 }
 

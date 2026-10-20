@@ -15,34 +15,24 @@
   "heroSlides": [
     {
       "src": "/src/assets/video/%D0%9E%D1%80%D0%B1%D0%B8%D1%82%D0%B0%201.mp4",
+      "srcMobile": "/src/assets/video/%D0%9E%D1%80%D0%B1%D0%B8%D1%82%D0%B0%201%20%D0%BC%D0%BE%D0%B1.mp4",
       "position": "20% 50%",
       "title": "Проверенные авто по самым выгодным условиям",
       "subtitle": "Оставь заявку прямо сейчас, а мы все остальное сделаем сами"
     },
     {
       "src": "/src/assets/video/%D0%A0%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%203.mp4",
+      "srcMobile": "/src/assets/video/%D0%A0%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%203%20%D0%BC%D0%BE%D0%B1.mp4",
       "position": "20% 50%",
       "title": "Получи скидку по Трейд-ин до 300 000 ₽",
-      "subtitle": "Оставь заявку прямо сейчас, а мы все остальное сделаем сами"
+      "subtitle": "Оставь заявку прямо сейчас, а мы сами рассчитаем стоимость вашего автомобиля"
     },
     {
       "src": "/src/assets/video/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%202.mp4",
+      "srcMobile": "/src/assets/video/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%202%20%D0%BC%D0%BE%D0%B1.mp4",
       "position": "25% 50%",
       "title": "Гарантия до 5 лет на любой автомобиль",
       "subtitle": "Будь спокоен и уверен в каждом дне после покупки автомобиля в Комфорт Авто"
-    },
-    {
-      "src": "/src/assets/video/%D0%9C%D0%B5%D1%80%D1%86%D0%B0%D0%BD%D0%B8%D0%B5.mp4",
-      "srcMobile": "/src/assets/video/%D0%9C%D0%B5%D1%80%D1%86%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BC%D0%BE%D0%B1.mp4",
-      "position": "50% 10%",
-      "title": "Проверенные авто по самым выгодным условиям",
-      "subtitle": "Оставь заявку прямо сейчас, а мы все остальное сделаем сами"
-    },
-    {
-      "src": "/src/assets/video/%D0%A0%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%201.mp4",
-      "srcMobile": "/src/assets/video/%D0%A0%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%201%20%D0%BC%D0%BE%D0%B1.mp4",
-      "title": "Проверенные авто по самым выгодным условиям",
-      "subtitle": "Оставь заявку прямо сейчас, а мы все остальное сделаем сами"
     }
   ]
 }
