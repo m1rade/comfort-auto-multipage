@@ -1,540 +1,1340 @@
 {
-  "brandsSelector": [
-    {
-      "value": "Changan",
-      "label": "Changan"
-    },
-    {
-      "value": "Belgee",
-      "label": "Belgee"
-    },
-    {
-      "value": "Geely",
-      "label": "Geely"
-    },
-    {
-      "value": "Hyundai",
-      "label": "Hyundai"
-    }
-  ],
   "brandsList": [
     {
       "label": "Baic",
-      "slug": "baic"
+      "slug": "baic",
+      "models": [
+        {
+          "value": "bj40",
+          "label": "BJ40",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2018–2022)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2022–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "x55",
+          "label": "X55",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2018–2022)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2022–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "u5-plus",
+          "label": "U5 Plus",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2018–2022)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2022–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "bj60",
+          "label": "BJ60",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2018–2022)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2022–н.в.)"
+            }
+          ]
+        }
+      ]
     },
     {
       "label": "Belgee",
-      "slug": "belgee"
+      "slug": "belgee",
+      "models": [
+        {
+          "value": "x50",
+          "label": "X50",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2022–2024)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2024–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "x70",
+          "label": "X70",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2022–2024)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2024–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "s50",
+          "label": "S50",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2022–2024)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2024–н.в.)"
+            }
+          ]
+        }
+      ]
     },
     {
       "label": "Changan",
-      "slug": "changan"
+      "slug": "changan",
+      "models": [
+        {
+          "value": "alsvin",
+          "label": "Alsvin",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2017–2021)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2021–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "cs35-plus",
+          "label": "CS35 Plus",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2017–2021)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2021–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "cs55-plus",
+          "label": "CS55 Plus",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2017–2021)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2021–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "cs75-plus",
+          "label": "CS75 Plus",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2017–2021)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2021–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "uni-v",
+          "label": "UNI-V",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2017–2021)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2021–н.в.)"
+            }
+          ]
+        }
+      ]
     },
     {
       "label": "Chery",
-      "slug": "chery"
+      "slug": "chery",
+      "models": [
+        {
+          "value": "tiggo-4-pro",
+          "label": "Tiggo 4 Pro",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2016–2021)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2021–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "tiggo-7-pro-max",
+          "label": "Tiggo 7 Pro Max",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2016–2021)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2021–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "tiggo-8-pro-max",
+          "label": "Tiggo 8 Pro Max",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2016–2021)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2021–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "arrizo-8",
+          "label": "Arrizo 8",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2016–2021)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2021–н.в.)"
+            }
+          ]
+        }
+      ]
     },
     {
       "label": "Chevrolet",
-      "slug": "chevrolet"
+      "slug": "chevrolet",
+      "models": [
+        {
+          "value": "aveo",
+          "label": "Aveo",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2008–2014)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2014–2020)"
+            },
+            {
+              "value": "ii",
+              "label": "II (2020–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "cruze",
+          "label": "Cruze",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2008–2014)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2014–2020)"
+            },
+            {
+              "value": "ii",
+              "label": "II (2020–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "captiva",
+          "label": "Captiva",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2008–2014)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2014–2020)"
+            },
+            {
+              "value": "ii",
+              "label": "II (2020–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "niva",
+          "label": "Niva",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2008–2014)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2014–2020)"
+            },
+            {
+              "value": "ii",
+              "label": "II (2020–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "tahoe",
+          "label": "Tahoe",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2008–2014)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2014–2020)"
+            },
+            {
+              "value": "ii",
+              "label": "II (2020–н.в.)"
+            }
+          ]
+        }
+      ]
     },
     {
       "label": "Citroen",
-      "slug": "citroen"
+      "slug": "citroen",
+      "models": [
+        {
+          "value": "c3-aircross",
+          "label": "C3 Aircross",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2010–2015)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2015–2020)"
+            },
+            {
+              "value": "ii",
+              "label": "II (2020–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "c4",
+          "label": "C4",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2010–2015)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2015–2020)"
+            },
+            {
+              "value": "ii",
+              "label": "II (2020–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "c5-aircross",
+          "label": "C5 Aircross",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2010–2015)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2015–2020)"
+            },
+            {
+              "value": "ii",
+              "label": "II (2020–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "berlingo",
+          "label": "Berlingo",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2010–2015)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2015–2020)"
+            },
+            {
+              "value": "ii",
+              "label": "II (2020–н.в.)"
+            }
+          ]
+        }
+      ]
     },
     {
       "label": "Datsun",
-      "slug": "datsun"
+      "slug": "datsun",
+      "models": [
+        {
+          "value": "on-do",
+          "label": "on-DO",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2014–2020)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2020–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "mi-do",
+          "label": "mi-DO",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2014–2020)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2020–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "go",
+          "label": "GO",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2014–2020)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2020–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "go-plus",
+          "label": "GO+",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2014–2020)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2020–н.в.)"
+            }
+          ]
+        }
+      ]
     },
     {
       "label": "DongFeng",
-      "slug": "dongfeng"
+      "slug": "dongfeng",
+      "models": [
+        {
+          "value": "shine-max",
+          "label": "Shine Max",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2017–2021)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2021–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "aeolus-ax7",
+          "label": "Aeolus AX7",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2017–2021)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2021–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "df-580",
+          "label": "DF 580",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2017–2021)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2021–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "rich-6",
+          "label": "Rich 6",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2017–2021)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2021–н.в.)"
+            }
+          ]
+        }
+      ]
     },
     {
       "label": "Exeed",
-      "slug": "exeed"
+      "slug": "exeed",
+      "models": [
+        {
+          "value": "lx",
+          "label": "LX",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2019–2022)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2022–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "txl",
+          "label": "TXL",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2019–2022)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2022–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "vx",
+          "label": "VX",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2019–2022)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2022–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "rx",
+          "label": "RX",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2019–2022)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2022–н.в.)"
+            }
+          ]
+        }
+      ]
     },
     {
       "label": "Faw",
-      "slug": "faw"
+      "slug": "faw",
+      "models": [
+        {
+          "value": "bestune-t77",
+          "label": "Bestune T77",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2014–2020)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2020–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "bestune-t99",
+          "label": "Bestune T99",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2014–2020)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2020–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "besturn-x40",
+          "label": "Besturn X40",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2014–2020)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2020–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "oley",
+          "label": "Oley",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2014–2020)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2020–н.в.)"
+            }
+          ]
+        }
+      ]
     },
     {
       "label": "Ford",
-      "slug": "ford"
+      "slug": "ford",
+      "models": [
+        {
+          "value": "focus",
+          "label": "Focus",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2008–2014)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2014–2020)"
+            },
+            {
+              "value": "ii",
+              "label": "II (2020–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "mondeo",
+          "label": "Mondeo",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2008–2014)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2014–2020)"
+            },
+            {
+              "value": "ii",
+              "label": "II (2020–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "kuga",
+          "label": "Kuga",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2008–2014)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2014–2020)"
+            },
+            {
+              "value": "ii",
+              "label": "II (2020–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "explorer",
+          "label": "Explorer",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2008–2014)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2014–2020)"
+            },
+            {
+              "value": "ii",
+              "label": "II (2020–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "transit",
+          "label": "Transit",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2008–2014)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2014–2020)"
+            },
+            {
+              "value": "ii",
+              "label": "II (2020–н.в.)"
+            }
+          ]
+        }
+      ]
     },
     {
       "label": "GAC",
-      "slug": "gac"
+      "slug": "gac",
+      "models": [
+        {
+          "value": "gs3",
+          "label": "GS3",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2019–2022)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2022–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "gs5",
+          "label": "GS5",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2019–2022)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2022–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "gs8",
+          "label": "GS8",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2019–2022)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2022–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "m8",
+          "label": "M8",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2019–2022)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2022–н.в.)"
+            }
+          ]
+        }
+      ]
     },
     {
       "label": "Geely",
-      "slug": "geely"
+      "slug": "geely",
+      "models": [
+        {
+          "value": "coolray",
+          "label": "Coolray",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2014–2020)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2020–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "atlas",
+          "label": "Atlas",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2014–2020)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2020–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "monjaro",
+          "label": "Monjaro",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2014–2020)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2020–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "tugella",
+          "label": "Tugella",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2014–2020)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2020–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "emgrand",
+          "label": "Emgrand",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2014–2020)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2020–н.в.)"
+            }
+          ]
+        }
+      ]
     },
     {
       "label": "Great Wall",
-      "slug": "great-wall"
+      "slug": "great-wall",
+      "models": [
+        {
+          "value": "hover-h3",
+          "label": "Hover H3",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2010–2015)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2015–2020)"
+            },
+            {
+              "value": "ii",
+              "label": "II (2020–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "hover-h5",
+          "label": "Hover H5",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2010–2015)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2015–2020)"
+            },
+            {
+              "value": "ii",
+              "label": "II (2020–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "wingle-7",
+          "label": "Wingle 7",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2010–2015)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2015–2020)"
+            },
+            {
+              "value": "ii",
+              "label": "II (2020–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "poer",
+          "label": "Poer",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2010–2015)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2015–2020)"
+            },
+            {
+              "value": "ii",
+              "label": "II (2020–н.в.)"
+            }
+          ]
+        }
+      ]
     },
     {
       "label": "Haval",
-      "slug": "haval"
+      "slug": "haval",
+      "models": [
+        {
+          "value": "jolion",
+          "label": "Jolion",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2017–2021)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2021–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "f7",
+          "label": "F7",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2017–2021)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2021–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "f7x",
+          "label": "F7x",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2017–2021)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2021–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "dargo",
+          "label": "Dargo",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2017–2021)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2021–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "h9",
+          "label": "H9",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2017–2021)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2021–н.в.)"
+            }
+          ]
+        }
+      ]
     },
     {
       "label": "Hyundai",
-      "slug": "hyundai"
+      "slug": "hyundai",
+      "models": [
+        {
+          "value": "solaris",
+          "label": "Solaris",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2011–2016)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2016–2021)"
+            },
+            {
+              "value": "ii",
+              "label": "II (2021–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "creta",
+          "label": "Creta",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2011–2016)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2016–2021)"
+            },
+            {
+              "value": "ii",
+              "label": "II (2021–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "elantra",
+          "label": "Elantra",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2011–2016)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2016–2021)"
+            },
+            {
+              "value": "ii",
+              "label": "II (2021–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "tucson",
+          "label": "Tucson",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2011–2016)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2016–2021)"
+            },
+            {
+              "value": "ii",
+              "label": "II (2021–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "santa-fe",
+          "label": "Santa Fe",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2011–2016)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2016–2021)"
+            },
+            {
+              "value": "ii",
+              "label": "II (2021–н.в.)"
+            }
+          ]
+        }
+      ]
     },
     {
       "label": "JAC",
-      "slug": "jac"
-    }
-  ],
-  "moreBrands": [
-    {
-      "label": "Jaecoo",
-      "slug": "jaecoo"
-    },
-    {
-      "label": "Jeep",
-      "slug": "jeep"
-    },
-    {
-      "label": "Jeland",
-      "slug": "jeland"
-    },
-    {
-      "label": "Jetour",
-      "slug": "jetour"
-    },
-    {
-      "label": "Jetta",
-      "slug": "jetta"
-    },
-    {
-      "label": "Kaiyi",
-      "slug": "kaiyi"
+      "slug": "jac",
+      "models": [
+        {
+          "value": "j7",
+          "label": "J7",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2016–2021)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2021–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "js3",
+          "label": "JS3",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2016–2021)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2021–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "js4",
+          "label": "JS4",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2016–2021)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2021–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "t6",
+          "label": "T6",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2016–2021)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2021–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "t8-pro",
+          "label": "T8 Pro",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2016–2021)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2021–н.в.)"
+            }
+          ]
+        }
+      ]
     },
     {
       "label": "Kia",
-      "slug": "kia"
-    },
-    {
-      "label": "Lada",
-      "slug": "lada"
-    },
-    {
-      "label": "Lifan",
-      "slug": "lifan"
-    },
-    {
-      "label": "Livan",
-      "slug": "livan"
-    },
-    {
-      "label": "Mazda",
-      "slug": "mazda"
-    },
-    {
-      "label": "MG",
-      "slug": "mg"
-    },
-    {
-      "label": "Mitsubishi",
-      "slug": "mitsubishi"
-    },
-    {
-      "label": "Nissan",
-      "slug": "nissan"
-    },
-    {
-      "label": "Omoda",
-      "slug": "omoda"
-    },
-    {
-      "label": "Opel",
-      "slug": "opel"
-    },
-    {
-      "label": "Peugeot",
-      "slug": "peugeot"
-    },
-    {
-      "label": "Ravon",
-      "slug": "ravon"
-    },
-    {
-      "label": "Renault",
-      "slug": "renault"
-    },
-    {
-      "label": "Skoda",
-      "slug": "skoda"
-    },
-    {
-      "label": "Solaris",
-      "slug": "solaris"
-    },
-    {
-      "label": "Sollers",
-      "slug": "sollers"
-    },
-    {
-      "label": "SsangYong",
-      "slug": "ssangyong"
-    },
-    {
-      "label": "Subaru",
-      "slug": "subaru"
-    },
-    {
-      "label": "Suzuki",
-      "slug": "suzuki"
-    },
-    {
-      "label": "SWM",
-      "slug": "swm"
-    },
-    {
-      "label": "Tank",
-      "slug": "tank"
-    },
-    {
-      "label": "Tenet",
-      "slug": "tenet"
-    },
-    {
-      "label": "Toyota",
-      "slug": "toyota"
-    },
-    {
-      "label": "UAZ",
-      "slug": "uaz"
-    },
-    {
-      "label": "Volga",
-      "slug": "volga"
-    },
-    {
-      "label": "Volkswagen",
-      "slug": "volkswagen"
-    },
-    {
-      "label": "Москвич",
-      "slug": "moskvich"
+      "slug": "kia",
+      "models": [
+        {
+          "value": "rio",
+          "label": "Rio",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2008–2014)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2014–2020)"
+            },
+            {
+              "value": "ii",
+              "label": "II (2020–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "cerato",
+          "label": "Cerato",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2008–2014)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2014–2020)"
+            },
+            {
+              "value": "ii",
+              "label": "II (2020–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "seltos",
+          "label": "Seltos",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2019–2023)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2023–н.в.)"
+            }
+          ]
+        },
+        {
+          "value": "sportage",
+          "label": "Sportage",
+          "generations": [
+            {
+              "value": "i",
+              "label": "I (2008–2014)"
+            },
+            {
+              "value": "i-restyling",
+              "label": "I Рестайлинг (2014–2020)"
+            },
+            {
+              "value": "ii",
+              "label": "II (2020–н.в.)"
+            }
+          ]
+        }
+      ]
     }
   ],
   "carTypes": [
     {
+      "value": "budget",
       "label": "Бюджетные",
-      "image": "/src/assets/img/budget-car.png",
-      "href": "cars.html?class=budget"
+      "image": "/src/assets/img/budget-car.png"
     },
     {
+      "value": "middle",
       "label": "Средний класс",
-      "image": "/src/assets/img/middle-class-car.png",
-      "href": "cars.html?class=middle-class"
+      "image": "/src/assets/img/middle-class-car.png"
     },
     {
+      "value": "premium",
       "label": "Премиальные",
-      "image": "/src/assets/img/premium-car.png",
-      "href": "cars.html?class=premium"
+      "image": "/src/assets/img/premium-car.png"
     },
     {
+      "value": "sport",
       "label": "Спортивные",
-      "image": "/src/assets/img/sport-car.png",
-      "href": "cars.html?class=sport"
+      "image": "/src/assets/img/sport-car.png"
     },
     {
+      "value": "suv",
       "label": "Внедорожники",
-      "image": "/src/assets/img/suv-car.png",
-      "href": "cars.html?class=suv"
+      "image": "/src/assets/img/suv-car.png"
     },
     {
+      "value": "minivan",
       "label": "Минивэны",
-      "image": "/src/assets/img/minivan-car.png",
-      "href": "cars.html?class=minivan"
-    }
-  ],
-  "tradeInBrands": [
-    {
-      "value": "baic",
-      "label": "Baic"
-    },
-    {
-      "value": "belgee",
-      "label": "Belgee"
-    },
-    {
-      "value": "changan",
-      "label": "Changan"
-    },
-    {
-      "value": "chery",
-      "label": "Chery"
-    },
-    {
-      "value": "chevrolet",
-      "label": "Chevrolet"
-    },
-    {
-      "value": "citroen",
-      "label": "Citroen"
-    },
-    {
-      "value": "datsun",
-      "label": "Datsun"
-    },
-    {
-      "value": "dongfeng",
-      "label": "DongFeng"
-    },
-    {
-      "value": "exeed",
-      "label": "Exeed"
-    },
-    {
-      "value": "faw",
-      "label": "Faw"
-    },
-    {
-      "value": "ford",
-      "label": "Ford"
-    },
-    {
-      "value": "gac",
-      "label": "GAC"
-    },
-    {
-      "value": "geely",
-      "label": "Geely"
-    },
-    {
-      "value": "great-wall",
-      "label": "Great Wall"
-    },
-    {
-      "value": "haval",
-      "label": "Haval"
-    },
-    {
-      "value": "hyundai",
-      "label": "Hyundai"
-    },
-    {
-      "value": "jac",
-      "label": "JAC"
-    },
-    {
-      "value": "jaecoo",
-      "label": "Jaecoo"
-    },
-    {
-      "value": "jeep",
-      "label": "Jeep"
-    },
-    {
-      "value": "jeland",
-      "label": "Jeland"
-    },
-    {
-      "value": "jetour",
-      "label": "Jetour"
-    },
-    {
-      "value": "jetta",
-      "label": "Jetta"
-    },
-    {
-      "value": "kaiyi",
-      "label": "Kaiyi"
-    },
-    {
-      "value": "kia",
-      "label": "Kia"
-    },
-    {
-      "value": "lada",
-      "label": "Lada"
-    },
-    {
-      "value": "lifan",
-      "label": "Lifan"
-    },
-    {
-      "value": "livan",
-      "label": "Livan"
-    },
-    {
-      "value": "mazda",
-      "label": "Mazda"
-    },
-    {
-      "value": "mg",
-      "label": "MG"
-    },
-    {
-      "value": "mitsubishi",
-      "label": "Mitsubishi"
-    },
-    {
-      "value": "nissan",
-      "label": "Nissan"
-    },
-    {
-      "value": "omoda",
-      "label": "Omoda"
-    },
-    {
-      "value": "opel",
-      "label": "Opel"
-    },
-    {
-      "value": "peugeot",
-      "label": "Peugeot"
-    },
-    {
-      "value": "ravon",
-      "label": "Ravon"
-    },
-    {
-      "value": "renault",
-      "label": "Renault"
-    },
-    {
-      "value": "skoda",
-      "label": "Skoda"
-    },
-    {
-      "value": "solaris",
-      "label": "Solaris"
-    },
-    {
-      "value": "sollers",
-      "label": "Sollers"
-    },
-    {
-      "value": "ssangyong",
-      "label": "SsangYong"
-    },
-    {
-      "value": "subaru",
-      "label": "Subaru"
-    },
-    {
-      "value": "suzuki",
-      "label": "Suzuki"
-    },
-    {
-      "value": "swm",
-      "label": "SWM"
-    },
-    {
-      "value": "tank",
-      "label": "Tank"
-    },
-    {
-      "value": "tenet",
-      "label": "Tenet"
-    },
-    {
-      "value": "toyota",
-      "label": "Toyota"
-    },
-    {
-      "value": "uaz",
-      "label": "UAZ"
-    },
-    {
-      "value": "volga",
-      "label": "Volga"
-    },
-    {
-      "value": "volkswagen",
-      "label": "Volkswagen"
-    },
-    {
-      "value": "moskvich",
-      "label": "Москвич"
-    }
-  ],
-  "tradeInModels": [
-    {
-      "value": "solaris",
-      "label": "Solaris"
-    },
-    {
-      "value": "rio",
-      "label": "Rio"
-    },
-    {
-      "value": "camry",
-      "label": "Camry"
-    },
-    {
-      "value": "corolla",
-      "label": "Corolla"
-    },
-    {
-      "value": "rav4",
-      "label": "RAV4"
-    },
-    {
-      "value": "x-trail",
-      "label": "X-Trail"
-    },
-    {
-      "value": "qashqai",
-      "label": "Qashqai"
-    },
-    {
-      "value": "tiggo-7-pro",
-      "label": "Tiggo 7 Pro"
-    },
-    {
-      "value": "coolray",
-      "label": "Coolray"
-    },
-    {
-      "value": "monjaro",
-      "label": "Monjaro"
-    },
-    {
-      "value": "jolion",
-      "label": "Jolion"
-    },
-    {
-      "value": "dargo",
-      "label": "Dargo"
-    },
-    {
-      "value": "cs35-plus",
-      "label": "CS35 Plus"
-    },
-    {
-      "value": "uni-k",
-      "label": "UNI-K"
-    },
-    {
-      "value": "octavia",
-      "label": "Octavia"
-    },
-    {
-      "value": "polo",
-      "label": "Polo"
-    },
-    {
-      "value": "granta",
-      "label": "Granta"
-    },
-    {
-      "value": "vesta",
-      "label": "Vesta"
-    },
-    {
-      "value": "largus",
-      "label": "Largus"
-    },
-    {
-      "value": "niva-travel",
-      "label": "Niva Travel"
+      "image": "/src/assets/img/minivan-car.png"
     }
   ],
   "tradeInYears": [
@@ -668,40 +1468,6 @@
     }
   ],
   "catalogOptions": {
-    "body": [
-      {
-        "value": "sedan",
-        "label": "Седан"
-      },
-      {
-        "value": "hatchback",
-        "label": "Хэтчбек"
-      },
-      {
-        "value": "wagon",
-        "label": "Универсал"
-      },
-      {
-        "value": "crossover",
-        "label": "Кроссовер"
-      },
-      {
-        "value": "suv",
-        "label": "Внедорожник"
-      },
-      {
-        "value": "minivan",
-        "label": "Минивэн"
-      },
-      {
-        "value": "coupe",
-        "label": "Купе"
-      },
-      {
-        "value": "pickup",
-        "label": "Пикап"
-      }
-    ],
     "engine": [
       {
         "value": "petrol",

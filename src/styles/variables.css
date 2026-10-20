@@ -40,7 +40,7 @@
 
   /* --- Шрифты ----------------------------------------------------------- */
   --font-base: 'Gilroy', 'Arial', sans-serif;
-  --font-display: 'Bebas Neue Cyrillic', 'Oswald', sans-serif;
+  --font-display: 'Bebas Neue Cyrillic', var(--font-base), sans-serif;
   --font-brand: 'AKONY', var(--font-display);
   --font-rating: 'Halvar Breit XBd', var(--font-base);
 

@@ -9,16 +9,16 @@
   ],
 
   "searchTags": [
-    {"text": "Новое", "variant": "outline", "fontWeight": "light", "button": true},
-    {"text": "Haval", "variant": "outline", "fontWeight": "light", "button": true},
-    {"text": "Авто с пробегом", "variant": "outline", "fontWeight": "light", "button": true},
-    {"text": "Автокредит", "variant": "outline", "fontWeight": "light", "button": true}
+    {"text": "Новое", "href": "cars.html?type=new", "variant": "outline", "fontWeight": "light", "button": true},
+    {"text": "Haval", "href": "cars.html?brand=haval", "variant": "outline", "fontWeight": "light", "button": true},
+    {"text": "Авто с пробегом", "href": "cars.html?type=used", "variant": "outline", "fontWeight": "light", "button": true},
+    {"text": "Автокредит", "href": "cars.html?payment=credit", "variant": "outline", "fontWeight": "light", "button": true}
   ],
 
   "searchHints": [
-    { "href": "#?search=Haval", "text": "Haval" },
-    { "href": "#?search=Kia", "text": "KIA" },
-    { "href": "#?search=Ford", "text": "Ford" },
-    { "href": "#?search=Geely", "text": "Geely" }
+    { "href": "cars.html?brand=haval", "text": "Haval" },
+    { "href": "cars.html?brand=kia", "text": "KIA" },
+    { "href": "cars.html?brand=ford", "text": "Ford" },
+    { "href": "cars.html?brand=geely", "text": "Geely" }
   ]
 }

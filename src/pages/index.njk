@@ -4,7 +4,7 @@
 
 {% from 'components/slider/slider.njk' import slider %}
 {% from 'components/button/button.njk' import button %}
-{% from 'components/select/select.njk' import select %}
+{% from 'components/select/select.njk' import select, modelSelect %}
 {% from 'components/switcher/switcher.njk' import switcher %}
 {% from 'components/type-card/type-card.njk' import typeCard %}
 {% from 'components/link/link.njk' import link %}
@@ -65,8 +65,8 @@
 
 <section class="brands__section container">
   <form action="cars.html" method="get" class="brands__filters card card--filled">
-    {{ select(name="brand", placeholder="Марка", options=brandsSelector) }}
-    {{ select(name="model", placeholder="Модель", options=brandsSelector) }}
+    {{ select(name="brand", placeholder="Марка", options=brandsList) }}
+    {{ modelSelect(brands=brandsList, placeholder="Модель") }}
     {{ button(type="submit", text="Показать 10122 авто", variant="primary", class="brands__filters__btn") }}
   </form>
 
@@ -84,7 +84,7 @@
           <wa-dropdown class="brands__dropdown" distance="4">
             <wa-button appearance="filled" slot="trigger" with-caret class="brand__dropdown__trigger">Ещё</wa-button>
 
-            {% for item in moreBrands %}
+            {% for item in brandsList %}
             <wa-dropdown-item href="cars.html?brand={{ item.slug }}">
               {{ item.label }}
             </wa-dropdown-item>
@@ -99,7 +99,7 @@
     {% call slider(arrows=true, bullets=false, label="Типы автомобилей", class="auto-type__slider") %}
     {% for type in carTypes %}
     <li class="slider__slide">
-      {{ typeCard(label=type.label, href=type.href, image=type.image, imageAlt=type.label) }}
+      {{ typeCard(label=type.label, href="cars.html?body=" ~ type.value, image=type.image, imageAlt=type.label) }}
     </li>
     {% endfor %}
     {% endcall %}

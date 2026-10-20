@@ -120,6 +120,27 @@
   color: var(--color-text-dark);
 }
 
+/* Кнопка очистки шире глифа: ширину снимаем, зазор до шеврона задаём сами.
+   Свой цвет она не держит — наследует от части, поэтому красим кнопку. */
+.select::part(clear-button) {
+  inline-size: auto;
+  margin-inline: 0.5em;
+  color: var(--color-text-muted);
+}
+
+.select::part(clear-button):hover {
+  color: var(--color-text-dark);
+}
+
+.select__clear {
+  display: flex;
+  align-items: center;
+}
+
+.select__clear-icon {
+  --icon-size: 10px;
+}
+
 /* --- Список ------------------------------------------------------------ */
 
 /* Обводку и тень панель берёт из --wa-border-* и --wa-shadow-m, поэтому
@@ -253,6 +274,10 @@
     width: 23px;
     height: 13px;
     color: var(--color-text-muted);
+  }
+
+  .select__clear-icon {
+    --icon-size: 16px;
   }
 
   .select::part(listbox) {

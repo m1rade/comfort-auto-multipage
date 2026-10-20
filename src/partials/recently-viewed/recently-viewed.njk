@@ -1,15 +1,15 @@
 {% from 'components/slider/slider.njk' import slider %}
 {% from 'components/car-card/car-card.njk' import carCard %}
 
-{% macro recentlyViewed(cars=[], title="Вы недавно смотрели") %}
-<h2 class="section-title">{{ title | safe}}</h2>
+{% macro recentlyViewed(cars=[], title="Вы недавно смотрели", actions=none) %}
+<h2 class="section-title">{{ title | safe }}</h2>
 
 {% call slider(label=title, class="slider--cards", arrows=true) %}
 {%- for car in cars %}
 <li class="slider__slide">
   {{ carCard(
         title=car.title,
-        href="car-new.html",
+        href=car.href,
         image=car.img,
         imageAlt=car.title,
         imageWidth=car.imgWidth,
@@ -20,7 +20,7 @@
         price=car.price,
         oldPrice=car.oldPrice,
         monthly=car.monthly,
-        actions=[{ text: "Получить предложение", variant: "outline", attrs: "data-promo-modal=#car-offer" }],
+        actions=actions if actions else car.actions,
         spacing="compact"
       ) }}
 </li>

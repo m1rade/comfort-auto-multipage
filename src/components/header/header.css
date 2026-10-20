@@ -510,7 +510,7 @@
   }
 
   .search > .expand > * {
-    max-height: 52.1dvh;
+    max-height: 55dvh;
   }
 
   .search .search__container {
@@ -628,5 +628,9 @@
 
   .search__container {
     flex-direction: row;
+  }
+
+  .search__cards {
+    --card-width: 235px;
   }
 }

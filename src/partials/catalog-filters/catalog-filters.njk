@@ -1,5 +1,5 @@
 {% from 'components/switcher/switcher.njk' import switcher %}
-{% from 'components/select/select.njk' import select %}
+{% from 'components/select/select.njk' import select, modelSelect, generationSelect %}
 {% from 'components/checkbox/checkbox.njk' import checkbox %}
 {% from 'components/input/input.njk' import inputRange %}
 {% from 'components/range/range.njk' import range %}
@@ -8,7 +8,7 @@
 {#- Фильтры листинга. Мобилка — ящик «Все фильтры» десктоп —
     колонка из двух карточек и панели действий.
     Разметка одна: карточки до --xl прозрачны -#}
-{% macro catalogFilters(brands=[], models=[], generations=[], options={}, found=none) %}
+{% macro catalogFilters(brands=[], bodyTypes=[], options={}, found=none) %}
 <div class="catalog-filters">
   <div class="catalog-filters__card">
     {{ switcher(name="type", label="Тип автомобиля", value="all", class="catalog-filters__type", options=[
@@ -19,9 +19,9 @@
 
     <fieldset class="catalog-filters__group">
       <legend class="catalog-filters__title">Автомобиль</legend>
-      {{ select(name="brand", label="Марка", placeholder="Марка", hideLabel=true, options=brands, variant="filter") }}
-      {{ select(name="model", label="Модель", placeholder="Модель", hideLabel=true, options=models, variant="filter") }}
-      {{ select(name="generation", label="Поколение", placeholder="Поколение", hideLabel=true, options=generations, variant="filter", disabled=true) }}
+      {{ select(name="brand", label="Марка", placeholder="Марка", hideLabel=true, options=brands, variant="filter", withClear=true) }}
+      {{ modelSelect(brands=brands, label="Модель", placeholder="Модель", hideLabel=true, variant="filter", withClear=true) }}
+      {{ generationSelect(brands=brands, label="Поколение", placeholder="Поколение", hideLabel=true, variant="filter", withClear=true) }}
 
       <div class="catalog-filters__checks">
         {{ checkbox(name="fresh", label='Новинки за неделю <span class="checkbox__count">0</span>', class="checkbox--filter", disabled=true) }}
@@ -58,7 +58,7 @@
     </div>
 
     <div class="catalog-filters__group">
-      {{ select(name="body", label="Кузов", placeholder="Кузов", options=options.body, variant="filter") }}
+      {{ select(name="body", label="Кузов", placeholder="Кузов", options=bodyTypes, variant="filter") }}
       {{ select(name="engine", label="Двигатель", placeholder="Двигатель", options=options.engine, variant="filter") }}
       {{ select(name="gearbox", label="Коробка", placeholder="Коробка", options=options.gearbox, variant="filter") }}
       {{ select(name="drive", label="Привод", placeholder="Привод", options=options.drive, variant="filter") }}

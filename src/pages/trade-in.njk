@@ -6,7 +6,7 @@
 {% from 'components/button/button.njk' import button %}
 {% from 'components/input/input.njk' import input %}
 {% from 'components/checkbox/checkbox.njk' import checkbox %}
-{% from 'components/select/select.njk' import select %}
+{% from 'components/select/select.njk' import select, modelSelect %}
 {% from 'partials/callback/callback.njk' import callback %}
 {% from 'partials/promo-modal/promo-modal.njk' import promoModal %}
 {% from 'partials/address/address.njk' import address %}
@@ -147,14 +147,14 @@
 
   <form class="appraisal" action="#">
     <div class="appraisal__fields">
-      {{ select(name="brand", label="Марка", hideLabel=true, placeholder="Марка", options=tradeInBrands,
-      class="appraisal__select") }}
-      {{ select(name="model", label="Модель", hideLabel=true, placeholder="Модель", options=tradeInModels,
-      class="appraisal__select") }}
+      {{ select(name="brand", label="Марка", hideLabel=true, placeholder="Марка", options=brandsList,
+      class="appraisal__select", withClear=true, attrs="required") }}
+      {{ modelSelect(brands=brandsList, label="Модель", hideLabel=true, placeholder="Модель",
+      class="appraisal__select", withClear=true, attrs="required") }}
       {{ select(name="year", label="Год выпуска", hideLabel=true, placeholder="Год выпуска", options=tradeInYears,
-      class="appraisal__select") }}
+      class="appraisal__select", withClear=true, attrs="required") }}
       {{ input(name="mileage", label="Пробег, км", hideLabel=true, placeholder="Пробег", inputmode="numeric",
-      class="appraisal__mileage") }}
+      class="appraisal__mileage", required=true) }}
     </div>
 
     <div class="appraisal__details">

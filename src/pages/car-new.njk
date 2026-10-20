@@ -19,8 +19,8 @@
 
 {{ breadcrumbs(items=[
   { text: "Главная", href: "index.html" },
-  { text: "Автомобили" },
-  { text: "Новые" },
+  { text: "Автомобили", href: "cars.html" },
+  { text: "Новые", href: "cars.html?type=new" },
   { text: "Haval Dargo" }
 ], class="container") }}
 
@@ -74,7 +74,7 @@
 </section>
 
 <section class="section-margins container">
-  {{ recentlyViewed(cars=recentCars, title="Спецпредложения на Belgee") }}
+  {{ recentlyViewed(cars=recentCars, title="Спецпредложения на Belgee", actions=[{ text: "Получить предложение", variant: "outline", href: "/car-promo.html" }]) }}
 </section>
 
 <section class="section-margins">

@@ -3,7 +3,7 @@
 {% macro select(name, label, options=[], placeholder=none, variant="pill",
                 icon=none, strong=false, bright=false, roomy=false,
                 required=false, disabled=false, error=none, selected="",
-                hideLabel=false, id=none, class="", attrs="") %}
+                hideLabel=false, id=none, withClear=false, class="", attrs="") %}
 
 {%- set fieldId = id or ("select-" ~ name) -%}
 {%- set cls = "select select--" ~ variant -%}
@@ -14,22 +14,54 @@
 {%- if hideLabel %}{% set cls = cls ~ " select--hide-label" %}{% endif -%}
 {%- if class %}{% set cls = cls ~ " " ~ class %}{% endif -%}
 
-<wa-select class="{{ cls }}" id="{{ fieldId }}" name="{{ name }}" label="{{ label }}" {%- if placeholder %}
-  placeholder="{{ placeholder }}" {% endif %} {%- if required %} required{% endif %} {%- if disabled %}
-  disabled{% endif %} {{ attrs | safe }}>
+<wa-select class="{{ cls }}" id="{{ fieldId }}" name="{{ name }}" label="{{ label }}"
+  {%- if placeholder %} placeholder="{{ placeholder }}" {% endif %} {%- if required %} required{% endif %}
+  {%- if disabled %} disabled{% endif %} {%- if withClear %} with-clear{% endif %} {{ attrs | safe }}>
   {%- if icon %}
   <span class="select__start" slot="start">{{ iconSvg(icon, class="select__icon") }}</span>
   {%- endif %}
   <span class="select__expand" slot="expand-icon">{{ iconSvg('chevron', class="select__chevron") }}</span>
+  {%- if withClear %}
+  <span class="select__clear" slot="clear-icon">{{ iconSvg('close', class="select__clear-icon") }}</span>
+  {%- endif %}
   {%- if error %}
   <span class="select__error" slot="hint" role="alert">{{ error }}</span>
   {%- endif %}
   {%- for option in options %}
   {#- Списки в данных живут и как {value,label}, и как {slug,label}. -#}
   {%- set optionValue = option.value | default(option.slug) | default(option) -%}
-  <wa-option class="select__option" value="{{ optionValue }}"
-    {%- if optionValue === selected %}
-    selected{% endif %}>{{ option.label | default(option) }}</wa-option>
+  <wa-option class="select__option" value="{{ optionValue }}" {%- if option.brand %} data-brand="{{ option.brand }}"
+    {% endif %} {%- if option.model %} data-model="{{ option.model }}"
+    {% endif %} {%- if optionValue === selected %} selected{% endif %}>{{ option.label | default(option) }}</wa-option>
   {%- endfor %}
 </wa-select>
+{% endmacro %}
+
+{#- Модели зависят от марки, поколения — от модели, поэтому в разметку
+    уходят сразу все: каждая опция помечена своим родителем, а лишние
+    убирает linked-selects.js. -#}
+{% macro modelSelect(brands=[], name="model", label="", placeholder="Модель",
+                     variant="pill", hideLabel=false, withClear=false, selected="", class="", attrs="") %}
+{%- set options = [] -%}
+{%- for brand in brands -%}
+{%- for model in brand.models | default([]) -%}
+{%- set _ = options.push({ value: model.value, label: model.label, brand: brand.slug }) -%}
+{%- endfor -%}
+{%- endfor -%}
+{{ select(name=name, label=label, placeholder=placeholder, options=options, variant=variant,
+          hideLabel=hideLabel, withClear=withClear, selected=selected, class=class, attrs=attrs) }}
+{% endmacro %}
+
+{% macro generationSelect(brands=[], name="generation", label="", placeholder="Поколение",
+                          variant="pill", hideLabel=false, withClear=false, selected="", class="", attrs="") %}
+{%- set options = [] -%}
+{%- for brand in brands -%}
+{%- for model in brand.models | default([]) -%}
+{%- for generation in model.generations | default([]) -%}
+{%- set _ = options.push({ value: generation.value, label: generation.label, model: model.value }) -%}
+{%- endfor -%}
+{%- endfor -%}
+{%- endfor -%}
+{{ select(name=name, label=label, placeholder=placeholder, options=options, variant=variant,
+          hideLabel=hideLabel, withClear=withClear, selected=selected, class=class, attrs=attrs) }}
 {% endmacro %}

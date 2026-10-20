@@ -23,18 +23,24 @@
 }
 
 /* Состояния */
-.favorite--default,
-.favorite--added:hover,
-.favorite--added:focus-visible {
+.favorite--default {
   color: var(--color-primary);
   background-color: var(--color-white);
 }
 
-.favorite--added,
-.favorite:not(.favorite--added):hover,
-.favorite:not(.favorite--added):focus-visible {
+.favorite--default:hover,
+.favorite--default:focus-visible {
+  background-color: color-mix(in srgb, var(--color-surface-muted) 92%, #000);
+}
+
+.favorite--added {
   color: var(--color-white);
   background-color: var(--color-primary);
+}
+
+.favorite--added:hover,
+.favorite--added:focus-visible {
+  background-color: color-mix(in srgb, var(--color-primary) 88%, #000);
 }
 
 /* Размеры */

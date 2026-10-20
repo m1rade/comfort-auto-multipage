@@ -28,7 +28,7 @@
 {% block catalogCount %}<span class="catalog__count--accent">86</span> автомобилей{% endblock %}
 
 {% block catalogFilters %}
-{{ catalogFilters(brands=brandsList, models=tradeInModels, options=catalogOptions,
+{{ catalogFilters(brands=brandsList, bodyTypes=carTypes, options=catalogOptions,
                   found="Нашли 211 объявлений") }}
 {% endblock %}
 

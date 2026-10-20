@@ -44,8 +44,7 @@
       {%- endif %}
 
       {%- if favorite %}
-      {{ favoriteButton(id=favoriteId, added=favoriteAdded, class="car-card__favorite",
-                        attrs='aria-label="Добавить ' ~ title ~ ' в избранное"') }}
+      {{ favoriteButton(id=favoriteId, added=favoriteAdded, title=title, class="car-card__favorite") }}
       {%- endif %}
     </div>
     {%- endif %}

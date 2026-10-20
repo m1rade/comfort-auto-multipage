@@ -6,9 +6,10 @@
     на десктопе текст и форма стоят в строку. -#}
 {% macro callbackBar(title="Остались вопросы?",
                      subtitle="Оставьте номер телефона и мы все расскажем о машине подробнее",
+                     id="callback",
                      class="", attrs="") %}
 
-<form id="callback" class="callback-bar card card--black {{ class }}" action="#" {{ attrs | safe }}>
+<form id="{{ id }}" class="callback-bar card card--black {{ class }}" action="#" {{ attrs | safe }}>
   <div class="callback-bar__intro">
     <h2 class="section-title">{{ title | safe }}</h2>
     <p class="callback-bar__subtitle">{{ subtitle | safe }}</p>

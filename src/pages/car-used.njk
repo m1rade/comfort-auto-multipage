@@ -9,14 +9,15 @@
 {% from 'partials/callback-bar/callback-bar.njk' import callbackBar %}
 {% from 'partials/address/address.njk' import address %}
 {% from 'partials/recently-viewed/recently-viewed.njk' import recentlyViewed %}
+{% from 'partials/promo-modal/promo-modal.njk' import promoModal %}
 
 {% block title %}Авто с пробегом — Комфорт Авто{% endblock %}
 
 {% block content %}
 {{ breadcrumbs(items=[
   { text: "Главная", href: "index.html" },
-  { text: "Автомобили" },
-  { text: "С пробегом" },
+  { text: "Автомобили", href: "cars.html" },
+  { text: "С пробегом", href: "cars.html?type=used" },
   { text: "GAC GS8" }
 ], class="container") }}
 
@@ -41,7 +42,7 @@
 </section>
 
 <section class="section-margins container">
-  {{ callbackBar() }}
+  {{ callbackBar(id="") }}
 </section>
 
 <section class="section-margins container credit-calc-section">

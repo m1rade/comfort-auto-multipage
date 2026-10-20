@@ -12,6 +12,8 @@ import './credit-calculator.js';
 import './car-price.js';
 import './fancybox-config.js';
 import './catalog.js';
+import './linked-selects.js';
+import '../components/favorite/favorite.js';
 import '../partials/catalog-filters/catalog-filters.js';
 import '../components/pagination/pagination.js';
 

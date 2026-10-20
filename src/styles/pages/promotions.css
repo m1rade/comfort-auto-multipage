@@ -44,6 +44,7 @@
   font-size: clamp(var(--font-size-12), 0.559rem + 0.784vw, var(--font-size-24));
   /* 12 → 24 */
   line-height: var(--line-height-loose);
+  text-wrap: balance;
 }
 
 .promotion-card__btn {
@@ -78,6 +79,11 @@
       min-height: clamp(24.625rem, 34.58vw, 41.5rem);
       /* 394 → 664 */
       padding: var(--spacing-30);
+
+      & .promotion-card__content {
+        align-self: flex-start;
+        width: 50%;
+      }
     }
 
     &:not(:first-child) {
