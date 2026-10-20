@@ -8,6 +8,6 @@
 <svg class="icon{% if class %} {{ class }}{% endif %}" {% if viewBox %}viewBox="{{ viewBox }}" {% endif %}
   {% if label %}role="img" aria-label="{{ label }}" {% else %}aria-hidden="true" {% endif %} focusable="false"
   {{ attrs | safe }}>
-  <use href="/assets/icons/sprite.svg#icon-{{ name }}"></use>
+  <use href="assets/icons/sprite.svg#icon-{{ name }}"></use>
 </svg>
 {% endmacro %}

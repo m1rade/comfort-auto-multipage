@@ -225,32 +225,32 @@
     {
       "label": "Бюджетные",
       "image": "/src/assets/img/budget-car.png",
-      "href": "/cars?class=budget"
+      "href": "cars.html?class=budget"
     },
     {
       "label": "Средний класс",
       "image": "/src/assets/img/middle-class-car.png",
-      "href": "/cars?class=middle-class"
+      "href": "cars.html?class=middle-class"
     },
     {
       "label": "Премиальные",
       "image": "/src/assets/img/premium-car.png",
-      "href": "/cars?class=premium"
+      "href": "cars.html?class=premium"
     },
     {
       "label": "Спортивные",
       "image": "/src/assets/img/sport-car.png",
-      "href": "/cars?class=sport"
+      "href": "cars.html?class=sport"
     },
     {
       "label": "Внедорожники",
       "image": "/src/assets/img/suv-car.png",
-      "href": "/cars?class=suv"
+      "href": "cars.html?class=suv"
     },
     {
       "label": "Минивэны",
       "image": "/src/assets/img/minivan-car.png",
-      "href": "/cars?class=minivan"
+      "href": "cars.html?class=minivan"
     }
   ],
   "tradeInBrands": [

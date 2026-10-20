@@ -11,16 +11,16 @@
         <div class="footer__group footer__group--buy">
           <h2 class="footer__heading">Купить</h2>
           <ul class="footer__list">
-            <li><a class="footer__link" href="/cars">Новые авто</a></li>
-            <li><a class="footer__link" href="/cars-used">Авто с пробегом</a></li>
+            <li><a class="footer__link" href="cars.html">Новые авто</a></li>
+            <li><a class="footer__link" href="cars.html?type=used">Авто с пробегом</a></li>
           </ul>
         </div>
 
         <div class="footer__group footer__group--sell">
           <h2 class="footer__heading">Продать</h2>
           <ul class="footer__list">
-            <li><a class="footer__link" href="/trade-in">Выкуп</a></li>
-            <li><a class="footer__link" href="/trade-in">Обмен / Trade-in</a></li>
+            <li><a class="footer__link" href="trade-in.html">Выкуп</a></li>
+            <li><a class="footer__link" href="trade-in.html">Обмен / Trade-in</a></li>
           </ul>
         </div>
       </div>
@@ -29,7 +29,7 @@
         <h2 class="footer__heading">Бренды</h2>
         <ul class="footer__list">
           {% for brand in ["Все бренды", "Chery", "Changan", "Jetour", "EXEED", "Jac", "Geely", "TENET", "Toyota"] %}
-          <li><a class="footer__link" href="/cars?brand={{ brand }}">{{ brand }}</a></li>
+          <li><a class="footer__link" href="cars.html?brand={{ brand }}">{{ brand }}</a></li>
           {% endfor %}
         </ul>
       </div>
@@ -37,10 +37,10 @@
       <div class="footer__group footer__group--services">
         <h2 class="footer__heading">Услуги</h2>
         <ul class="footer__list">
-          <li><a class="footer__link" href="/trade-in">Подбор авто</a></li>
-          <li><a class="footer__link" href="/cars">Покупка онлайн с доставкой</a></li>
-          <li><a class="footer__link" href="/autocredit">Кредит</a></li>
-          <li><a class="footer__link" href="/trade-in">Онлайн-оценка и выкуп авто</a></li>
+          <li><a class="footer__link" href="trade-in.html">Подбор авто</a></li>
+          <li><a class="footer__link" href="cars.html">Покупка онлайн с доставкой</a></li>
+          <li><a class="footer__link" href="autocredit.html">Кредит</a></li>
+          <li><a class="footer__link" href="trade-in.html">Онлайн-оценка и выкуп авто</a></li>
         </ul>
       </div>
 
@@ -55,8 +55,8 @@
 
       <div class="footer__bottom">
         <ul class="footer__legal">
-          <li><a class="footer__link" href="/#">Политика обработки персональных данных</a></li>
-          <li><a class="footer__link" href="/#">Правила оказания услуг для юридических лиц</a></li>
+          <li><a class="footer__link" href="#">Политика обработки персональных данных</a></li>
+          <li><a class="footer__link" href="#">Правила оказания услуг для юридических лиц</a></li>
         </ul>
 
         <p class="footer__copyright">© 2026 Комфорт Авто</p>

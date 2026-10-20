@@ -1,11 +1,11 @@
 {
   "navLinks": [
-    { "href": "/cars", "text": "Автомобили" },
-    { "href": "/autocredit", "text": "Автокредит" },
-    { "href": "/trade-in", "text": "Трейд—ин" },
-    { "href": "/promotions", "text": "Акции" },
-    { "href": "/contacts", "text": "Контакты" },
-    { "href": "/favorites", "text": "Избранное" }
+    { "href": "cars.html", "text": "Автомобили" },
+    { "href": "autocredit.html", "text": "Автокредит" },
+    { "href": "trade-in.html", "text": "Трейд—ин" },
+    { "href": "promotions.html", "text": "Акции" },
+    { "href": "contacts.html", "text": "Контакты" },
+    { "href": "favorites.html", "text": "Избранное" }
   ],
 
   "searchTags": [

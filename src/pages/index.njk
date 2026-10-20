@@ -65,7 +65,7 @@
 </section>
 
 <section class="brands__section container">
-  <form action="/cars" method="get" class="brands__filters card card--filled">
+  <form action="cars.html" method="get" class="brands__filters card card--filled">
     {{ select(name="brand", placeholder="Марка", options=brandsSelector) }}
     {{ select(name="model", placeholder="Модель", options=brandsSelector) }}
     {{ button(type="submit", text="Показать 10122 авто", variant="primary", class="brands__filters__btn") }}
@@ -78,7 +78,7 @@
       <ul class="brands__list grid-cards">
         {% for brand in brandsList %}
         <li class="brand__item">
-          {{ link(href="/cars?brand=" ~ brand.slug, text=brand.label, label=brand.label) }}
+          {{ link(href="cars.html?brand=" ~ brand.slug, text=brand.label, label=brand.label) }}
         </li>
         {% endfor %}
         <li>
@@ -86,7 +86,7 @@
             <wa-button appearance="filled" slot="trigger" with-caret class="brand__dropdown__trigger">Ещё</wa-button>
 
             {% for item in moreBrands %}
-            <wa-dropdown-item href="/cars?brand={{ item.slug }}">
+            <wa-dropdown-item href="cars.html?brand={{ item.slug }}">
               {{ item.label }}
             </wa-dropdown-item>
             {% endfor %}
@@ -116,11 +116,11 @@
     <ul class="products__list grid-cards">
       {% for car in productCars %}
       <li class="product__item">
-        {{ carCard(title=car.title, href="/car-new", spacing="compact", image=car.img, imageAlt=car.title, imageWidth=car.imgWidth, imageHeight=car.imgHeight, badge=car.badge, favorite=true, year=car.year, specs=car.specs, price=car.price, oldPrice=car.oldPrice, monthly=car.monthly, actions=car.actions) }}
+        {{ carCard(title=car.title, href="car-new.html", spacing="compact", image=car.img, imageAlt=car.title, imageWidth=car.imgWidth, imageHeight=car.imgHeight, badge=car.badge, favorite=true, year=car.year, specs=car.specs, price=car.price, oldPrice=car.oldPrice, monthly=car.monthly, actions=car.actions) }}
       </li>
       {% endfor %}
     </ul>
-    {{ link(href="/cars", text="Смотреть весь каталог", variant="more", class="products__link", label="Смотреть весь каталог", underline=false) }}
+    {{ link(href="cars.html", text="Смотреть весь каталог", variant="more", class="products__link", label="Смотреть весь каталог", underline=false) }}
   </div>
 </section>
 
@@ -153,12 +153,12 @@
           loading="lazy" />
       </div>
 
-      {{ button(text="Подробнее", href="/autocredit", variant="outline", bold=false, full=true, icon="chevron", class="offer-card__button guarantee__button") }}
+      {{ button(text="Подробнее", href="autocredit.html", variant="outline", bold=false, full=true, icon="chevron", class="offer-card__button guarantee__button") }}
     </div>
 
     <div class="checked-auto__card special-offer__card offer-card offer-card--light">
       <h3 class="offer-card__title">Проверенные автомобили</h3>
-      {{ button(text="Подробнее", href="/autocredit", variant="outline", bold=false, icon="chevron", class="offer-card__button") }}
+      {{ button(text="Подробнее", href="autocredit.html", variant="outline", bold=false, icon="chevron", class="offer-card__button") }}
       <p class="offer-card__text">Каждый автомобиль проходит диагностику по 250 параметрам</p>
     </div>
   </div>

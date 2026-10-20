@@ -38,7 +38,7 @@
         <a class="header__phone link" href="{{ contacts.phoneHref }}">{{ contacts.phone }}</a>
       </div>
 
-      <a class="header__brand" href="/">
+      <a class="header__brand" href="index.html">
         {{ logo(variant="light", size="sm") }}
       </a>
       <div class="header__right">
@@ -48,10 +48,10 @@
           <a class="header__phone header__phone--icon header__link link" href="#callback">
             {{ icon(class="header__icon", name="phone", label="Телефон " ~ contacts.phone) }}
           </a>
-          <a class="header__link link" href="/favorites">
+          <a class="header__link link" href="favorites.html">
             {{ icon(class="header__icon", name="heart", viewBox="0 0 35 32", label="Избранное") }}
           </a>
-          <a class="header__cart header__link link" href="/car-promo">
+          <a class="header__cart header__link link" href="car-promo.html">
             {{ icon(class="header__icon", name="cart", viewBox="0 0 27 33", label="Корзина") }}
           </a>
           {#- Мобильная замена крестику из header__search--btn: сама кнопка под
