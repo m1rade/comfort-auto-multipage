@@ -14,6 +14,7 @@
 
 .car-gallery__item {
   min-height: 0;
+  cursor: pointer;
 }
 
 .car-gallery__item:nth-child(1) {
