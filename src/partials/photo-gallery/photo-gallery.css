@@ -49,11 +49,6 @@
   display: none;
 }
 
-.photo-gallery__link {
-  display: block;
-  height: 100%;
-}
-
 .photo-gallery__image {
   border-radius: var(--radius-10);
 }

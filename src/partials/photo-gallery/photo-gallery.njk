@@ -21,10 +21,8 @@
   <ul class="photo-gallery__grid">
     {%- for photo in photos %}
     <li class="photo-gallery__item">
-      <a class="photo-gallery__link" href="{{ photo.src }}" data-fancybox="photo-gallery"
-         data-caption="{{ photo.alt }}">
-        <img class="image photo-gallery__image" src="{{ photo.src }}" alt="{{ photo.alt }}" loading="lazy" />
-      </a>
+      <img data-fancybox="photo-gallery" class="image photo-gallery__image" src="{{ photo.src }}" alt="{{ photo.alt }}"
+        loading="lazy" />
     </li>
     {%- endfor %}
   </ul>

@@ -34,11 +34,6 @@
   display: none;
 }
 
-.car-gallery__link {
-  display: block;
-  height: 100%;
-}
-
 /* Размеры и кадрирование берёт утилита .image из globals.css. */
 .car-gallery__image {
   border-radius: var(--radius-10);

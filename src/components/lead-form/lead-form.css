@@ -71,12 +71,6 @@
   width: 20%;
 }
 
-.lead-form__top,
-.lead-form__agreement .checkbox__label {
-  color: var(--color-white);
-  mix-blend-mode: difference;
-}
-
 @media (--lg) {
   .lead-form {
     border-radius: var(--radius-30);
