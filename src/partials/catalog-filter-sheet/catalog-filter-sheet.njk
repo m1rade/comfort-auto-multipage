@@ -1,0 +1,22 @@
+{% from 'partials/catalog-drawer/catalog-drawer.njk' import catalogDrawer %}
+{% from 'components/input/input.njk' import inputRange %}
+{% from 'components/button/button.njk' import button %}
+
+{#- Ящик одиночного фильтра: пара «От — До» и кнопка применения.
+    Поля привязаны к форме фильтров через form=, потому что ящик лежит
+    вне неё -#}
+{% macro catalogFilterSheet(filter, form="catalog-filters") %}
+{% call catalogDrawer(id="catalog-filter-" ~ filter.name, title=filter.label) %}
+<div class="filter-sheet">
+  {{ inputRange(name=filter.name,
+                placeholderFrom=filter.placeholderFrom | default("От"),
+                placeholderTo=filter.placeholderTo | default("До"),
+                id="sheet-" ~ filter.name, class="filter-sheet__range", attrs='form="' ~ form ~ '"') }}
+  {{ button(text="Применить", type="submit", full=true, attrs='form="' ~ form ~ '"') }}
+</div>
+{% endcall %}
+{% endmacro %}
+
+{% macro catalogFilterSheets(filters=[], form="catalog-filters") %}
+{%- for filter in filters %}{{ catalogFilterSheet(filter, form) }}{% endfor -%}
+{% endmacro %}

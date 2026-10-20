@@ -1,0 +1,74 @@
+{% from 'components/switcher/switcher.njk' import switcher %}
+{% from 'components/select/select.njk' import select %}
+{% from 'components/checkbox/checkbox.njk' import checkbox %}
+{% from 'components/input/input.njk' import inputRange %}
+{% from 'components/range/range.njk' import range %}
+{% from 'components/button/button.njk' import button %}
+
+{#- Фильтры листинга. Мобилка — ящик «Все фильтры» десктоп —
+    колонка из двух карточек и панели действий.
+    Разметка одна: карточки до --xl прозрачны -#}
+{% macro catalogFilters(brands=[], models=[], generations=[], options={}, found=none) %}
+<div class="catalog-filters">
+  <div class="catalog-filters__card">
+    {{ switcher(name="type", label="Тип автомобиля", value="all", class="catalog-filters__type", options=[
+      { value: "all", label: "Все" },
+      { value: "new", label: "Новые" },
+      { value: "used", label: "С пробегом" }
+    ]) }}
+
+    <fieldset class="catalog-filters__group">
+      <legend class="catalog-filters__title">Автомобиль</legend>
+      {{ select(name="brand", label="Марка", placeholder="Марка", hideLabel=true, options=brands, variant="filter") }}
+      {{ select(name="model", label="Модель", placeholder="Модель", hideLabel=true, options=models, variant="filter") }}
+      {{ select(name="generation", label="Поколение", placeholder="Поколение", hideLabel=true, options=generations, variant="filter", disabled=true) }}
+
+      <div class="catalog-filters__checks">
+        {{ checkbox(name="fresh", label='Новинки за неделю <span class="checkbox__count">0</span>', class="checkbox--filter", disabled=true) }}
+        {{ checkbox(name="discount", label='Со скидками <span class="checkbox__count">190</span>', class="checkbox--filter") }}
+      </div>
+    </fieldset>
+  </div>
+
+
+  <div class="catalog-filters__card">
+    {{ switcher(name="payment", label="Способ покупки", value="cash", class="catalog-filters__payment", options=[
+      { value: "cash", label: "Цена" },
+      { value: "credit", label: "В кредит" }
+    ]) }}
+
+    <div class="catalog-filters__group" data-payment="cash">
+      {{ inputRange(name="price", label="Цена, ₽",
+                    placeholderFrom="От", placeholderTo="До") }}
+    </div>
+
+    <div class="catalog-filters__group" data-payment="credit">
+      {{ range(name="monthly-payment", label="Ежемесячный платеж", min=10000, max=150000, step=500,
+               value=10000, valueText="10 000", unit="RUB", withInput=true, inputVariant="field", suffix="RUB") }}
+      {{ range(name="down-payment", label="Первоначальный взнос", min=0, max=3000000, step=1000,
+               value=0, valueText="0", unit="RUB", withInput=true, inputVariant="field", suffix="RUB") }}
+      {{ range(name="loan-term", label="Срок кредита", min=6, max=84, step=1,
+               value=6, valueText="6 месяцев", unit="term", inputmode="text",
+               withInput=true, inputVariant="field") }}
+    </div>
+
+    <div class="catalog-filters__group catalog-filters__group--specs">
+      {{ inputRange(name="year", label="Год выпуска") }}
+      {{ inputRange(name="mileage", label="Пробег, км") }}
+    </div>
+
+    <div class="catalog-filters__group">
+      {{ select(name="body", label="Кузов", placeholder="Кузов", options=options.body, variant="filter") }}
+      {{ select(name="engine", label="Двигатель", placeholder="Двигатель", options=options.engine, variant="filter") }}
+      {{ select(name="gearbox", label="Коробка", placeholder="Коробка", options=options.gearbox, variant="filter") }}
+      {{ select(name="drive", label="Привод", placeholder="Привод", options=options.drive, variant="filter") }}
+    </div>
+  </div>
+
+  <footer class="catalog-filters__actions">
+    {%- if found %}<p class="catalog-filters__found">{{ found }}</p>{% endif %}
+    {{ button(text="Сбросить все", type="reset", variant="outline", bold=true, class="catalog-filters__button--reset") }}
+    {{ button(text="Показать", type="submit") }}
+  </footer>
+</div>
+{% endmacro %}

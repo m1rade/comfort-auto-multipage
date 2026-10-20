@@ -646,5 +646,111 @@
       "value": "2000",
       "label": "2000"
     }
-  ]
+  ],
+  "quickFilters": [
+    {
+      "name": "price",
+      "label": "Цена",
+      "placeholderFrom": "1 400 000 ₽",
+      "placeholderTo": "5 000 000 ₽"
+    },
+    {
+      "name": "year",
+      "label": "Год выпуска",
+      "placeholderFrom": "От",
+      "placeholderTo": "До"
+    },
+    {
+      "name": "mileage",
+      "label": "Пробег",
+      "placeholderFrom": "От",
+      "placeholderTo": "До"
+    }
+  ],
+  "catalogOptions": {
+    "body": [
+      {
+        "value": "sedan",
+        "label": "Седан"
+      },
+      {
+        "value": "hatchback",
+        "label": "Хэтчбек"
+      },
+      {
+        "value": "wagon",
+        "label": "Универсал"
+      },
+      {
+        "value": "crossover",
+        "label": "Кроссовер"
+      },
+      {
+        "value": "suv",
+        "label": "Внедорожник"
+      },
+      {
+        "value": "minivan",
+        "label": "Минивэн"
+      },
+      {
+        "value": "coupe",
+        "label": "Купе"
+      },
+      {
+        "value": "pickup",
+        "label": "Пикап"
+      }
+    ],
+    "engine": [
+      {
+        "value": "petrol",
+        "label": "Бензин"
+      },
+      {
+        "value": "diesel",
+        "label": "Дизель"
+      },
+      {
+        "value": "hybrid",
+        "label": "Гибрид"
+      },
+      {
+        "value": "electro",
+        "label": "Электро"
+      }
+    ],
+    "gearbox": [
+      {
+        "value": "automatic",
+        "label": "Автомат"
+      },
+      {
+        "value": "manual",
+        "label": "Механика"
+      },
+      {
+        "value": "robot",
+        "label": "Робот"
+      },
+      {
+        "value": "variator",
+        "label": "Вариатор"
+      }
+    ],
+    "drive": [
+      {
+        "value": "front",
+        "label": "Передний"
+      },
+      {
+        "value": "rear",
+        "label": "Задний"
+      },
+      {
+        "value": "full",
+        "label": "Полный"
+      }
+    ]
+  }
 }

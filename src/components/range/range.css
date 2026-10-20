@@ -91,6 +91,26 @@
   white-space: nowrap;
 }
 
+/* --- Редактируемое поле ------------------------------------------------ */
+.range__field--input {
+  gap: 0;
+}
+
+.range__field--input {
+  --input-font-size: clamp(var(--font-size-14), 1.9vw, var(--font-size-20));
+  --input-font-size-label: clamp(var(--font-size-14), 1.9vw, var(--font-size-20));
+}
+
+.range__field--input .input__control,
+.range__field--input .input__box {
+  border-radius: var(--radius-16);
+}
+
+.range__field--input .input__control {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-subtle);
+}
+
 /* --- Закрашенный ползунок ---------------------------------------------- */
 .range--filled {
   --range-track-size: 2.8px;
@@ -121,7 +141,7 @@
 }
 
 @media (--lg) {
-  .range:is(.range--with-input) {
+  .range--with-input.range--static {
     & {
       gap: 0;
       align-items: center;
@@ -152,7 +172,7 @@
     letter-spacing: 0.205px;
   }
 
-  .range--with-input .range__slider {
+  .range--with-input.range--static .range__slider {
     width: 95%;
   }
 

@@ -1,0 +1,105 @@
+.catalog-filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-20);
+}
+
+.catalog-filters__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-10);
+}
+
+.catalog-filters__title {
+  font-size: clamp(var(--font-size-14), 0.716rem + 0.654vw, var(--font-size-24));
+  /* 14 → 24 */
+  font-weight: var(--font-weight-bold);
+  margin-block-end: clamp(var(--spacing-10), 0.84vw, var(--spacing-24));
+}
+
+.catalog-filters__checks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-5);
+}
+
+/* Панель действий держится у нижнего края ящика при прокрутке списка. */
+.catalog-filters__actions {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-10);
+  padding: var(--spacing-10) var(--spacing-15);
+  border-radius: var(--radius-10);
+  background-color: var(--color-surface);
+  box-shadow: 0 -5px 4.1px rgba(218, 221, 226, 0.2);
+
+  & .button {
+    font-size: clamp(var(--font-size-12), 0.623rem + 0.523vw, var(--font-size-20));
+  }
+}
+
+.catalog-filters__button--reset {
+  color: var(--color-primary);
+}
+
+.catalog-filters__found {
+  font-size: clamp(var(--font-size-12), 0.428rem + 0.654vw, var(--font-size-18));
+  /* 12 → 18 */
+  grid-column: 1 / -1;
+  color: var(--color-text-muted);
+  text-align: center;
+  font-weight: var(--font-weight-bold);
+}
+
+
+/* Карточка существует только в колонке десктопа: на мобилке группы идут
+   подряд внутри ящика. */
+.catalog-filters__card {
+  display: contents;
+}
+
+@media (--xl) {
+  .catalog-filters {
+    height: 100%;
+  }
+
+  .catalog-filters__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-30);
+    padding: var(--spacing-24);
+    border-radius: var(--radius-30);
+    background-color: var(--color-surface-muted);
+  }
+
+  .catalog-filters__type .switcher__list {
+    --switcher-item: unset;
+    justify-content: space-between;
+    padding: var(--spacing-10) var(--spacing-5);
+  }
+
+  .catalog-filters__actions {
+    padding: var(--spacing-20) var(--spacing-10);
+    border-radius: var(--radius-30);
+    background-color: var(--color-surface-muted);
+    box-shadow: none;
+
+    & .button {
+      max-height: 50px;
+    }
+  }
+
+  .catalog-filters__found {
+    margin-block-end: var(--spacing-10);
+  }
+}
+
+/* Свитчер способа покупки показывает одну из двух групп: цену или кредит. */
+.catalog-filters:has(.switcher__control[name='payment'][value='cash']:checked) [data-payment='credit'],
+.catalog-filters:has(.switcher__control[name='payment'][value='credit']:checked) [data-payment='cash'] {
+  display: none;
+}

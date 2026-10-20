@@ -30,7 +30,7 @@
   --wa-form-control-border-radius: var(--radius-10);
   --wa-form-control-border-color: transparent;
   --wa-form-control-background-color: var(--color-white);
-  --wa-form-control-value-color: var(--color-text-muted);
+  --wa-form-control-value-color: var(--color-text-dark);
   --wa-form-control-value-font-weight: var(--font-weight-light);
   --wa-form-control-value-line-height: var(--line-height-tight);
   --wa-form-control-placeholder-color: var(--color-text-muted);
@@ -55,12 +55,16 @@
   min-height: var(--wa-form-control-height);
 }
 
-.select::part(form-control-label)[aria-hidden=true] {
-  margin-block-end: var(--spacing-5);
-  font-size: var(--select-font-size);
+.select::part(form-control-label) {
+  font-size: clamp(var(--font-size-14), 1.9vw, var(--font-size-18));
+  /* 14 → 18 */
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
   color: var(--color-text-dark);
+}
+
+.select::part(form-control-label)[aria-hidden=true] {
+  margin-block-end: var(--spacing-5);
 }
 
 .select--hide-label::part(form-control-label) {
@@ -167,6 +171,36 @@
   --wa-form-control-background-color: var(--color-surface-subtle);
   --wa-form-control-value-color: var(--color-text-subtle);
   --wa-form-control-value-font-weight: var(--font-weight-bold);
+  --wa-form-control-placeholder-color: var(--color-text-subtle);
+}
+
+/* Фильтры листинга: на мобилке поле в рамке и приглушённым текстом,
+   в колонке десктопа — белая плашка без рамки. Макет 283:12554, 51:14633 */
+.select--filter {
+  --wa-form-control-border-color: var(--color-surface-chip);
+  --wa-form-control-background-color: var(--color-white);
+  --wa-form-control-value-color: var(--color-text-subtle);
+  --wa-form-control-value-font-weight: var(--font-weight-bold);
+  --wa-form-control-placeholder-color: var(--color-text-subtle);
+}
+
+@media (--xl) {
+  .select--filter {
+    --wa-form-control-border-color: transparent;
+    --wa-form-control-value-color: var(--color-text-dark);
+    --wa-form-control-placeholder-color: var(--color-text-dark);
+  }
+
+  .select--filter::part(combobox) {
+    padding-block: var(--spacing-20);
+  }
+}
+
+/* Выключенное поле: серая заливка и приглушённый текст */
+.select[disabled] {
+  --wa-form-control-background-color: var(--color-surface-subtle);
+  --wa-form-control-border-color: var(--color-border-muted);
+  --wa-form-control-value-color: var(--color-text-subtle);
   --wa-form-control-placeholder-color: var(--color-text-subtle);
 }
 

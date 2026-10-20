@@ -1,23 +1,34 @@
+{% from 'components/input/input.njk' import input as textInput %}
+
 {#- valueText — то же значение, но уже отформатированное: до загрузки
-    скрипта в поле не должно мелькать сырое число. -#}
+    скрипта в поле не должно мелькать сырое число.
+    inputVariant: "static" — значение только показывается, "field" —
+    редактируемое поле, связанное со слайдером в обе стороны. -#}
 {% macro range(name, label, min=0, max=100, step=1, value=0, valueText=none,
                 refMin="", refMax="", variant="plain",
-                withInput=false, unit=none, hint=none, disabled=false,
+                withInput=false, inputVariant="static", suffix=none,
+                unit=none, inputmode="numeric", hint=none, disabled=false,
                 id=none, class="", attrs="") %}
 
 {%- set fieldId = id or ("range-" ~ name) -%}
 {%- set cls = "range range--" ~ variant -%}
-{%- if withInput %}{% set cls = cls ~ " range--with-input" %}{% endif -%}
+{%- if withInput %}{% set cls = cls ~ " range--with-input range--" ~ inputVariant %}{% endif -%}
 {%- if class %}{% set cls = cls ~ " " ~ class %}{% endif -%}
 
 <div class="{{ cls }}"{% if unit %} data-unit="{{ unit }}"{% endif %}>
   {%- if withInput %}
+    {%- if inputVariant == "field" %}
+  {{ textInput(name=name ~ "-value", label=label, value=valueText if valueText else value,
+               suffix=suffix, variant="bordered", inputmode=inputmode,
+               id=fieldId ~ "-input", class="range__field range__field--input") }}
+    {%- else %}
   <div class="range__field">
     <label class="range__label input__label" for="{{ fieldId }}">{{ label }}</label>
     <div class="range__container">
       <span class="range__input">{{ valueText if valueText else value }}</span>
     </div>
   </div>
+    {%- endif %}
   {%- endif %}
 
   <wa-slider class="range__slider" id="{{ fieldId }}" name="{{ name }}" label="{{ label }}" min="{{ min }}"

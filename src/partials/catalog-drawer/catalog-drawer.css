@@ -3,7 +3,7 @@
 /* Тема Web Awesome не подключена: --wa-* из shadow DOM объявляем сами,
    иначе объявление невалидно и свойство откатывается к начальному. */
 .catalog-drawer {
-  --wa-color-surface-raised: var(--color-surface);
+  --wa-color-surface-raised: var(--color-surface-muted);
   --wa-shadow-l: var(--shadow-form);
   --wa-transition-normal: 0.25s;
   --spacing: 0;
@@ -13,13 +13,17 @@
   --size: 100%;
 }
 
+.catalog-drawer.catalog-drawer--full {
+  --wa-color-surface-raised: var(--color-surface);
+}
+
 .catalog-drawer--sheet {
-  --size: min(85svh, 37.5rem);
+  --size: min(30svh, 40rem);
 }
 
 .catalog-drawer--sheet::part(dialog) {
-  border-start-start-radius: var(--radius-30);
-  border-start-end-radius: var(--radius-30);
+  border-start-start-radius: var(--radius-20);
+  border-start-end-radius: var(--radius-20);
 }
 
 .catalog-drawer__head {
@@ -28,19 +32,37 @@
   justify-content: space-between;
   gap: var(--spacing-20);
   padding: var(--spacing-20);
+
+  position: relative;
 }
 
 .catalog-drawer__title {
-  font-size: var(--font-size-20);
+  flex: 1;
+  font-size: clamp(var(--font-size-16), 0.873rem + 0.523vw, var(--font-size-24));
   font-weight: var(--font-weight-bold);
+  text-align: center;
 }
 
 .catalog-drawer__close {
   display: inline-flex;
-  padding: var(--spacing-5);
   cursor: pointer;
+  --icon-size: 14px;
+  position: absolute;
+  right: 1.25em;
 }
 
 .catalog-drawer__body {
-  padding: var(--spacing-20);
+  padding: 0 var(--spacing-20) var(--spacing-20);
+}
+
+@media (--lg) {
+  .catalog-drawer--full {
+    --size: 70vw;
+  }
+}
+
+@media (--xl) {
+  .catalog-drawer {
+    display: none;
+  }
 }

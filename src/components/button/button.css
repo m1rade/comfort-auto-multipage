@@ -63,7 +63,6 @@
 .button--outline {
   border-color: var(--color-primary);
   color: var(--color-text-dark);
-  font-weight: var(--font-weight-light);
 }
 
 .button--light-font {

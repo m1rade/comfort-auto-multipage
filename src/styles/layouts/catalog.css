@@ -8,8 +8,6 @@
     "results";
   /* 20 → 40 */
   column-gap: var(--grid-gap);
-  margin-block: clamp(1.25rem, 3.13vw, 3.75rem);
-  /* 20 → 60 */
 }
 
 .catalog__head {
@@ -30,7 +28,8 @@
 .catalog__meta {
   display: flex;
   align-items: center;
-  gap: var(--spacing-30);
+  justify-content: space-between;
+  flex: 1;
 }
 
 .catalog__count {
@@ -86,16 +85,28 @@
     margin-bottom: var(--spacing-30);
   }
 
+  .catalog__meta {
+    gap: var(--spacing-30);
+  }
+
   .catalog__count {
-    font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-regular);
   }
 
   .catalog__count--accent {
     color: #292D34;
+    font-weight: var(--font-weight-bold);
   }
 
+  /* Колонка тянется на всю высоту ряда: иначе липкая панель действий
+     отрывается там, где кончаются фильтры, а не сетка карточек. */
   .catalog__sidebar {
     display: block;
+    align-self: stretch;
+  }
+
+  .catalog__filters {
+    height: 100%;
   }
 
   .catalog-toolbar {

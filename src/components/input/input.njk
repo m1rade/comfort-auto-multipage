@@ -50,9 +50,10 @@
 {% endmacro %}
 
 {% macro inputRange(name, label, placeholderFrom="От", placeholderTo="До",
-                    variant="range", inputmode="numeric", class="") %}
-  {%- set fromId = "field-" ~ name ~ "-from" -%}
-  {%- set toId = "field-" ~ name ~ "-to" -%}
+                    variant="range", inputmode="numeric", id=none, class="", attrs="") %}
+  {%- set base = id or ("field-" ~ name) -%}
+  {%- set fromId = base ~ "-from" -%}
+  {%- set toId = base ~ "-to" -%}
 
   {#- Группа из двух полей: подпись группы несёт fieldset/legend, у каждой
       половины своя скрытая подпись — «От»/«До» в плейсхолдере недоступны. -#}
@@ -61,10 +62,10 @@
     <div class="input__box">
       <label class="visually-hidden" for="{{ fromId }}">{{ label }}, от</label>
       <input class="input__control" id="{{ fromId }}" name="{{ name }}-from"
-             type="text" inputmode="{{ inputmode }}" placeholder="{{ placeholderFrom }}" />
+             type="text" inputmode="{{ inputmode }}" placeholder="{{ placeholderFrom }}" {{ attrs | safe }} />
       <label class="visually-hidden" for="{{ toId }}">{{ label }}, до</label>
       <input class="input__control" id="{{ toId }}" name="{{ name }}-to"
-             type="text" inputmode="{{ inputmode }}" placeholder="{{ placeholderTo }}" />
+             type="text" inputmode="{{ inputmode }}" placeholder="{{ placeholderTo }}" {{ attrs | safe }} />
     </div>
   </fieldset>
 {% endmacro %}

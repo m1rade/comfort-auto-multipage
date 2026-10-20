@@ -30,6 +30,21 @@ units.term = value => {
   return parts.join(' ');
 };
 
+// Обратное преобразование: текст поля → число для слайдера. По умолчанию
+// берутся только цифры — разделители тысяч вернутся в поле после
+// форматирования.
+const digits = text => Number(text.replace(/\D/g, ''));
+
+export const parsers = {
+  term: text => {
+    const years = text.match(/(\d+)\s*(?:г|л)/i);
+    const months = text.match(/(\d+)\s*м/i);
+    // Голое число без слов — это месяцы, как и значение слайдера.
+    if (!years && !months) return digits(text);
+    return (years ? Number(years[1]) * 12 : 0) + (months ? Number(months[1]) : 0);
+  },
+};
+
 function connect(root) {
   const slider = root.querySelector('.range__slider');
   const field = root.querySelector('.range__input');
@@ -44,6 +59,50 @@ function connect(root) {
   push();
 }
 
+// Поле редактируемое: слайдер и input тянут значение друг у друга.
+function connectField(root) {
+  const slider = root.querySelector('.range__slider');
+  const field = root.querySelector('.range__field--input .input__control');
+  if (!slider || !field) return;
+
+  const format = units[root.dataset.unit] || decimal.format;
+  const parse = parsers[root.dataset.unit] || digits;
+
+  const min = Number(slider.min);
+  const max = Number(slider.max);
+  const step = Number(slider.step) || 1;
+
+  const show = value => {
+    field.value = format(value);
+  };
+
+  const read = () => parse(field.value);
+
+  const clamp = value => {
+    const stepped = Math.round((value - min) / step) * step + min;
+    return Math.min(Math.max(stepped, min), max);
+  };
+
+  slider.addEventListener('input', () => show(Number(slider.value)));
+
+  // Пока печатают, значение не подрезаем и не переформатируем — иначе
+  // прыгает каретка. Слайдер при этом уже идёт за введённым числом.
+  field.addEventListener('input', () => {
+    if (field.value.trim()) slider.value = clamp(read());
+  });
+
+  field.addEventListener('blur', () => {
+    const value = clamp(read());
+    slider.value = value;
+    show(value);
+  });
+
+  show(Number(slider.value));
+}
+
 customElements.whenDefined('wa-slider').then(() => {
-  document.querySelectorAll('.range--with-input').forEach(connect);
+  document.querySelectorAll('.range--with-input').forEach(root => {
+    if (root.querySelector('.range__field--input')) connectField(root);
+    else connect(root);
+  });
 });

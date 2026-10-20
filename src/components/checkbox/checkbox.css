@@ -60,22 +60,54 @@
   font-size: var(--font-size-8);
 }
 
+/* Фильтры листинга */
+.checkbox--filter {
+  --checkbox-font-size: clamp(var(--font-size-12), 0.654rem + 0.392vw, var(--font-size-18));
+  /* 12 → 18 */
+  --checkbox-size: clamp(1.25rem, 1.458vw, 1.75rem);
+  /* 20 → 28 */
+}
+
 .checkbox--filter .checkbox__shell {
-  gap: var(--spacing-16);
+  gap: clamp(0.5rem, 0.833vw, var(--spacing-16));
+  /* 8 → 16 */
 }
 
 .checkbox--filter .checkbox__box {
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius-10);
+  border-radius: clamp(0.375rem, 0.521vw, var(--radius-10));
+  /* 6 → 10 */
 }
 
 .checkbox--filter .checkbox__icon {
-  --icon-size: 20px;
+  --icon-size: clamp(0.875rem, 1.042vw, 1.25rem);
+  /* 14 → 20 */
 }
 
 .checkbox--filter .checkbox__label {
-  font-size: var(--font-size-18);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-subtle);
+}
+
+/* Количество рядом с подписью: в макете всегда приглушённое. */
+.checkbox__count {
+  margin-inline-start: var(--spacing-10);
+  color: var(--color-text-subtle);
+}
+
+/* Выключенный фильтр теряет только текст: рамка остаётся красной. */
+.checkbox--filter .checkbox__control:disabled + .checkbox__box {
+  border-color: var(--color-primary);
+}
+
+.checkbox--filter .checkbox__control:disabled ~ .checkbox__label,
+.checkbox--filter .checkbox__control:disabled ~ .checkbox__label .checkbox__count {
+  color: var(--color-border-muted);
+}
+
+@media (--xl) {
+  .checkbox--filter .checkbox__label {
+    color: var(--color-text-dark);
+  }
 }
 
 .checkbox__control:checked + .checkbox__box,

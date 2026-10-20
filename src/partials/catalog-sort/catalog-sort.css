@@ -7,6 +7,7 @@
   --wa-form-control-height: 1.5625rem;
   /* 25 */
   --wa-form-control-padding-inline: var(--spacing-5);
+  --wa-form-control-border-radius: var(--radius-10);
 
   flex-shrink: 0;
 
@@ -64,6 +65,7 @@
 
 @media (--xl) {
   .catalog-sort {
+    --wa-form-control-border-color: var(--color-black);
     --wa-form-control-height: var(--form-field-min-height);
     --wa-form-control-padding-inline: var(--spacing-20);
   }

@@ -48,3 +48,5 @@
 @import "../partials/catalog-toolbar/catalog-toolbar.css";
 @import "../partials/catalog-drawer/catalog-drawer.css";
 @import "../partials/catalog-sort/catalog-sort.css";
+@import "../partials/catalog-filters/catalog-filters.css";
+@import "../partials/catalog-filter-sheet/catalog-filter-sheet.css";
