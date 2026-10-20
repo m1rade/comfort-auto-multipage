@@ -63,7 +63,7 @@
   color: var(--color-text-dark);
 }
 
-.select::part(form-control-label)[aria-hidden=true] {
+.select:not([label=''])::part(form-control-label) {
   margin-block-end: var(--spacing-5);
 }
 
@@ -237,7 +237,7 @@
     --wa-form-control-border-radius: var(--radius-20);
   }
 
-  .select::part(form-control-label)[aria-hidden=true] {
+  .select:not([label=''])::part(form-control-label) {
     margin-block-end: var(--spacing-10);
   }
 
