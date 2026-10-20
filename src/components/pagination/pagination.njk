@@ -1,0 +1,25 @@
+{% from 'components/icon/icon.njk' import icon %}
+
+{#- Пагинация листинга. «Показать ещё» есть всегда, номера страниц со
+    стрелкой появляются только с --xl: на мобилке по макету их нет-#}
+{% macro pagination(total=0, pageSize=12, page=1, moreText="Показать ещё",
+                    label="Страницы каталога", id=none, class="", attrs="") %}
+<div class="pagination{% if class %} {{ class }}{% endif %}" {% if id %}id="{{ id }}"{% endif %} {{ attrs | safe }}>
+  <button type="button" class="button pagination__more" data-pagination-more>{{ moreText }}</button>
+
+  <div class="pagination__pages">
+    <button type="button" class="pagination__arrow pagination__arrow--prev" data-pagination-prev
+      aria-label="Предыдущая страница" hidden>
+      {{ icon('chevron', class='pagination__arrow-icon') }}
+    </button>
+
+    <wa-pagination class="pagination__list" total="{{ total }}" page-size="{{ pageSize }}" page="{{ page }}"
+      appearance="plain" without-nav hide-single-page label="{{ label }}"></wa-pagination>
+
+    <button type="button" class="pagination__arrow pagination__arrow--next" data-pagination-next
+      aria-label="Следующая страница">
+      {{ icon('chevron', class='pagination__arrow-icon') }}
+    </button>
+  </div>
+</div>
+{% endmacro %}

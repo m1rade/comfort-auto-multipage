@@ -47,6 +47,8 @@ if (catalog) {
       if (sort.value === initial) params.delete('sort');
       else params.set('sort', sort.value);
 
+      params.delete('page');
+
       const search = params.toString();
       location.assign(search ? `${location.pathname}?${search}` : location.pathname);
     });

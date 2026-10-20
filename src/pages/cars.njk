@@ -4,6 +4,7 @@
 
 {% from 'components/breadcrumbs/breadcrumbs.njk' import breadcrumbs %}
 {% from 'components/car-card/car-card.njk' import carCard %}
+{% from 'components/pagination/pagination.njk' import pagination %}
 {% from 'partials/callback/callback.njk' import callback %}
 {% from 'partials/catalog-filters/catalog-filters.njk' import catalogFilters %}
 {% from "partials/recently-viewed/recently-viewed.njk" import recentlyViewed %}
@@ -41,6 +42,10 @@
            tags=car.tags, variant=car.variant, favorite=true, favoriteAdded=car.favoriteAdded,
            attrs='data-car-type="' ~ car.type ~ '" data-car-brand="' ~ car.brand ~ '"') }}
 {% endfor %}
+{% endblock %}
+
+{% block catalogPagination %}
+{{ pagination(total=120, pageSize=12, page=1) }}
 {% endblock %}
 
 {% block afterCatalog %}

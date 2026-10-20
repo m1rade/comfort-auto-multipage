@@ -65,7 +65,6 @@
 
 .catalog__pagination {
   display: grid;
-  justify-items: center;
   row-gap: var(--spacing-20);
 }
 

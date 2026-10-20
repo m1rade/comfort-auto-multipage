@@ -1,0 +1,104 @@
+.pagination {
+  display: grid;
+  row-gap: var(--spacing-30);
+}
+
+.pagination__more {
+  padding: clamp(var(--spacing-10), 1.04vw, var(--spacing-20));
+  border: none;
+  border-radius: var(--radius-8);
+  background-color: var(--color-surface-muted);
+  font-size: clamp(var(--font-size-14), 0.716rem + 0.654vw, var(--font-size-24));
+  /* 14 → 24 */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  cursor: pointer;
+}
+
+.pagination__pages {
+  display: none;
+}
+
+.pagination__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 33px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-16);
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
+  cursor: pointer;
+}
+
+.pagination__arrow-icon {
+  --icon-size: 22px;
+}
+
+.pagination__arrow--next .pagination__arrow-icon {
+  transform: rotate(-90deg);
+}
+
+.pagination__arrow--prev .pagination__arrow-icon {
+  transform: rotate(90deg);
+}
+
+/* Номера живут в shadow DOM <wa-pagination>, снаружи до них достают только
+   ::part() и --wa-*. Темы Web Awesome в проекте нет, поэтому переменные,
+   на которые ссылается shadow DOM, объявляем здесь. */
+.pagination__list {
+  --wa-color-text-normal: var(--color-surface-chip);
+  --wa-color-text-quiet: var(--color-surface-chip);
+  --wa-color-brand-on-loud: var(--color-text-dark);
+  --wa-form-control-activated-color: transparent;
+  --wa-color-neutral-border-quiet: transparent;
+  --wa-font-weight-bold: var(--font-weight-bold);
+  --wa-border-width-s: 0;
+  --wa-border-radius-m: 0;
+  --wa-transition-fast: 0.2s;
+  --wa-focus-ring: 2px solid var(--color-primary);
+  --wa-focus-ring-offset: 2px;
+
+  font-family: var(--font-base);
+  font-size: var(--font-size-24);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+/* До апгрейда кастомного элемента в разметке нет ни номеров, ни стилей —
+   прячем, чтобы в момент загрузки не мелькала пустая строка. */
+.pagination__list:not(:defined) {
+  display: none;
+}
+
+.pagination__list::part(pages) {
+  gap: var(--spacing-16);
+}
+
+/* Штатная кнопка рассчитана на плитку с рамкой: снимаем её геометрию,
+   иначе номера разъедутся на 2.16em вместо зазора по макету. */
+.pagination__list::part(button) {
+  min-width: 0;
+  min-height: 0;
+  padding-inline: 0;
+}
+
+.pagination__list::part(page):hover {
+  color: var(--color-text-dark);
+}
+
+@media (--lg) {
+  .pagination__more {
+    border-radius: var(--radius-20);
+  }
+}
+
+@media (--xl) {
+  .pagination__pages {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-40);
+  }
+}
