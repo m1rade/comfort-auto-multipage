@@ -16,6 +16,8 @@ import '../partials/catalog-filters/catalog-filters.js';
 import '../components/pagination/pagination.js';
 
 // Mask phone inputs
-document.querySelectorAll('input[type="tel"]').forEach(function (el) {
+if (IMask) {
+  document.querySelectorAll('input[type="tel"]').forEach(function (el) {
     IMask(el, { mask: '+{7}(000)000-00-00' });
-});
+  });
+}
