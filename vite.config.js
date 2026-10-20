@@ -5,7 +5,11 @@ import nunjucks from '@vituum/vite-plugin-nunjucks';
 export default defineConfig({
   base: './',
   plugins: [
-    vituum(),
+    vituum({
+      pages: {
+        normalizeBasePath: true,
+      },
+    }),
     nunjucks({
       root: './src',
     }),
