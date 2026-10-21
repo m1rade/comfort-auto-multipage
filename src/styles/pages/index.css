@@ -503,6 +503,7 @@
 
   display: block;
   position: absolute;
+  z-index: -3;
   top: calc(var(--size) * -1);
   left: var(--left);
   width: var(--size);
@@ -516,9 +517,9 @@
 
 @media (--2xl) {
   .guarantee__star {
-    top: calc(var(--size) * -2.5);
+    top: calc(var(--size) * -2.3);
     width: calc(var(--size) * 1.5);
-    left: calc(var(--left) / 1.5);
+    left: calc(var(--left) / 0.9);
   }
 }
 
