@@ -1,0 +1,14 @@
+{% from 'components/button/button.njk' import button %}
+
+{#- Баннер выдачи, макет 283:10070. Без параметров — подключается через
+    include, как и car-valuation. -#}
+
+<div class="one-click offer-card card">
+  <h3 class="offer-card__title one-click__title">Подберём авто за один клик</h3>
+  <p class="offer-card__text one-click__text">Оставьте заявку, а мы все сделаем сами</p>
+
+  <img class="one-click__car image" src="/src/assets/img/silver-car-in-motion.png" alt="" width="1591" height="989"
+    loading="lazy" decoding="async" aria-hidden="true">
+
+  {{ button(text="Заказать подбор", variant="light", full=true, class="one-click__button", attrs='data-promo-modal="#car-offer"') }}
+</div>

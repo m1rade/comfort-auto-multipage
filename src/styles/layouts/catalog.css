@@ -68,6 +68,19 @@
   row-gap: var(--spacing-20);
 }
 
+/* Баннер занимает ряд целиком — в одну колонку он и так во всю ширину,
+   но правило держит его цельным, пока вторая колонка ещё не появилась. */
+.catalog__banner {
+  grid-column: 1 / -1;
+  display: grid;
+}
+
+@media (--md) {
+  .catalog__banner {
+    display: none;
+  }
+}
+
 @media (--xl) {
   .catalog {
     --card-width: 330px;

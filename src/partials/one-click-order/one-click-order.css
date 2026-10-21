@@ -1,0 +1,29 @@
+/* Баннер показывается только в одноколоночной выдаче, где его ширина
+   меняется в узком диапазоне, — отступы берём токенами, как в макете. */
+.one-click {
+  gap: var(--spacing-3);
+  padding: var(--spacing-20) var(--spacing-16) var(--spacing-10);
+  border-radius: var(--radius-10);
+  text-align: center;
+}
+
+.one-click__text {
+  margin-block-start: var(--spacing-5);
+}
+
+/* В макете снимок обрезан: пустое поле над крышей съедено кадром 164x68,
+   снизу подрезана треть того же запаса. */
+.one-click__car {
+  width: 46.9%;
+  /* 164 / 350 */
+  aspect-ratio: 164 / 68;
+  object-fit: cover;
+  object-position: 50% 64.5%;
+}
+
+.one-click__button {
+  --button-padding-block: 7px;
+  /* высота кнопки 30 при кегле 14 */
+  --button-font-size: var(--font-size-14);
+  --button-radius: var(--radius-8);
+}
