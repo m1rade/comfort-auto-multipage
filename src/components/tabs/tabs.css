@@ -42,21 +42,23 @@
    поэтому четвёртая колонка не помещается и группа переносится на новую
    строку. На узких экранах колонка остаётся одна. */
 .tabs__columns {
-  --tabs-column-gap: clamp(0.5rem, 2.4vw, 2.875rem);
-  /* 8 → 46 */
+  --tabs-gap: clamp(0.5rem, 2.4vw, 2.875rem);
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  row-gap: var(--tabs-gap);
+  justify-content: space-between;
+}
 
+.tabs__columns--specs {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(max(17rem, (100% - var(--tabs-column-gap) * 2) / 3), 1fr));
-  column-gap: var(--tabs-column-gap);
+  grid-template-columns: repeat(auto-fit, minmax(max(17rem, (100% - var(--tabs-gap) * 2) / 3), 1fr));
+  column-gap: var(--tabs-gap);
   row-gap: var(--spacing-8);
 }
 
-.tabs__columns--features {
-  row-gap: clamp(1.25rem, 2.6vw, 3.125rem);
-  /* 20 → 50 */
-}
-
 .tabs__group {
+  flex: 1 1 100%;
   display: flex;
   flex-direction: column;
   gap: clamp(0.75rem, 1.15vw, 1.375rem);
@@ -80,6 +82,7 @@
 .tabs__list {
   display: flex;
   flex-direction: column;
+  flex-wrap: wrap;
   gap: clamp(0.5rem, 1.04vw, 1.25rem);
   /* 8 → 20 */
   margin: 0;
@@ -107,6 +110,12 @@
   color: var(--color-primary);
 }
 
+@media (--sm) {
+  .tabs__group {
+    flex-basis: 40%;
+  }
+}
+
 @media (--lg) {
   .tabs {
     --track-color: var(--color-border-light);
@@ -117,6 +126,10 @@
     padding: var(--spacing-20);
     border-radius: var(--radius-30);
     background-color: var(--color-surface-muted);
+  }
+
+  .tabs__group {
+    flex-basis: 30%;
   }
 
   /* На десктопе вкладки прижаты к левому краю и не делят ширину поровну. */

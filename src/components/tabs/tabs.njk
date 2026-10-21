@@ -1,7 +1,7 @@
 {#- Колонка характеристик: пара «подпись — значение». accent красит значение
     в акцентный цвет — так в макете выделена часть параметров. -#}
 {% macro tabsList(groups) %}
-<div class="tabs__columns">
+<div class="tabs__columns tabs__columns--specs">
   {%- for group in groups %}
   <dl class="tabs__list">
     {%- for row in group %}
@@ -17,7 +17,7 @@
 
 {#- Комплектация: группы со своим заголовком и плоским списком опций. -#}
 {% macro tabsFeatures(groups) %}
-<div class="tabs__columns tabs__columns--features">
+<div class="tabs__columns">
   {%- for group in groups %}
   <section class="tabs__group">
     <h4 class="tabs__group-title">{{ group.title }}</h4>
