@@ -15,23 +15,20 @@
   grid-template-columns: minmax(0, 1fr);
   position: relative;
   z-index: 0;
-  gap: var(--spacing-20);
-  padding: var(--spacing-20);
-  border: 2px solid color-mix(in srgb, var(--color-surface-muted) 80%, transparent);
-  border-radius: var(--radius-20);
+  gap: var(--spacing-10);
   overflow-x: clip;
 }
 
 /* Фон вынесен на псевдоэлемент: так он ложится поверх декора, а сам декор
    остаётся нижним слоем и просвечивает сквозь полупрозрачную заливку. */
-.credit-calc::before {
+/* .credit-calc::before {
   content: "";
   position: absolute;
   z-index: -1;
   inset: 0;
   border-radius: inherit;
   background-color: color-mix(in srgb, var(--color-surface-subtle) 60%, transparent);
-}
+} */
 
 .credit-calc__title {
   font-size: clamp(var(--font-size-14), 0.811rem + 0.261vw, var(--font-size-18));
@@ -40,12 +37,18 @@
   margin-block-end: -10px;
 }
 
+.credit-calc__card,
+.credit-calc__offer {
+  border-radius: var(--radius-20);
+  background: rgba(255, 255, 255, 0.8);
+  padding: 17px;
+  border: 1px solid var(--color-surface-chip);
+}
+
 .credit-calc__offer {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-20);
-
-  position: relative;
 }
 
 .credit-calc__results {
@@ -58,35 +61,47 @@
 .credit-calc__result {
   display: flex;
   flex-direction: column;
-  gap: clamp(0.25rem, 0.42vw, 0.5rem);
+  gap: clamp(0.25rem, 0.52vw, 0.625rem);
   /* 4 → 8 */
-  padding: var(--spacing-16) var(--spacing-20);
-  border-radius: var(--radius-10);
-  background-color: var(--color-surface-muted);
+  border-radius: var(--radius-16);
 }
 
 .credit-calc__result-label {
-  font-size: clamp(var(--font-size-14), 0.716rem + 0.654vw, var(--font-size-24));
-  /* 14 → 24 */
-  font-weight: var(--font-weight-bold);
+  font-size: clamp(var(--font-size-12), 0.718rem + 0.131vw, var(--font-size-14));
+  font-weight: var(--font-weight-regular);
   color: var(--color-text-subtle);
 }
 
 .credit-calc__result-value {
   margin: 0;
-  font-size: var(--font-size-32);
-  font-weight: var(--font-weight-bold);
+  padding: var(--spacing-10) var(--spacing-12);
+  font-size: clamp(var(--font-size-22), 1.216rem + 0.654vw, var(--font-size-32));
+  /* 22 → 32 */
+  font-weight: var(--font-weight-regular);
+  border: 1px solid var(--color-surface-chip);
+  border-radius: clamp(1rem, 1.04vw, 1.25rem);
+  /* 16 → 20 */
 }
 
-.credit-calc__form {
+.credit-calc__actions {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-8);
+  gap: clamp(0.5rem, 1.04vw, 1.25rem);
+  /* 8 → 20 */
+  margin-block-start: auto;
 }
 
-.credit-calc__phone .input__control {
-  border-radius: var(--radius-5);
-  box-shadow: 0 4px 7.2px 0 rgba(0, 0, 0, 0.25);
+.credit-calc__button {
+  --button-radius: clamp(14px, 2.34vw, var(--radius-20));
+  --button-font-size: clamp(var(--font-size-14), 0.47rem + 0.625vw, var(--font-size-24));
+  min-height: min(45px, 66px);
+}
+
+.credit-calc__decor {
+  position: absolute;
+  z-index: -1;
+  height: auto;
+  pointer-events: none;
 }
 
 .credit-calc__decor--guarantee {
@@ -94,13 +109,28 @@
 }
 
 .credit-calc__decor--asterisk {
-  position: absolute;
   z-index: -2;
   bottom: 0%;
   left: 0%;
   width: 40%;
   height: auto;
   translate: -30% -31%;
+}
+
+.credit-calc__decor--asterisk-2 {
+  z-index: -2;
+  aspect-ratio: 143 / 138;
+  right: -31%;
+  top: 40%;
+  translate: 0 -40%;
+  width: auto;
+  transform: rotate(14.35deg);
+}
+
+@media (--sm) {
+  .credit-calc__decor--asterisk-2 {
+    width: 600px;
+  }
 }
 
 @media (--lg) {
@@ -131,6 +161,8 @@
     padding: var(--spacing-30);
     border-radius: var(--radius-30);
     background-color: var(--color-surface-muted);
+
+    position: relative;
   }
 
   .credit-calc__title {
@@ -141,41 +173,32 @@
   .credit-calc__results {
     width: 50.6%;
     /* 418 / 826 */
-    gap: var(--spacing-32);
+    gap: 44px;
     padding: var(--spacing-20);
     border-radius: var(--radius-20);
     background-color: var(--color-white);
   }
 
   .credit-calc__result {
+    font-weight: var(--font-weight-bold);
     padding: 0;
     background-color: transparent;
   }
 
+  .credit-calc__result-label {
+    font-weight: inherit;
+    font-size: var(--font-size-24);
+  }
+
   .credit-calc__result-value {
     font-size: var(--font-size-28);
+    font-weight: inherit;
+    border: none;
+    padding: 0;
   }
 
-  .credit-calc__form {
-    margin-block-start: auto;
-  }
-
-  .credit-calc__phone .input__control {
-    border-radius: var(--radius-20);
-  }
-
-  /* В десктопном макете заявку оставляют одной кнопкой. */
-  .credit-calc__phone,
-  .credit-calc__agreement {
+  .credit-calc__actions > .button:last-child {
     display: none;
-  }
-
-  .credit-calc__decor {
-    display: block;
-    position: absolute;
-    z-index: -1;
-    height: auto;
-    pointer-events: none;
   }
 
   .credit-calc__decor--asterisk {
@@ -187,10 +210,16 @@
   }
 
   .credit-calc__decor--guarantee {
+    display: block;
     top: 2.6%;
     left: 78.3%;
     width: 21.4%;
     rotate: 11.98deg;
+  }
+
+  .credit-calc__decor--asterisk-2 {
+    display: none;
+    visibility: hidden;
   }
 
   .banks-strip {

@@ -10,10 +10,10 @@
 
 <div class="credit-calc" data-credit-calc data-credit-rate="3.9">
 
-  <div class="credit-calc__card">{{ creditParams(variant="detailed", title=none, withPrice=false) }}</div>
+  <div class="credit-calc__card">{{ creditParams(variant="compact", title=none, withPrice=false) }}</div>
 
   <div class="credit-calc__offer">
-    <h3 class="credit-calc__title">Наше предложение</h3>
+    <h3 class="credit-calc__title">Предварительный расчёт</h3>
 
     <dl class="credit-calc__results">
       <div class="credit-calc__result">
@@ -26,36 +26,21 @@
       </div>
     </dl>
 
-    <form class="credit-calc__form" action="#">
-      {{ input(
-          name="credit-phone",
-          label="Телефон",
-          hideLabel=true,
-          type="tel",
-          placeholder="+7 999 999-99-99",
-          autocomplete="tel",
-          inputmode="tel",
-          required=true,
-          bold=true,
-          class="credit-calc__phone"
-        ) }}
-      {{ button(text="Оставить заявку", type="submit", variant="primary", full=true,
-          attrs='data-promo-modal="#credit-promo-modal" data-promo-modal-media="(min-width: 1024px)"') }}
-      {{ checkbox(
-          name="credit-agreement",
-          label="Я соглашаюсь с обработкой персональных данных и принимаю условия пользовательского соглашения",
-          required=true,
-          class="credit-calc__agreement"
-        ) }}
-    </form>
+    <div class="credit-calc__actions">
+      {{ button(text="Оставить заявку", type="button", variant="primary", full=true,
+            attrs='data-promo-modal="#promo-modal-credit"', class="credit-calc__button") }}
+      {{ button(text="Подробные условия", type="button", variant="muted", full=true,
+            attrs='data-promo-modal="#promo-modal-credit"', class="credit-calc__button") }}
+    </div>
 
     <img class="credit-calc__decor credit-calc__decor--asterisk" src="/src/assets/img/Asterisk-metalic.png" alt=""
       width="521" height="519" loading="lazy" decoding="async" />
     <img class="credit-calc__decor credit-calc__decor--guarantee" src="/src/assets/img/Guarantee-metalic.png" alt=""
       width="517" height="535" loading="lazy" decoding="async" />
+    <img class="credit-calc__decor credit-calc__decor--asterisk-2" src="/src/assets/img/calc-decor.png" alt="Декор"
+      loading="lazy" aria-hidden="true">
+
   </div>
 
-  {{ promoModal(id="credit-promo-modal", formTitle="Оставьте заявку и получите предложение!", formText='<span class="promo-modal__item">Доп. скидка до 300 000 ₽ по Трейд-ин</span>
-  <span class="promo-modal__item">Выгодные условия кредитования без первого взноса</span>
-  <span class="promo-modal__item">КАСКО в подарок</span>', checkboxName="agreement-credit") }}
+  {{ promoModal(id="promo-modal-credit", class="promo-modal--autocredit", formTitle="Одобрение кредита 98%", formText="Оставьте заявку и получите скидку 40 000  ₽", image="/src/assets/img/banner-1.png", imageMobile="/src/assets/img/banner-1.png", checkboxName="credit-offer" ~ "-agreement") }}
 </div>
