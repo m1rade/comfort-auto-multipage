@@ -4,9 +4,18 @@
   transform: rotate(180deg);
 }
 
+.autocredit-hero__text {
+  padding-inline: 2em;
+}
+
+.autocredit-hero__subtitle {
+  padding-inline: 2em;
+}
+
 .autocredit-hero__action {
   padding: var(--spacing-10);
 }
+
 
 @media (--lg) {
   .autocredit-hero .hero__video {
@@ -35,17 +44,21 @@
 @media (--md) {
   .autocredit-hero__content {
     justify-content: center;
-    margin-inline-start: 50%;
-    max-width: 42.6%;
-    /* 767 / 1800 */
+    max-width: 47.5rem;
+    /* 760px */
     padding-block-start: 0;
     text-align: start;
+    margin-inline: auto 9%;
+  }
+
+  .autocredit-hero__text {
+    padding-inline: 0;
   }
 
   .autocredit-hero__subtitle {
-    max-width: 63.8%;
-    /* 489 / 767 */
+    padding-inline: 0;
   }
+
 
   .autocredit-hero__action {
     max-width: 64.1%;

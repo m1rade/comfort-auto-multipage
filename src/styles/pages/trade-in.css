@@ -35,9 +35,10 @@
 
   .trade-in-hero__content {
     width: 100%;
-    max-width: 669px;
+    max-width: 41.81rem;
     text-align: start;
-    margin-inline-start: 50%;
+    margin-inline-start: auto;
+    margin-inline: auto 6%;
   }
 
   .trade-in-hero__title {
