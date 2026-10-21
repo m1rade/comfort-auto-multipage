@@ -2,6 +2,7 @@
 // перезагрузки скрипт раскладывает параметры обратно по полям.
 
 const form = document.getElementById('catalog-filters');
+const exceptions = ['sort', 'search'];
 
 if (form) {
   const SELECTOR = 'input[name], wa-select[name], wa-slider[name]';
@@ -96,7 +97,7 @@ if (form) {
   // У пары «От — До» ключи с суффиксами, поэтому сверяем по префиксу.
   const markChips = () => {
     // sort — не фильтр: он не должен зажигать чип «Все фильтры».
-    const keys = [...new URLSearchParams(location.search).keys()].filter(key => key !== 'sort');
+    const keys = [...new URLSearchParams(location.search).keys()].filter(key => !exceptions.includes(key));
     const prefix = 'catalog-filter-';
 
     for (const chip of document.querySelectorAll(`[data-drawer-open^="${prefix}"]`)) {

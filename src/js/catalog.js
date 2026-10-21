@@ -31,12 +31,15 @@ if (catalog) {
 
   if (sort) {
     const initial = sort.getAttribute('data-default');
-    const mark = () => sort.toggleAttribute('data-active', sort.value !== initial);
+    const current = new URLSearchParams(location.search).get('sort');
+
+    // Состояние снимаем с адреса, а не с sort.value: выбранное из разметки
+    // значение wa-select добирает из опций отложенно, и до этого момента
+    // его value — null, то есть «не как по умолчанию».
+    sort.toggleAttribute('data-active', Boolean(current) && current !== initial);
 
     customElements.whenDefined('wa-select').then(() => {
-      const current = new URLSearchParams(location.search).get('sort');
       if (current) sort.value = current;
-      mark();
     });
 
     // Сортировка живёт в том же URL, что и фильтры, поэтому меняем только

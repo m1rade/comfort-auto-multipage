@@ -160,8 +160,16 @@ body {
 .hero {
   position: relative;
   overflow: hidden;
-  height: 100svh;
+  height: min(42.125rem, 100svh);
+  /* 674px */
   color: var(--color-text-light);
+}
+
+@media (--lg) {
+  .hero {
+    height: min(59.125rem, 100svh);
+    /* 946px */
+  }
 }
 
 .hero__media {

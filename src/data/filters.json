@@ -1335,6 +1335,16 @@
       "value": "minivan",
       "label": "Минивэны",
       "image": "/src/assets/img/minivan-car.png"
+    },
+    {
+      "value": "exclusive",
+      "label": "Эксклюзивы",
+      "image": "/src/assets/img/exclusive.png"
+    },
+    {
+      "value": "pick-up",
+      "label": "Пикапы",
+      "image": "/src/assets/img/pickup.png"
     }
   ],
   "tradeInYears": [

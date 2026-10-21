@@ -64,8 +64,8 @@
       </p>
 
       <div class="car-main__actions">
-        {{ button(text=bookingText, type="button", variant="light", full=true) }}
-        {{ button(text=creditText, type="button", variant="primary", full=true) }}
+        {{ button(text=bookingText, type="button", variant="light", full=true, attrs='data-promo-modal="#callback-modal-special"') }}
+        {{ button(text=creditText, type="button", variant="primary", full=true, attrs='data-promo-modal="#promo-modal-credit"') }}
       </div>
     </div>
   </div>

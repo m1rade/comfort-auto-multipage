@@ -316,14 +316,14 @@
 
 /* Секция поиска */
 .search__container {
-  padding: clamp(0rem, 1.307vw - 0.319rem, 1.25rem) clamp(1.25rem, 3.13vw, 3.75rem) clamp(1.25rem, 3.13vw, 3.75rem);
+  padding: clamp(0rem, 1.307vw - 0.319rem, 1.25rem) clamp(1.25rem, 3.13vw, 3.75rem) 0;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-20);
 }
 
 .search__cards {
-  --card-width: 280px;
+  --card-width: 170px;
   --grid-gap: var(--spacing-10);
 
   & .chip {
@@ -408,6 +408,7 @@
 
 @media (--sm) {
   .header-drawer {
+    padding-bottom: clamp(1.25rem, 3.13vw, 3.75rem);
     border-radius: 0 0 var(--radius-30) var(--radius-30);
   }
 
@@ -416,6 +417,7 @@
   }
 
   .search__cards {
+    --card-width: 200px;
     --grid-gap: var(--spacing-20);
   }
 }
@@ -510,7 +512,7 @@
   }
 
   .search > .expand > * {
-    max-height: 55dvh;
+    max-height: 29rem;
   }
 
   .search .search__container {
@@ -631,6 +633,6 @@
   }
 
   .search__cards {
-    --card-width: 235px;
+    --card-width: 220px;
   }
 }

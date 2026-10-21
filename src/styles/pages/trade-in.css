@@ -10,9 +10,17 @@
   text-align: center;
 }
 
-.trade-in-hero__title {
+.trade-in-hero__text {
   margin-block-start: auto;
+  padding-inline: 2em;
+}
+
+.trade-in-hero__title {
   margin-block-end: var(--spacing-10);
+}
+
+.trade-in-hero__subtitle {
+  padding-inline: 2em;
 }
 
 .trade-in-hero__form {
@@ -41,12 +49,14 @@
     margin-inline: auto 6%;
   }
 
-  .trade-in-hero__title {
+  .trade-in-hero__text {
+    padding-inline: 0;
     margin-block-start: 0;
   }
 
   .trade-in-hero__subtitle {
     max-width: 70%;
+    padding-inline: 0;
   }
 
   .trade-in-hero__form {

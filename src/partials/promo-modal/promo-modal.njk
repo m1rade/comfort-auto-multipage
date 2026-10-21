@@ -5,10 +5,16 @@
     поэтому пункты списка — span'ы с display: list-item, а не <ul>. -#}
 {% macro promoModal(id="promo-modal",
                     heading=["Комфорт Авто"],
-                    formTitle="Получить предложение",
-                    formText="Узнайте о максимально выгодных условиях на автомобили в Комфорт Авто",
+                    formTitle="Оставьте заявку и получите предложение!",
+                    formText='
+                      <ul class="promo__list">
+                        <li>Доп. скидка до 300 000 ₽ по Трейд-ин</li>
+                        <li>Выгодные условия кредитования без первого взноса</li>
+                        <li>КАСКО в подарок</li>
+                      </ul>
+                    ',
                     image="/src/assets/img/promo-modal.jpg",
-                    imageMobile="/src/assets/img/promo-modal-mobile.jpg",
+                    imageMobile="/src/assets/img/promo-modal.jpg",
                     imageAlt="Комфорт Авто",
                     checkboxName="",
                     hiddenName=none,
@@ -20,7 +26,7 @@
   <div id="{{ id }}" class="promo-modal{% if class %} {{ class }}{% endif %}" role="dialog" aria-modal="true"
     aria-labelledby="{{ id }}-title">
     <picture class="promo-modal__media">
-      <source media="(min-width: 640px)" srcset="{{ image }}">
+      <source media="(min-width: 1024px)" srcset="{{ image }}">
       <img class="promo-modal__image image" src="{{ imageMobile }}" alt="{{ imageAlt }}" loading="lazy"
         decoding="async">
     </picture>

@@ -4,6 +4,7 @@
 // Кнопок на одну панель может быть несколько — например, поиск, у которого
 // своя кнопка в строке шапки и своя под ней. Состояние пишется сразу во все,
 // иначе после смены ширины экрана видимая кнопка останется с чужим.
+import { clearSearchInput } from '../components/header/header';
 const panels = new Map();
 
 document.querySelectorAll('[aria-controls][aria-expanded]').forEach(button => {
@@ -28,6 +29,9 @@ const controllers = [...panels].map(([panel, buttons]) => {
     if (open) measureOffset();
     panel.classList.toggle('is-open', open);
     buttons.forEach(button => button.setAttribute('aria-expanded', String(open)));
+    if (!open) {
+      clearSearchInput();
+    }
   };
 
   window.addEventListener('resize', () => {

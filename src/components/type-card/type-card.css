@@ -4,9 +4,7 @@
   display: block;
   aspect-ratio: 283 / 195;
   color: var(--color-text-dark);
-  transition:
-    transform 0.3s ease,
-    filter 0.3s ease;
+  transition: transform 0.3s ease;
 }
 
 .type-card__image {
@@ -28,6 +26,7 @@
   padding: 0 5cqi 7cqi; /* 12 → 20 снизу */
   border-radius: clamp(var(--radius-20), 10.6cqi, var(--radius-30)); /* 20 → 30 */
   background-color: var(--color-surface-muted);
+  transition: box-shadow 0.3s ease;
 }
 
 /* Тень под колёсами */
@@ -53,7 +52,14 @@
 .type-card:is(:hover, :focus-visible) {
   z-index: 1;
   transform: scale(1.09);
-  filter:
-    drop-shadow(0 4px 8.6px rgba(0, 0, 0, 0.25))
-    drop-shadow(0 4px 33.5px rgba(0, 0, 0, 0.25));
+}
+
+/* Тень вешаем на плашку, а не drop-shadow() на карточку: фильтр строит тень
+   по альфа-маске всего поддерева, и в WebKit на элементе с container-type
+   вместо маски берётся border-box — тень выходит серым прямоугольником.
+   Видимая форма карточки и так прямоугольник со скруглением. */
+.type-card:is(:hover, :focus-visible) .type-card__panel {
+  box-shadow:
+    0 4px 8.6px rgba(0, 0, 0, 0.25),
+    0 4px 33.5px rgba(0, 0, 0, 0.25);
 }

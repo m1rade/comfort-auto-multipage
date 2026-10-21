@@ -24,7 +24,7 @@
   text-decoration: underline;
 }
 
-a.underline::after {
+.link.underline::after {
   content: "";
   position: absolute;
   bottom: 0.1em;

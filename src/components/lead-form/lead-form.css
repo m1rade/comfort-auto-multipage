@@ -1,7 +1,9 @@
 .lead-form {
   display: flex;
   flex-direction: column;
-  max-width: 748px;
+  /* max-width: 46.75rem; */
+  max-width: 52.875rem;
+  /* 846px */
   padding: clamp(0.875rem, 1.04vw, 1.25rem);
   /* 14 → 20 */
   border-radius: var(--radius-15);
@@ -37,6 +39,7 @@
   font-family: var(--font-display);
   font-size: clamp(1.875rem, 1.333rem + 2.222vw, var(--font-size-64));
   /* 30 → 64, токена на 30 нет */
+  font-weight: var(--font-weight-regular);
 }
 
 .lead-form__subtitle {

@@ -41,7 +41,7 @@
           <span class="accordion__price-value">от <span class="accordion__price-sum">{{ item.price }}</span> ₽</span>
         </p>
 
-        {{ button(text=item.credit, variant="primary", full=true, class="accordion__credit") }}
+        {{ button(text=item.credit, variant="primary", full=true, class="accordion__credit", attrs='data-promo-modal="#promo-modal-credit"') }}
         {{ button(text=ctaText, variant="light", full=true, class="accordion__cta",
             attrs='data-promo-modal="#' ~ modalId ~ '" data-promo-source="'
               ~ (spec.specTitle ~ ", " if spec.specTitle) ~ item.title ~ '"') }}

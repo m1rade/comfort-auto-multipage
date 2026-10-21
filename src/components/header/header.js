@@ -62,7 +62,7 @@ const observer = new IntersectionObserver(
     });
   },
   {
-    threshold: 0
+    threshold: 0,
   }
 );
 
@@ -70,3 +70,21 @@ const observer = new IntersectionObserver(
 heroSections.forEach(hero => {
   observer.observe(hero);
 });
+
+// Чипы и частые запросы подставляют свой текст в поле поиска. Полей два:
+// полоса под шапкой на мобилке и поле внутри панели на десктопе — видно
+// всегда одно. Пишем сразу в оба, чтобы набранное пережило смену ширины,
+// а фокус отдаём тому, что сейчас в потоке.
+const search = document.querySelector('.search');
+const searchInputs = search ? [...search.querySelectorAll('input[name="search"]')] : [];
+const setSearchValue = value => searchInputs.forEach(input => (input.value = value));
+
+search?.addEventListener('click', event => {
+  const source = event.target.closest('[data-search-slug]');
+  if (!source) return;
+
+  setSearchValue(source.dataset.searchSlug);
+  searchInputs.find(input => input.getClientRects().length)?.focus();
+});
+
+export const clearSearchInput = () => setSearchValue('');

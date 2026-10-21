@@ -33,7 +33,8 @@
     {#- Первый ролик нужен сразу, остальным preload снимает скрипт в момент
         показа — иначе первый экран тянул бы все видео разом. -#}
     <video class="hero__video" muted playsinline preload="{{ 'metadata' if loop.first else 'none' }}"
-      {% if slide.position %}style="--hero-video-position: {{ slide.mobilePosition if slide.mobilePosition or slide.position }}" {% endif %}>
+      {% if slide.position %}style="--hero-video-position: {{ slide.mobilePosition if slide.mobilePosition or slide.position }}"
+      {% endif %}>
       {%- if slide.srcMobile %}
       <source src="{{ slide.srcMobile }}" media="(width <= 1024px)" type="video/mp4">
       {%- endif %}
@@ -165,12 +166,12 @@
         </div>
       </div>
 
-      {{ button(text="Подробнее", href="autocredit.html", variant="outline", bold=false, full=true, icon="chevron", class="offer-card__button guarantee__button") }}
+      {{ button(text="Подробнее", variant="outline", bold=false, full=true, icon="chevron", class="offer-card__button guarantee__button", attrs='data-promo-modal="#callback-modal-special"') }}
     </div>
 
     <div class="checked-auto__card special-offer__card offer-card offer-card--light">
       <h3 class="offer-card__title">Проверенные автомобили</h3>
-      {{ button(text="Подробнее", href="autocredit.html", variant="outline", bold=false, icon="chevron", class="offer-card__button") }}
+      {{ button(text="Подробнее", variant="outline", bold=false, icon="chevron", class="offer-card__button", attrs='data-promo-modal="#callback-modal-special"') }}
       <p class="offer-card__text">Каждый автомобиль проходит диагностику по 250 параметрам</p>
     </div>
   </div>
@@ -199,5 +200,6 @@
 
 {{ floatButton(label="Заказать звонок", modal="#callback-modal") }}
 
-{{ promoModal(id="callback-modal", formTitle="Заявка сейчас — доступ к мегараспродаже!", formText="Сразу забронируем авто за вами и предложим подарок на выбор: каско или зимняя резина", checkboxName="main-agreement", heading=["Мега", "Распродажа"]) }}
+{{ promoModal(id="callback-modal", formTitle="Заявка сейчас — доступ к мегараспродаже!", formText="Сразу забронируем авто за вами и предложим подарок на выбор: каско или зимняя резина", checkboxName="main-agreement", heading=["Мега", "Распродажа"], image="/src/assets/img/promo-modal-mobile.jpg", imageMobile="/src/assets/img/promo-modal-mobile.jpg", class="promo-modal--sales") }}
+{{ promoModal(id="callback-modal-special", formTitle="Получить предложение", formText="Узнайте о максимально выгодных условиях на автомобили в Комфорт Авто", checkboxName="special-agreement", image="/src/assets/img/banner-2.png", imageMobile="/src/assets/img/banner-2.png", class="promo-modal--special-offer") }}
 {% endblock %}
