@@ -7,6 +7,9 @@
                     heading=["Комфорт Авто"],
                     formTitle="Получить предложение",
                     formText="Узнайте о максимально выгодных условиях на автомобили в Комфорт Авто",
+                    image="/src/assets/img/promo-modal.jpg",
+                    imageMobile="/src/assets/img/promo-modal-mobile.jpg",
+                    imageAlt="Комфорт Авто",
                     checkboxName="",
                     hiddenName=none,
                     class="") %}
@@ -17,8 +20,8 @@
   <div id="{{ id }}" class="promo-modal{% if class %} {{ class }}{% endif %}" role="dialog" aria-modal="true"
     aria-labelledby="{{ id }}-title">
     <picture class="promo-modal__media">
-      <source media="(min-width: 1024px)" srcset="/src/assets/img/promo-modal.jpg">
-      <img class="promo-modal__image image" src="/src/assets/img/promo-modal-mobile.jpg" alt="Комфорт Авто" loading="lazy"
+      <source media="(min-width: 640px)" srcset="{{ image }}">
+      <img class="promo-modal__image image" src="{{ imageMobile }}" alt="{{ imageAlt }}" loading="lazy"
         decoding="async">
     </picture>
 

@@ -9,6 +9,7 @@
 {% from 'partials/callback/callback.njk' import callback %}
 {% from 'partials/address/address.njk' import address %}
 {% from 'partials/recently-viewed/recently-viewed.njk' import recentlyViewed %}
+{% from 'partials/promo-modal/promo-modal.njk' import promoModal %}
 
 {% block title %}Автокредит — Комфорт Авто{% endblock %}
 
@@ -71,8 +72,8 @@
       </dl>
 
       <div class="credit-summary__actions">
-        {{ button(text="Отправить заявку", attrs='data-promo-modal="#car-offer"', type="button", variant="primary", full=true) }}
-        {{ button(text="Подробные условия", attrs='data-promo-modal="#car-offer"', type="button", variant="muted", full=true) }}
+        {{ button(text="Отправить заявку", attrs='data-promo-modal="#promo-modal-credit"', type="button", variant="primary", full=true) }}
+        {{ button(text="Подробные условия", attrs='data-promo-modal="#promo-modal-credit"', type="button", variant="muted", full=true) }}
       </div>
     </div>
     <div class="bank-partners">
@@ -158,4 +159,6 @@
 </section>
 
 {{ address(class="section-margins--last container") }}
+
+{{ promoModal(id="promo-modal-credit", class="promo-modal--autocredit", formTitle="Одобрение кредита 98%", formText="Оставьте заявку и получите скидку 40 000  ₽", image="/src/assets/img/banner-1.png", imageMobile="/src/assets/img/banner-1.png", checkboxName="credit-offer" ~ "-agreement") }}
 {% endblock %}
