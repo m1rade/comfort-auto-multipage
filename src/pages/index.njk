@@ -146,10 +146,23 @@
       <div class="guarantee__media-container">
         <img class="image offer-decor offer-decor__decor-5" src="/src/assets/img/Guarantee-metalic.png" alt="Декор"
           loading="lazy" aria-hidden="true" />
-        <img id="offer-decor__decor-6" class="image offer-decor offer-decor__decor-6"
-          src="/src/assets/img/metalic-star.png" alt="Декор" loading="lazy" aria-hidden="true" />
-        <img class="image offer-decor offer-decor__decor-7" src="/src/assets/img/metalic-star.png" alt="Декор"
-          loading="lazy" />
+
+        {#- Дождик из звёздочек: left — где падает, dur — за сколько, delay
+            отрицательная, чтобы звезда стартовала уже в воздухе, drift — снос
+            в сторону по дороге. Значения вразнобой, иначе дождь встаёт в линейку. -#}
+        {%- set guaranteeStars = [
+          { size: 20, left: 81,  dur: "5.2s", delay: "-0.9s", drift: -5 },
+          { size: 15, left: 55, dur: "6.4s", delay: "-3.9s", drift: -12 },
+          { size: 11, left: 7, dur: "5.7s", delay: "-2.1s", drift: -7 },
+          { size: 8,  left: 36, dur: "6.1s", delay: "-4.6s", drift: 6 },
+          { size: 6,  left: 68, dur: "5.4s", delay: "-1.5s", drift: -9 }
+        ] %}
+        <div class="guarantee__stars" aria-hidden="true">
+          {%- for star in guaranteeStars %}
+          <img class="guarantee__star" src="/src/assets/img/metalic-star.png" alt="" loading="lazy"
+            style="--size: {{ star.size }}cqi; --left: {{ star.left }}%; --dur: {{ star.dur }}; --delay: {{ star.delay }}; --drift: {{ star.drift }}cqi" />
+          {%- endfor %}
+        </div>
       </div>
 
       {{ button(text="Подробнее", href="autocredit.html", variant="outline", bold=false, full=true, icon="chevron", class="offer-card__button guarantee__button") }}

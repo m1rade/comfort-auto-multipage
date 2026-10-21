@@ -481,23 +481,61 @@
   width: 33%;
 }
 
-/* Декор уезжает против курсора: долю смещения пишет parallax.js в
-   --parallax-*, а множитель со знаком минус задаёт дальность и направление.
-   Едем свойством translate, чтобы не спорить с поворотом в transform. */
-.offer-decor__decor-6 {
-  top: -6%;
-  right: 9%;
-  width: 20%;
-  transform: rotate(19deg);
-  translate: calc(var(--parallax-x, 0) * -14px) calc(var(--parallax-y, 0) * -14px);
-  transition: translate 0.25s ease-out;
+/* Звёздочки падают по градиенту карточки. Слой сам себе контейнер по размеру,
+   поэтому длину падения и размер звезда считает в cqh/cqi от него, а не от
+   экрана. Лежит выше основного декора, клип по скруглению. */
+.guarantee__stars {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  container-type: size;
 }
 
-.offer-decor__decor-7 {
-  bottom: 7%;
-  right: 34%;
-  width: 15%;
-  transform: rotate(-25deg);
+/* Каждая звезда несёт свои left/dur/delay/drift из шаблона — там значения
+   подобраны вразнобой. Снос в сторону на полпути превращает падение в дождь,
+   а чётные звёзды крутятся в обратную сторону. Весь путь — --fall, и его
+   половина приходится ровно на середину времени, иначе скорость скачет. */
+.guarantee__star {
+  --spin: 420deg;
+  --fall: calc(100cqh + var(--size) * 2);
+
+  display: block;
+  position: absolute;
+  top: calc(var(--size) * -1);
+  left: var(--left);
+  width: var(--size);
+  height: auto;
+  animation: star-fall var(--dur) linear var(--delay) infinite;
+}
+
+.guarantee__star:nth-child(even) {
+  --spin: -300deg;
+}
+
+@media (--2xl) {
+  .guarantee__star {
+    top: calc(var(--size) * -2.5);
+    width: calc(var(--size) * 1.5);
+    left: calc(var(--left) / 1.5);
+  }
+}
+
+@keyframes star-fall {
+  from {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+
+  50% {
+    translate: var(--drift) calc(var(--fall) / 2);
+  }
+
+  to {
+    translate: 0 var(--fall);
+    rotate: var(--spin);
+  }
 }
 
 @media (--2xl) {
@@ -506,17 +544,6 @@
     top: 20.23%;
     left: -4.23%;
     width: 120.42%;
-  }
-
-  .offer-decor__decor-6 {
-    top: 2.89%;
-    right: 3.29%;
-    width: 37.09%;
-    transform: none;
-  }
-
-  .offer-decor__decor-7 {
-    display: none;
   }
 }
 
