@@ -12,12 +12,12 @@
   text-align: center;
 }
 
-.offer-card__title {
+.car-valuation__title {
   padding-inline: 3.6em;
   margin-block-end: clamp(var(--spacing-10), 1.25vw, var(--spacing-24));
 }
 
-.offer-card__text {
+.car-valuation__text {
   padding-inline: 5em;
 }
 

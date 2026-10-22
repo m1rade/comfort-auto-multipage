@@ -25,7 +25,7 @@
       <div class="accordion__head">
         <h4 class="accordion__heading">
           <button class="accordion__toggle" id="{{ panelId }}-toggle" type="button"
-                  aria-expanded="{{ 'true' if item.open else 'false' }}" aria-controls="{{ panelId }}">
+            aria-expanded="{{ 'true' if item.open else 'false' }}" aria-controls="{{ panelId }}">
             {{ icon('chevron', viewBox="0 0 23 13", class="accordion__chevron") }}
             {{ item.title }}
           </button>
@@ -41,14 +41,14 @@
           <span class="accordion__price-value">от <span class="accordion__price-sum">{{ item.price }}</span> ₽</span>
         </p>
 
-        {{ button(text=item.credit, variant="primary", full=true, class="accordion__credit", attrs='data-promo-modal="#promo-modal-credit"') }}
+        {{ button(text=item.credit, variant="primary", full=true, class="accordion__credit", attrs='data-promo-modal="#' ~ modalId ~ '-auto-credit" data-promo-source="' ~ (spec.specTitle ~ ", " if spec.specTitle) ~ item.title ~ '"') }}
         {{ button(text=ctaText, variant="light", full=true, class="accordion__cta",
             attrs='data-promo-modal="#' ~ modalId ~ '" data-promo-source="'
               ~ (spec.specTitle ~ ", " if spec.specTitle) ~ item.title ~ '"') }}
       </div>
 
       <div class="accordion__panel{% if item.open %} is-open{% endif %}" id="{{ panelId }}" role="region"
-           aria-labelledby="{{ panelId }}-toggle">
+        aria-labelledby="{{ panelId }}-toggle">
         <div class="accordion__groups">
           {%- for group in item.groups %}
           <section class="accordion__group">
@@ -67,6 +67,7 @@
   </section>
   {%- endfor %}
 
+  {{ promoModal(id=modalId ~ "-auto-credit", class="promo-modal--autocredit", formTitle="Одобрение кредита 98%", formText="Оставьте заявку и получите скидку 40 000  ₽", image="/src/assets/img/banner-1.png", imageMobile="/src/assets/img/banner-1.png", checkboxName=modalId ~ "-car-credit-offer" ~ "-agreement") }}
   {{ promoModal(id=modalId, checkboxName=modalId ~ "-agreement", hiddenName="trim") }}
 </div>
 {% endmacro %}

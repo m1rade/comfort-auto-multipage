@@ -157,17 +157,21 @@ body {
 }
 
 /* --- Герой ------------------------------------------------------------- */
+/* Высота кадра — минимум, а не жёсткий размер: на узких экранах контент
+   перерастает макетные 674px, и фиксированная высота его обрезала бы. */
 .hero {
   position: relative;
-  overflow: hidden;
-  height: min(42.125rem, 100svh);
+  overflow: hidden auto;
+  display: flex;
+  flex-direction: column;
+  min-height: min(42.125rem, 100svh);
   /* 674px */
   color: var(--color-text-light);
 }
 
 @media (--lg) {
   .hero {
-    height: min(59.125rem, 100svh);
+    min-height: min(59.125rem, 100svh);
     /* 946px */
   }
 }
@@ -190,11 +194,13 @@ body {
   object-position: var(--hero-video-position, center);
 }
 
-/* Шапка на таких страницах лежит поверх героя, поэтому медиа занимает
-   весь экран, а от шапки отступает только слой с контентом. */
+/* Шапка на таких страницах лежит поверх героя, поэтому медиа занимает весь
+   экран, а от шапки отступает только слой с контентом. Сам слой лежит в
+   потоке, а не поверх медиа: только так он может растянуть герой, если
+   контенту не хватает макетной высоты. */
 .hero__overlay {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  flex: 1 1 auto;
 
   display: flex;
   flex-direction: column;
@@ -206,8 +212,7 @@ body {
 
 .hero__body {
   display: flex;
-  flex: 1;
-  min-height: 0;
+  flex: 1 1 auto;
 }
 
 .hero__title {

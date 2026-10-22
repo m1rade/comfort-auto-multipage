@@ -4,6 +4,7 @@
 }
 
 .model-card {
+  position: relative;
   padding: clamp(0.5625rem, 1.04vw, 1.25rem);
   /* 9 → 20 */
   border-radius: var(--radius-12);
@@ -36,9 +37,18 @@
 }
 
 .model-card__btn {
+  position: relative;
+  z-index: 1;
   padding: var(--spacing-8);
   max-height: 3.875rem;
   /* 62px */
+}
+
+.model-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
 }
 
 @media (--lg) {

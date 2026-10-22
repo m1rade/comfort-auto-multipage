@@ -77,9 +77,14 @@
   }
 
   .catalog-filters__type .switcher__list {
-    --switcher-item: unset;
+    --switcher-item: revert;
     justify-content: space-between;
     padding: var(--spacing-10) var(--spacing-5);
+  }
+
+  .catalog-filters__payment .switcher__list,
+  .catalog-filters__type .switcher__list {
+    background-color: var(--color-white);
   }
 
   .catalog-filters__actions {
@@ -89,7 +94,8 @@
     box-shadow: none;
 
     & .button {
-      max-height: 50px;
+      max-height: 3.125rem;
+      /* 50px */
     }
   }
 

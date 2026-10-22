@@ -2,6 +2,8 @@
 
 {% macro modelCard(class="", attrs="") %}
 
+{% set linkHref = "car-promo.html"  %}
+
 <article class="model-card model-card--flex card card--filled {% if class %} {{ class }}{% endif %}" {{ attrs | safe }}>
   <div class="model-card__media">
     <img class="image" src="/src/assets/img/belgee-x50.png" alt="Belgee X50" width="395" height="238" loading="lazy"
@@ -10,10 +12,10 @@
 
   <div class="model-card--flex model-card__body">
     <div class="model-card--flex model-card__text">
-      <h4 class="model-card__title">Belgee X50</h4>
+      <h4 class="model-card__title"><a class="model-card__link" href="{{ linkHref }}">Belgee X50</a></h4>
       <p class="model-card__price">от 1 051 000 ₽</p>
     </div>
-    {{ button(text="Подробнее", href="/car-promo.html", variant="primary", full=true, class="model-card__btn") }}
+    {{ button(text="Подробнее", href=linkHref, variant="primary", full=true, class="model-card__btn") }}
   </div>
 </article>
 

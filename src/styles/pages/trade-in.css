@@ -157,6 +157,10 @@
 }
 
 @media (--lg) {
+  .trade-in-hero__content {
+    margin-inline: auto 6%;
+  }
+
   .trade-in-step {
     --step-h: clamp(8.4375rem, 13.23vw, 15.875rem);
     /* 135 → 254 */

@@ -108,29 +108,26 @@
   display: none;
 }
 
+/* Та же схема, что у asterisk-2: своя ручка (140px на 390 → 170px на 1024)
+   и вынос за угол секции долями от неё. */
 .credit-calc__decor--asterisk {
+  --decor-size: clamp(8.75rem, 7.6rem + 4.73vw, 10.625rem);
   z-index: -2;
-  bottom: 0%;
-  left: 0%;
-  width: 40%;
-  height: auto;
-  translate: -30% -31%;
+  width: var(--decor-size);
+  max-width: none;
+  left: calc(var(--decor-size) * -0.2);
+  bottom: calc(var(--decor-size) * 0.2);
 }
 
 .credit-calc__decor--asterisk-2 {
+  --decor-size: clamp(21.875rem, 18.794rem + 12.64vw, 26.875rem);
   z-index: -2;
   aspect-ratio: 143 / 138;
-  right: -31%;
-  top: 40%;
-  translate: 0 -40%;
-  width: auto;
+  width: var(--decor-size);
+  max-width: none;
+  right: calc(var(--decor-size) * -0.31);
+  bottom: calc(var(--decor-size) * 0.165);
   transform: rotate(14.35deg);
-}
-
-@media (--sm) {
-  .credit-calc__decor--asterisk-2 {
-    width: 600px;
-  }
 }
 
 @media (--lg) {
@@ -203,7 +200,6 @@
 
   .credit-calc__decor--asterisk {
     bottom: unset;
-    translate: unset;
     top: 11%;
     left: 52.7%;
     width: 27.9%;

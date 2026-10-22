@@ -44,15 +44,13 @@
 @media (--md) {
   .autocredit-hero__content {
     justify-content: center;
-    max-width: 47.5rem;
-    /* 760px */
+    max-width: 30.5rem;
     padding-block-start: 0;
-    text-align: start;
-    margin-inline: auto 9%;
+    margin-inline: auto;
   }
 
   .autocredit-hero__text {
-    padding-inline: 0;
+    text-wrap: balance;
   }
 
   .autocredit-hero__subtitle {
@@ -61,8 +59,6 @@
 
 
   .autocredit-hero__action {
-    max-width: 64.1%;
-    /* 492 / 767 */
     margin-block-start: clamp(1.25rem, 2.08vw, 2.5rem);
     /* 20 → 40 */
     margin-block-end: 0;
@@ -127,6 +123,20 @@
 }
 
 @media (--lg) {
+  .autocredit-hero__content {
+    justify-content: center;
+    max-width: 47.5rem;
+    /* 760px */
+    padding-block-start: 0;
+    text-align: start;
+    margin-inline: auto 9%;
+  }
+
+  .autocredit-hero__text {
+    padding-inline: 0;
+    text-wrap: revert;
+  }
+
   .credit-step {
     padding-inline-start: 33.7%;
     /* 607 / 1800 */

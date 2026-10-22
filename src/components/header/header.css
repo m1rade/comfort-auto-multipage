@@ -408,8 +408,11 @@
 
 @media (--sm) {
   .header-drawer {
-    padding-bottom: clamp(1.25rem, 3.13vw, 3.75rem);
     border-radius: 0 0 var(--radius-30) var(--radius-30);
+
+    .expand.is-open & {
+      padding-bottom: clamp(1.25rem, 3.13vw, 3.75rem);
+    }
   }
 
   .header__search--bar .header__search--input {

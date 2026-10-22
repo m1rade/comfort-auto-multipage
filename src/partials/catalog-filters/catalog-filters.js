@@ -2,7 +2,7 @@
 // перезагрузки скрипт раскладывает параметры обратно по полям.
 
 const form = document.getElementById('catalog-filters');
-const exceptions = ['sort', 'search'];
+const exceptions = ['sort', 'search', 'page', 'page-size'];
 
 if (form) {
   const SELECTOR = 'input[name], wa-select[name], wa-slider[name]';

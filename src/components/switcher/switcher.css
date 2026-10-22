@@ -77,7 +77,6 @@
   .switcher__list {
     padding: var(--spacing-10);
     border-radius: var(--radius-30);
-    background-color: var(--color-white);
   }
 
   .switcher__option {

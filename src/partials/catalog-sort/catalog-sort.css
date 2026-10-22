@@ -34,6 +34,8 @@
 }
 
 .catalog-sort::part(combobox) {
+  max-height: 1.6875rem;
+  /* 25px */
   padding: 0.1875rem 0.625rem;
 }
 
@@ -48,7 +50,7 @@
 }
 
 .catalog-sort .select__icon {
-  --icon-size: 18px;
+  --icon-size: 15px;
 
   color: var(--color-text-dark);
 }
