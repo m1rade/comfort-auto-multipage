@@ -32,7 +32,7 @@
   <li class="slider__slide hero__slide">
     {#- Первый ролик нужен сразу, остальным preload снимает скрипт в момент
         показа — иначе первый экран тянул бы все видео разом. -#}
-    <video class="hero__video" muted playsinline preload="{{ 'metadata' if loop.first else 'none' }}"
+    <video class="hero__video" muted playsinline preload="{{ 'poster' if loop.first else 'none' }}"
       {% if slide.position %}style="--hero-video-position: {{ slide.mobilePosition if slide.mobilePosition or slide.position }}"
       {% endif %}>
       {%- if slide.srcMobile %}
