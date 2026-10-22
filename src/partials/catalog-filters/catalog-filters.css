@@ -62,6 +62,14 @@
   display: contents;
 }
 
+@media (--lg) {
+
+  .catalog-filters__payment .switcher__list,
+  .catalog-filters__type .switcher__list {
+    background-color: var(--color-surface-muted);
+  }
+}
+
 @media (--xl) {
   .catalog-filters {
     height: 100%;
