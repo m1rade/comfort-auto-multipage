@@ -187,7 +187,20 @@ body {
   height: 100%;
 }
 
+/* Постер кадрируется так же, как видео, иначе в момент старта картинка
+   прыгнет. position у видео — чтобы оно рисовалось поверх постера: тот
+   позиционирован, а позиционированное всегда выше обычного потока. */
+.hero__poster {
+  position: absolute;
+  inset: 0;
+}
+
+.hero__poster .image {
+  object-position: var(--hero-video-position, center);
+}
+
 .hero__video {
+  position: relative;
   width: 100%;
   height: 100%;
   object-fit: cover;

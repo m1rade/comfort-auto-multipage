@@ -29,12 +29,20 @@
 <section class="hero main-hero">
   {% call slider(bullets=true, label="Промо-ролики", class="hero__slider") %}
   {%- for slide in heroSlides %}
-  <li class="slider__slide hero__slide">
+  <li class="slider__slide hero__slide"
+    {% if slide.position %}style="--hero-video-position: {{ slide.mobilePosition if slide.mobilePosition or slide.position }}"
+    {% endif %}>
+    {#- Кадр из ролика лежит под видео: пока оно не отдало первый кадр, его
+        область прозрачна, и в кадре виден постер, а не подложка слайда. -#}
+    <picture class="hero__poster">
+      <source srcset="{{ slide.poster }}" media="(min-width: 1024px)" width="1440" height="618">
+      <img class="image" src="{{ slide.posterMobile }}" alt="" width="720" height="1280" decoding="async"
+        {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+    </picture>
+
     {#- Первый ролик нужен сразу, остальным preload снимает скрипт в момент
         показа — иначе первый экран тянул бы все видео разом. -#}
-    <video class="hero__video" muted playsinline preload="{{ 'poster' if loop.first else 'none' }}"
-      {% if slide.position %}style="--hero-video-position: {{ slide.mobilePosition if slide.mobilePosition or slide.position }}"
-      {% endif %}>
+    <video class="hero__video" muted playsinline preload="{{ 'metadata' if loop.first else 'none' }}">
       {%- if slide.srcMobile %}
       <source src="{{ slide.srcMobile }}" media="(width <= 1024px)" type="video/mp4">
       {%- endif %}
