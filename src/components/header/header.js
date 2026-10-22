@@ -1,4 +1,5 @@
 import { isAnyOpen } from '../../js/expand.js';
+import { searchTags, searchHints } from '../../data/nav-links.json';
 
 // Шапка уезжает вверх при скролле вниз и возвращается при скролле вверх.
 // Порог нужен, чтобы она не дёргалась у самого верха страницы и на отскоке
@@ -85,6 +86,23 @@ search?.addEventListener('click', event => {
 
   setSearchValue(source.dataset.searchSlug);
   searchInputs.find(input => input.getClientRects().length)?.focus();
+});
+
+// Чип и частый запрос — это уже готовый фильтр каталога, и их ссылка и есть
+// нужный URL. Поэтому совпавший с таким пунктом запрос уходит сразу на
+// фильтры, а всё остальное — обычным ?search=, который разберёт бэкенд.
+const normalize = value => value.trim().toLowerCase().replace(/ё/g, 'е');
+
+const presets = new Map([...searchTags, ...searchHints].map(item => [normalize(item.text), item.href]));
+
+search?.addEventListener('submit', event => {
+  const value = event.target.querySelector('input[name="search"]')?.value ?? '';
+  const href = presets.get(normalize(value));
+
+  if (!href) return;
+
+  event.preventDefault();
+  location.assign(href);
 });
 
 export const clearSearchInput = () => setSearchValue('');

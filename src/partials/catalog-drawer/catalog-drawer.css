@@ -18,7 +18,7 @@
 }
 
 .catalog-drawer--sheet {
-  --size: min(30svh, 40rem);
+  --size: max(195px, 20vh);
 }
 
 .catalog-drawer--sheet::part(dialog) {

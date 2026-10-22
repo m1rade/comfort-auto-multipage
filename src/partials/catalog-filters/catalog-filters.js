@@ -6,12 +6,6 @@ import { placeBanners } from '../../js/catalog-banners.js';
 const form = document.getElementById('catalog-filters');
 const exceptions = ['sort', 'search', 'page', 'page-size'];
 
-const getFiltersFromSearch = () => {
-  const search = new URLSearchParams(location.search).get('search');
-
-  if (!search) return;
-}
-
 if (form) {
   const SELECTOR = 'input[name], wa-select[name], wa-slider[name]';
 
@@ -30,7 +24,9 @@ if (form) {
   };
 
   const sliders = new Set(
-    fields().filter(el => el.localName === 'wa-slider').map(el => el.getAttribute('name')),
+    fields()
+      .filter(el => el.localName === 'wa-slider')
+      .map(el => el.getAttribute('name'))
   );
 
   // Текстовое поле слайдера дублирует его значение в отформатированном
@@ -45,7 +41,7 @@ if (form) {
       }
       if (el.localName === 'wa-slider') return [el, el.getAttribute('value') ?? el.getAttribute('min') ?? ''];
       return [el, el.defaultValue];
-    }),
+    })
   );
 
   const read = el => {
@@ -187,6 +183,33 @@ if (form) {
     const label = form.querySelector(`[name="brand"] wa-option[value="${brand}"]`)?.textContent.trim();
     if (label) heading.textContent = `Каталог ${label}`;
   };
+
+  // Тип — единственный фильтр, который выдача применяет на месте: обе
+  // подборки уже лежат в сетке, прятать и показывать нечего ждать от
+  // сервера. Поэтому переключатель правит адрес и перекладывает карточки
+  // без перезагрузки, а остальные фильтры по-прежнему уходят сабмитом.
+  const switchType = event => {
+    const el = event.target;
+    if (el.name !== 'type' || !el.checked) return;
+
+    const params = new URLSearchParams(location.search);
+
+    // Значение по умолчанию в адресе не держим — как и в query().
+    if (el.defaultChecked) params.delete('type');
+    else params.set('type', el.value);
+
+    // Подборка сменилась, прежний номер страницы к ней не относится.
+    params.delete('page');
+
+    const search = params.toString();
+    history.replaceState(null, '', search ? `${location.pathname}?${search}` : location.pathname);
+
+    applyType();
+    placeBanners();
+    markChips();
+  };
+
+  form.addEventListener('change', switchType);
 
   markChips();
   applyType();
