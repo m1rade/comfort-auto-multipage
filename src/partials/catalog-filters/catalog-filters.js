@@ -1,8 +1,16 @@
 // Фильтры живут в URL: сабмит уходит обычным GET на /cars?…, а после
 // перезагрузки скрипт раскладывает параметры обратно по полям.
 
+import { placeBanners } from '../../js/catalog-banners.js';
+
 const form = document.getElementById('catalog-filters');
 const exceptions = ['sort', 'search', 'page', 'page-size'];
+
+const getFiltersFromSearch = () => {
+  const search = new URLSearchParams(location.search).get('search');
+
+  if (!search) return;
+}
 
 if (form) {
   const SELECTOR = 'input[name], wa-select[name], wa-slider[name]';
@@ -182,6 +190,8 @@ if (form) {
 
   markChips();
   applyType();
+  // Строго после applyType: раскладка считается по видимым карточкам.
+  placeBanners();
   applyTitle();
   Promise.all(['wa-select', 'wa-slider'].map(tag => customElements.whenDefined(tag))).then(restore);
 }

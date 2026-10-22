@@ -1154,5 +1154,9 @@
       ],
       "favoriteAdded": true
     }
+  ],
+  "catalogBanners": [
+    "partials/car-valuation/car-valuation.njk",
+    "partials/one-click-order/one-click-order.njk"
   ]
 }

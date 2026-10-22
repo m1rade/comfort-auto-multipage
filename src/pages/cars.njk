@@ -30,20 +30,32 @@
 
 {#- В выдаче лежат обе подборки: сервера нет, поэтому переключатель типа
     скрывает лишние карточки по data-car-type. -#}
-{#- Баннеры встают после первой и после второй карточки. В разметке они
-    есть всегда, в одну колонку их раскладывает сетка, а на ширинах от --sm
-    их прячет CSS — отдельной ветки шаблона для мобилки не нужно. -#}
-{% block catalogGrid %}
+{#- Выдача приходит одним потоком, в котором баннеры перемешаны с карточками, —
+    здесь этот поток собирается вручную: баннер после каждой второй карточки,
+    пока баннеры есть в данных. Это раскладка для невыбранного фильтра; когда
+    фильтр прячет часть карточек, баннеры переставляет catalog-banners.js,
+    иначе они съехали бы в начало выдачи и встали подряд.
+    В одну колонку ленту раскладывает сетка, а на ширинах от --sm баннеры
+    прячет CSS — отдельной ветки шаблона для мобилки не нужно. -#}
+{% set catalogFeed = [] %}
 {% for car in catalogNewCars.concat(catalogUsedCars) %}
-{{ carCard(title=car.title, href=car.href, image=car.img, imageAlt=car.title, imageWidth=car.imgWidth,
-           imageHeight=car.imgHeight, price=car.price, oldPrice=car.oldPrice, monthly=car.monthly,
-           year=car.year, specs=car.specs, imageLayout="bleed", actions=car.actions, badges=car.badges,
-           tags=car.tags, variant=car.variant, favorite=true, favoriteAdded=car.favoriteAdded,
-           attrs='data-car-type="' ~ car.type ~ '" data-car-brand="' ~ car.brand ~ '"') }}
-{%- if loop.index == 2 %}
-<div class="catalog__banner">{% include "partials/car-valuation/car-valuation.njk" %}</div>
-{%- elif loop.index == 4 %}
-<div class="catalog__banner">{% include "partials/one-click-order/one-click-order.njk" %}</div>
+{%- set bannerSlot = (loop.index // 2) - 1 %}
+{%- set _ = catalogFeed.push(car) %}
+{%- if loop.index % 2 == 0 and not loop.last and bannerSlot < catalogBanners.length %}
+{%- set _ = catalogFeed.push({ banner: catalogBanners[bannerSlot] }) %}
+{%- endif %}
+{%- endfor %}
+
+{% block catalogGrid %}
+{% for item in catalogFeed %}
+{%- if item.banner %}
+<div class="catalog__banner" data-catalog-banner>{% include item.banner %}</div>
+{%- else %}
+{{ carCard(title=item.title, href=item.href, image=item.img, imageAlt=item.title, imageWidth=item.imgWidth,
+           imageHeight=item.imgHeight, price=item.price, oldPrice=item.oldPrice, monthly=item.monthly,
+           year=item.year, specs=item.specs, imageLayout="bleed", actions=item.actions, badges=item.badges,
+           tags=item.tags, variant=item.variant, favorite=true, favoriteAdded=item.favoriteAdded,
+           attrs='data-car-type="' ~ item.type ~ '" data-car-brand="' ~ item.brand ~ '"') }}
 {%- endif %}
 {% endfor %}
 {% endblock %}
