@@ -29,7 +29,8 @@
 
   {% include "components/footer/footer.njk" %}
 
-  {{ promoModal(id="car-offer", checkboxName="car-offer" ~ "-agreement") }}
+
+  {{ promoModal(id="mega-sales", formTitle="Заявка сейчас — доступ к мегараспродаже!", formText="Сразу забронируем авто за вами и предложим подарок на выбор: каско или зимняя резина", checkboxName="mega-sales" ~ "-agreement", heading=["Мега", "Распродажа"], image="/src/assets/img/promo-modal-mobile.jpg", imageMobile="/src/assets/img/promo-modal-mobile.jpg", class="promo-modal--sales") }}
 
   <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.umd.js"></script>
   <script type="module" src="/src/js/main.js"></script>

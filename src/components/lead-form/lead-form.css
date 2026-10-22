@@ -37,14 +37,15 @@
 
 .lead-form__title {
   font-family: var(--font-display);
-  font-size: clamp(1.875rem, 1.333rem + 2.222vw, var(--font-size-64));
-  /* 30 → 64, токена на 30 нет */
+  font-size: clamp(1.5rem, 0.863rem + 2.61vw, var(--font-size-64));
+  /* 24 → 64 */
   font-weight: var(--font-weight-regular);
 }
 
 .lead-form__subtitle {
   font-size: clamp(var(--font-size-14), 0.716rem + 0.654vw, var(--font-size-24));
   /* 14 → 24 */
+  text-wrap: balance;
 }
 
 .lead-form__accent {

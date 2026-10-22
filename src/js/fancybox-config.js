@@ -32,3 +32,5 @@ if (Fancybox) {
         });
     });
 }
+
+export { Fancybox };

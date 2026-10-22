@@ -4,10 +4,6 @@
   transform: rotate(180deg);
 }
 
-.autocredit-hero__text {
-  padding-inline: 2em;
-}
-
 .autocredit-hero__subtitle {
   padding-inline: 2em;
 }
@@ -32,13 +28,18 @@
 }
 
 .autocredit-hero__title {
+  /* Ниже макетных 390 кегль едет от вьюпорта (40/390), иначе общая формула
+     упирается в floor и макетная разбивка строк получает лишний перенос. */
+  font-size: min(10.26vw, clamp(var(--font-size-40), 2.118rem + 1.569vw, var(--font-size-64)));
   margin-block-end: var(--spacing-15);
 }
 
 .autocredit-hero__action {
   margin-block-start: auto;
   margin-block-end: var(--spacing-20);
-  padding: var(--spacing-15);
+  padding: var(--spacing-10);
+
+  --button-radius: var(--radius-10);
 }
 
 @media (--md) {
@@ -47,6 +48,10 @@
     max-width: 30.5rem;
     padding-block-start: 0;
     margin-inline: auto;
+  }
+
+  .autocredit-hero__title br {
+    display: none;
   }
 
   .autocredit-hero__text {
@@ -62,6 +67,7 @@
     margin-block-start: clamp(1.25rem, 2.08vw, 2.5rem);
     /* 20 → 40 */
     margin-block-end: 0;
+    padding: var(--spacing-15);
   }
 }
 
@@ -133,8 +139,13 @@
   }
 
   .autocredit-hero__text {
-    padding-inline: 0;
     text-wrap: revert;
+  }
+
+  /* Мера в em от собственного кегля: иначе подзаголовок укладывается
+     в одну строку и расходится с макетом. */
+  .autocredit-hero__subtitle {
+    max-inline-size: 22em;
   }
 
   .credit-step {

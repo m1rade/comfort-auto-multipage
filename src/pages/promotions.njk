@@ -31,7 +31,7 @@
         <p class="promotion-card__text">Комплект зимних шин, ОСАГО, сигнализация с автозапуском, первое ТО регистрация в
           ГИБДД и многое другое</p>
       </div>
-      {{ button(text="Подробнее", href="#", variant="light", bold=false, full=true, icon="chevron", class="promotion-card__btn", attrs='data-promo-modal="#car-offer"') }}
+      {{ button(text="Подробнее", href="#", variant="light", bold=false, full=true, icon="chevron", class="promotion-card__btn", attrs='data-promo-modal="#callback-modal-special"') }}
       <div class="promotion__media media-overlay">
         <img src="/src/assets/img/offer-image-1.png" alt="Подарки всем покупателям" class="image" />
       </div>
@@ -41,7 +41,7 @@
         <h2 class="promotion-card__title">Госпрограмма семейный автомобиль</h2>
         <p class="promotion-card__text">Для семей с детьми скидка 20%</p>
       </div>
-      {{ button(text="Подробнее", href="#", variant="light", bold=false, full=true, icon="chevron", class="promotion-card__btn", attrs='data-promo-modal="#car-offer"') }}
+      {{ button(text="Подробнее", href="#", variant="light", bold=false, full=true, icon="chevron", class="promotion-card__btn", attrs='data-promo-modal="#callback-modal-special"') }}
       <div class="promotion__media media-overlay">
         <img src="/src/assets/img/offer-image-3.png" alt="Госпрограмма семейный автомобиль" class="image" />
       </div>
@@ -61,7 +61,7 @@
         <h2 class="promotion-card__title">Оплата дороги до автосалона</h2>
         <p class="promotion-card__text">Для семей с детьми скидка 20%</p>
       </div>
-      {{ button(text="Подробнее", href="#", variant="light", bold=false, full=true, icon="chevron", class="promotion-card__btn", attrs='data-promo-modal="#car-offer"') }}
+      {{ button(text="Подробнее", href="#", variant="light", bold=false, full=true, icon="chevron", class="promotion-card__btn", attrs='data-promo-modal="#callback-modal-special"') }}
       <div class="promotion__media media-overlay">
         <img src="/src/assets/img/offer-image-4.png" alt="Оплата дороги до автосалона" class="image" />
       </div>
@@ -79,4 +79,6 @@
 </section>
 
 {{ address(class="section-margins--last container") }}
+
+{{ promoModal(id="callback-modal-special", formTitle="Получить предложение", formText="Узнайте о максимально выгодных условиях на автомобили в Комфорт Авто", checkboxName="special-agreement", image="/src/assets/img/banner-2.png", imageMobile="/src/assets/img/banner-2.png", class="promo-modal--special-offer") }}
 {% endblock %}

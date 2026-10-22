@@ -124,7 +124,7 @@
     <ul class="products__list grid-cards">
       {% for car in productCars %}
       <li class="product__item">
-        {{ carCard(title=car.title, href="car-new.html", spacing="compact", image=car.img, imageAlt=car.title, imageWidth=car.imgWidth, imageHeight=car.imgHeight, badge=car.badge, favorite=true, year=car.year, specs=car.specs, price=car.price, oldPrice=car.oldPrice, monthly=car.monthly, actions=car.actions) }}
+        {{ carCard(title=car.title, href="car-promo.html", spacing="compact", image=car.img, imageAlt=car.title, imageWidth=car.imgWidth, imageHeight=car.imgHeight, badge=car.badge, favorite=true, year=car.year, specs=car.specs, price=car.price, oldPrice=car.oldPrice, monthly=car.monthly, actions=car.actions) }}
       </li>
       {% endfor %}
     </ul>
@@ -206,8 +206,7 @@
 
 {{ address(class="section-margins--last container") }}
 
-{{ floatButton(label="Заказать звонок", modal="#callback-modal") }}
+{{ floatButton(label="Заказать звонок", modal="#callback-modal-special") }}
 
-{{ promoModal(id="callback-modal", formTitle="Заявка сейчас — доступ к мегараспродаже!", formText="Сразу забронируем авто за вами и предложим подарок на выбор: каско или зимняя резина", checkboxName="main-agreement", heading=["Мега", "Распродажа"], image="/src/assets/img/promo-modal-mobile.jpg", imageMobile="/src/assets/img/promo-modal-mobile.jpg", class="promo-modal--sales") }}
 {{ promoModal(id="callback-modal-special", formTitle="Получить предложение", formText="Узнайте о максимально выгодных условиях на автомобили в Комфорт Авто", checkboxName="special-agreement", image="/src/assets/img/banner-2.png", imageMobile="/src/assets/img/banner-2.png", class="promo-modal--special-offer") }}
 {% endblock %}
