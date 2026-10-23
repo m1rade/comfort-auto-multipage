@@ -45,7 +45,6 @@
 .lead-form__subtitle {
   font-size: clamp(var(--font-size-14), 0.716rem + 0.654vw, var(--font-size-24));
   /* 14 → 24 */
-  text-wrap: balance;
 }
 
 .lead-form__accent {
