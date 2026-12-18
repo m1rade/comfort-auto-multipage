@@ -8,6 +8,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{% block title %}Комфорт Авто{% endblock %}</title>
 
+  {# Шрифты свои, с того же origin: preconnect не нужен, а preload нужен. crossorigin обязателен, иначе файл скачается дважды #}
+  <link rel="preload" href="/fonts/Gilroy-Light.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/Gilroy-Bold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/BebasNeueCyrillic.woff2" as="font" type="font/woff2" crossorigin />
+
   {# Порядок обязателен: variables -> globals -> components -> страница #}
   <link rel="stylesheet" href="/src/styles/variables.css" />
   <link rel="stylesheet" href="/src/styles/globals.css" />
