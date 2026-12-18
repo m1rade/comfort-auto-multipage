@@ -45,7 +45,7 @@
     {{ input(
         name="phone",
         type="tel",
-        placeholder="+7 999 999-99-99",
+        placeholder="+7 (___) ___-__-__",
         variant=inputVariant,
         autocomplete="tel",
         inputmode="tel",
@@ -64,7 +64,9 @@
 
   {{ checkbox(
       name=checkboxName,
-      label="Я соглашаюсь с обработкой персональных данных и принимаю условия пользовательского соглашения",
+      label='Подтверждаю что ознакомлен(а) с <a href="https://automall-rnd.ru/privacy">политикой конфиденциальности</a> и
+      <a href="https://automall-rnd.ru/terms">положением об обработке персональных данных</a> и даю согласие на обработку моих
+      персональных данных',
       required=true,
       class="lead-form__agreement"
     ) }}

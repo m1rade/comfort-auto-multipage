@@ -11,13 +11,9 @@
 
 .footer__grid {
   display: grid;
-  grid-template-columns: repeat(4, auto);
+  grid-template-columns: repeat(2, auto);
   gap: var(--spacing-20) var(--spacing-16);
   align-items: start;
-}
-
-.footer__stack {
-  display: contents;
 }
 
 .footer__group {
@@ -25,7 +21,7 @@
 }
 
 .footer__group--contacts {
-  grid-column: 1 / 4;
+  grid-column: 1;
 }
 
 .footer__list {
@@ -62,7 +58,7 @@
 }
 
 .footer__copyright {
-  grid-column: 4;
+  grid-column: 2;
   justify-self: end;
   align-self: end;
   font-size: var(--font-size-8);
@@ -108,14 +104,6 @@
     justify-content: space-between;
     column-gap: 0;
     font-size: var(--font-size-14);
-  }
-
-  /* Строками грида стопку не выразить: соседние колонки выше,
-     и вторая строка уезжает под них. */
-  .footer__stack {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-32);
   }
 
   .footer__group--contacts {
