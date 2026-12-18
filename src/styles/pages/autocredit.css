@@ -8,10 +8,6 @@
   padding-inline: 2em;
 }
 
-.autocredit-hero__action {
-  padding: var(--spacing-10);
-}
-
 
 @media (--lg) {
   .autocredit-hero .hero__video {
@@ -38,15 +34,24 @@
   margin-block-start: auto;
   margin-block-end: var(--spacing-20);
   padding: var(--spacing-10);
+  max-width: 300px;
+  align-self: center;
 
   --button-radius: var(--radius-10);
 }
 
 @media (--md) {
+
+  /* Блок лежит поверх всего героя, вместе с зоной под шапкой. Симметричный
+     отступ на высоту шапки не сдвигает центр, а safe center при нехватке
+     высоты выпускает контент вниз, а не под шапку */
   .autocredit-hero__content {
-    justify-content: center;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    justify-content: safe center;
     max-width: 30.5rem;
-    padding-block-start: 0;
+    padding-block: var(--header-h, var(--header-height));
     margin-inline: auto;
   }
 
@@ -68,6 +73,18 @@
     /* 20 → 40 */
     margin-block-end: 0;
     padding: var(--spacing-15);
+    max-width: 492px;
+    align-self: unset;
+  }
+}
+
+@media (--lg) {
+  .autocredit-hero {
+    --hero-min-height: 55.125rem;
+  }
+
+  .autocredit-hero__content {
+    top: 100px;
   }
 }
 
@@ -130,10 +147,9 @@
 
 @media (--lg) {
   .autocredit-hero__content {
-    justify-content: center;
+    justify-content: safe center;
     max-width: 47.5rem;
     /* 760px */
-    padding-block-start: 0;
     text-align: start;
     margin-inline: auto 9%;
   }
@@ -146,6 +162,10 @@
      в одну строку и расходится с макетом. */
   .autocredit-hero__subtitle {
     max-inline-size: 22em;
+  }
+
+  .autocredit-hero__action {
+    border-radius: var(--radius-20);
   }
 
   .credit-step {

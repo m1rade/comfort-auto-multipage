@@ -3,6 +3,9 @@
 }
 
 .trade-in-hero__content {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -34,6 +37,8 @@
   padding: var(--spacing-10);
   margin-block-start: auto;
   margin-block-end: var(--spacing-20);
+  max-width: 300px;
+  align-self: center;
 }
 
 @media (--md) {
@@ -41,12 +46,14 @@
     align-items: center;
   }
 
+  /* Отступ на высоту шапки и safe center — как в autocredit.css */
   .trade-in-hero__content {
+    justify-content: safe center;
+    padding-block: var(--header-h, var(--header-height));
     width: 100%;
     max-width: 41.81rem;
     text-align: start;
-    margin-inline-start: auto;
-    margin-inline: auto 6%;
+    margin-inline: auto;
   }
 
   .trade-in-hero__text {
@@ -66,6 +73,12 @@
   .trade-in-hero__callback-btn {
     margin-top: auto;
     display: none;
+  }
+}
+
+@media (--lg) {
+  .trade-in-hero {
+    --hero-min-height: 58.125rem;
   }
 }
 
@@ -158,7 +171,8 @@
 
 @media (--lg) {
   .trade-in-hero__content {
-    margin-inline: auto 6%;
+    top: 100px;
+    margin-inline: auto 13%;
   }
 
   .trade-in-step {

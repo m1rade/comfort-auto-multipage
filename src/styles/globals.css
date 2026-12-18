@@ -160,18 +160,20 @@ body {
 /* Высота кадра — минимум, а не жёсткий размер: на узких экранах контент
    перерастает макетные 674px, и фиксированная высота его обрезала бы. */
 .hero {
+  --hero-min-height: 42.125rem;
   position: relative;
   overflow: hidden auto;
   display: flex;
   flex-direction: column;
-  min-height: min(42.125rem, 100svh);
+  min-height: min(var(--hero-min-height), 100svh);
   /* 674px */
   color: var(--color-text-light);
 }
 
 @media (--lg) {
   .hero {
-    min-height: min(59.125rem, 100svh);
+    --hero-min-height: 59.125rem;
+    min-height: min(var(--hero-min-height), 100svh);
     /* 946px */
   }
 }
