@@ -31,19 +31,22 @@
 /* --- Шапка -------------------------------------------------------------- */
 
 .car-main__header {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
   gap: var(--spacing-10);
 }
 
 .car-main__name {
+  hyphens: auto;
+  overflow-wrap: break-word;
   font-size: clamp(var(--font-size-24), 0.863rem + 2.614vw, var(--font-size-64));
   /* 24 → 64 */
   font-weight: var(--font-weight-bold);
 }
 
 .car-main__year {
-  margin-inline-start: auto;
+  grid-column: 1 / -1;
   font-size: clamp(var(--font-size-12), 0.431rem + 1.307vw, var(--font-size-32));
   /* 12 → 32 */
   font-weight: var(--font-weight-bold);
@@ -180,7 +183,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--spacing-20);
-    padding: var(--spacing-10);
+    padding: var(--spacing-20);
     border-radius: var(--radius-30);
     background-color: var(--color-surface-muted);
   }
@@ -188,14 +191,5 @@
   .car-main__tags .chip {
     --chip-padding-block: 0.5em;
     --chip-padding-inline: 0.5em;
-  }
-
-  .car-main__header {
-    justify-content: space-between;
-    flex-wrap: wrap;
-  }
-
-  .car-main__year {
-    margin-inline-start: 0;
   }
 }

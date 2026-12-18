@@ -20,8 +20,8 @@
   <div class="car-main__info">
     <header class="car-main__header">
       {% if name %}<h2 class="car-main__name">{{ name }}</h2>{% endif %}
-      {% if year %}<p class="car-main__year">{{ year }}</p>{% endif %}
       {{ favorite(added=favoriteAdded, title=name, class="car-main__favorite") }}
+      {% if year %}<p class="car-main__year">{{ year }}</p>{% endif %}
     </header>
 
     {% if specs | length %}<p class="car-main__specs">{{ specs | join(', ') }}</p>{% endif %}
