@@ -10,7 +10,6 @@ import '../partials/accordion/accordion.js';
 import './credit-calculator.js';
 import './car-price.js';
 import './fancybox-config.js';
-import './pop-up-timer.js';
 import './catalog.js';
 import './linked-selects.js';
 import '../components/favorite/favorite.js';
