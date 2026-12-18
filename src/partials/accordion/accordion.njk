@@ -41,10 +41,12 @@
           <span class="accordion__price-value">от <span class="accordion__price-sum">{{ item.price }}</span> ₽</span>
         </p>
 
-        {{ button(text=item.credit, variant="primary", full=true, class="accordion__credit", attrs='data-promo-modal="#' ~ modalId ~ '-auto-credit" data-promo-source="' ~ (spec.specTitle ~ ", " if spec.specTitle) ~ item.title ~ '"') }}
-        {{ button(text=ctaText, variant="light", full=true, class="accordion__cta",
-            attrs='data-promo-modal="#' ~ modalId ~ '" data-promo-source="'
-              ~ (spec.specTitle ~ ", " if spec.specTitle) ~ item.title ~ '"') }}
+        <div class="accordion__actions">
+          {{ button(text=item.credit, variant="primary", full=true, class="accordion__credit", attrs='data-promo-modal="#' ~ modalId ~ '-auto-credit" data-promo-source="' ~ (spec.specTitle ~ ", " if spec.specTitle) ~ item.title ~ '"') }}
+          {{ button(text=ctaText, variant="light", full=true, class="accordion__cta",
+              attrs='data-promo-modal="#' ~ modalId ~ '" data-promo-source="'
+                ~ (spec.specTitle ~ ", " if spec.specTitle) ~ item.title ~ '"') }}
+        </div>
       </div>
 
       <div class="accordion__panel{% if item.open %} is-open{% endif %}" id="{{ panelId }}" role="region"

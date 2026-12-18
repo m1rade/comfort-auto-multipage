@@ -114,6 +114,16 @@
   margin-block-end: var(--spacing-5);
 }
 
+.accordion__actions {
+  grid-area: actions;
+  display: contents;
+  gap: clamp(1.25rem, 1.41vw, 1.6875rem);
+
+  & .button {
+    text-wrap: nowrap;
+  }
+}
+
 .accordion__credit {
   --button-padding-block: var(--spacing-10);
 
@@ -194,6 +204,7 @@
   .accordion__spec-title {
     margin-block-end: var(--spacing-10);
   }
+
   /* Карточка распадается на две: плотная строка фильтра и стеклянная панель
      под ней, поэтому подложка уезжает с .accordion__item на .accordion__head. */
   .accordion__item {
@@ -213,8 +224,8 @@
   .accordion__head {
     grid-area: head;
     display: grid;
-    grid-template-areas: "toggle old price credit cta";
-    grid-template-columns: repeat(4, auto) clamp(9rem, 24.9vw, 29.875rem);
+    grid-template-areas: "toggle old price actions";
+    grid-template-columns: repeat(4, auto);
     /* последняя колонка — кнопка предложения, 477 по макету */
     justify-content: space-between;
     align-items: center;
@@ -256,7 +267,6 @@
   }
 
   .accordion__price--old {
-    width: clamp(5.5rem, 8.9vw, 10.6875rem);
     /* 171 по макету */
     text-align: start;
   }
@@ -267,6 +277,10 @@
 
   .accordion__credit {
     margin-block-end: 0;
+  }
+
+  .accordion__actions {
+    display: flex;
   }
 
   /* Кнопки тянутся по высоте строки — иначе блоки встают вразнобой. */
@@ -280,5 +294,11 @@
     backdrop-filter: var(--accordion-filter);
     -webkit-backdrop-filter: var(--accordion-filter);
     box-shadow: var(--accordion-shadow);
+  }
+}
+
+@media (--2xl) {
+  .accordion__price--old {
+    width: clamp(5.5rem, 8.9vw, 10.6875rem);
   }
 }
