@@ -207,6 +207,8 @@
   --wa-font-size-m: clamp(var(--font-size-12), 0.559rem + 0.784vw, var(--font-size-24));
   --wa-form-control-border-radius: var(--radius-8);
   --wa-form-control-padding-inline: var(--spacing-10);
+  /* Своя переменная, её подставляет webawesome.loader.js */
+  --dropdown-menu-max-height: 300px;
 
   /* Неизвестный браузеру тег — инлайн, а на инлайне ни content-visibility,
      ни min-height не работают. Блок нужен, пока компонент не определён. */
@@ -553,9 +555,10 @@
 @media (--2xl) {
   .offer-decor__decor-5 {
     position: absolute;
-    top: 20.23%;
+    top: 50%;
     left: -4.23%;
     width: 120.42%;
+    transform: translateY(-50%);
   }
 }
 
@@ -594,6 +597,7 @@
 @media (--lg) {
 
   .guarantee__card {
+    justify-content: space-around;
     max-width: 587px;
     gap: var(--spacing-20);
   }
