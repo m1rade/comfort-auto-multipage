@@ -32,7 +32,8 @@
 
   <div class="offer-card__body car-valuation__card__top">
     <h3 class="offer-card__title car-valuation__title">Оцените своё авто за 2 клика</h3>
-    <p class="offer-card__text car-valuation__text">Введите номер телефона и узнайте актуальную стоимость вашего автомобиля на рынке</p>
+    <p class="offer-card__text car-valuation__text">Введите номер телефона и узнайте актуальную стоимость вашего
+      автомобиля на рынке</p>
   </div>
 
   <div class="car-valuation__card__media">
@@ -41,11 +42,20 @@
   </div>
 
   <form class="car-valuation__form" action="#">
-    {{ input(name="phone", type="tel", placeholder="+7 999 999-99-99", variant="bordered", autocomplete="tel",
+    {{ input(name="name", type="text", placeholder="Имя", variant="bordered", autocomplete="off",
+       inputmode="text", required=true, hideLabel=false, class="car-valuation__input", bold=true) }}
+
+    {{ input(name="license", type="text", placeholder="Госномер", variant="bordered", autocomplete="off",
+       inputmode="text", required=true, hideLabel=false, class="car-valuation__input", bold=true) }}
+
+    {{ input(name="telephone", type="tel", placeholder="+7 (___) ___-__-__", variant="bordered", autocomplete="tel",
        inputmode="tel", required=true, hideLabel=false, class="car-valuation__input", bold=true) }}
+
     {{ button(text="Рассчитать стоимость", type="submit", variant="primary", full=true, class="car-valuation__submit") }}
     {{ checkbox(name="car-valuation-agreement",
-       label="Я соглашаюсь с обработкой персональных данных и принимаю условия пользовательского соглашения",
+       label='Подтверждаю что ознакомлен(а) с <a href="https://automall-rnd.ru/privacy" class="link">политикой конфиденциальности</a> и
+      <a href="https://automall-rnd.ru/terms" class="link">положением об обработке персональных данных</a> и даю согласие на обработку моих
+      персональных данных',
        required=true, class="car-valuation__agreement") }}
   </form>
 </div>

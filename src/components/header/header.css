@@ -78,6 +78,13 @@
   text-decoration: underline;
 }
 
+.header__info address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  max-width: 290px;
+}
+
 /* Логотип и иконки идут одной группой: на мобилке она занимает всю строку,
    на десктопе прижата к правому краю. */
 .header__right {

@@ -48,6 +48,7 @@
   .credit-offer__card {
     max-width: 586px;
     align-items: flex-start;
+    justify-content: center;
     gap: var(--spacing-20);
   }
 
@@ -55,13 +56,15 @@
     width: 42.15%;
     left: auto;
     right: 10.07%;
-    top: 5.47%;
+    top: 80%;
+    transform: translateY(-80%);
   }
 
   .offer-decor__decor-2 {
     width: 14.89%;
     right: 2.69%;
-    top: 2.19%;
+    top: 7%;
     translate: none;
+    transform: translateY(-7%);
   }
 }
