@@ -1,6 +1,6 @@
 // Листание целиком на CSS: трек — обычный скролл-контейнер с привязкой.
-// Скрипт добавляет только то, чего в нём нет — буллеты, стрелки, переход по
-// окончании видео и паузу роликов, которых сейчас не видно.
+// Скрипт добавляет только то, чего в нём нет — буллеты, стрелки, перетаскивание
+// мышью, переход по окончании видео и паузу роликов, которых сейчас не видно.
 //
 // Позиция всегда задаётся через scrollTo без behavior: так прокрутка берёт
 // scroll-behavior из CSS, и отдельной ветки под prefers-reduced-motion
@@ -15,8 +15,17 @@ const init = root => {
   const videos = slides.map(slide => slide.querySelector('video'));
   let active = 0;
 
+  // Точка привязки отстоит от края трека на scroll-padding: без поправки лента
+  // доезжает мимо неё, и вернувшаяся привязка дёргает слайд на эту величину.
+  // Отступ меняется только на брейкпоинтах, поэтому читаем его при ресайзе, а не на каждый замер.
+  let snapPadding = 0;
+  const readSnapPadding = () => {
+    snapPadding = parseFloat(getComputedStyle(track).scrollPaddingInlineStart) || 0;
+  };
+  readSnapPadding();
+
   const offsetOf = slide =>
-    track.scrollLeft + slide.getBoundingClientRect().left - track.getBoundingClientRect().left;
+    track.scrollLeft + slide.getBoundingClientRect().left - track.getBoundingClientRect().left - snapPadding;
 
   // Зацикливание нужно только автопереходу по окончании ролика: по стрелке
   // список должен упираться в край, а не перескакивать на другой конец.
@@ -119,6 +128,78 @@ const init = root => {
   prev?.addEventListener('click', () => goTo(active - 1));
   next?.addEventListener('click', () => goTo(active + 1));
 
+  // --- Перетаскивание -----------------------------------------------------
+  // Палец листает нативно, мышь и перо тащат ленту скриптом. Указатель
+  // захватываем только после порога, иначе клики по ссылкам в слайдах не доходят.
+  // Сдвиг, после которого лента листается на соседний слайд, даже если не дотянули до середины
+  const FLICK = 30;
+  let drag = null;
+  let dragged = false;
+  let settleTimer;
+
+  track.addEventListener('pointerdown', event => {
+    dragged = false;
+    // Пока лента доезжает, новый захват оборвал бы анимацию и следующий слайд встал бы рывком
+    if (root.classList.contains('is-settling')) return;
+    if (event.pointerType !== 'touch' && event.button === 0) {
+      drag = { x: event.clientX, left: track.scrollLeft, start: active, moved: false };
+    }
+  });
+
+  track.addEventListener('pointermove', event => {
+    if (!drag) return;
+    const dx = event.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) < 5) return;
+    if (!drag.moved) {
+      drag.moved = true;
+      track.setPointerCapture(event.pointerId);
+      root.classList.add('is-dragging');
+    }
+    track.scrollLeft = drag.left - dx;
+  });
+
+  // Привязку возвращаем только после доводки: включённая сразу, она мгновенно
+  // прилипает к ближайшему слайду и плавной прокрутке уже некуда ехать
+  const settled = () => {
+    clearTimeout(settleTimer);
+    root.classList.remove('is-settling');
+  };
+
+  const release = () => {
+    const { moved, left, start } = drag ?? {};
+    dragged = Boolean(moved);
+    drag = null;
+    if (!dragged) return;
+
+    sync();
+    const delta = track.scrollLeft - left;
+    const target = active === start && Math.abs(delta) > FLICK ? start + Math.sign(delta) : active;
+
+    root.classList.replace('is-dragging', 'is-settling');
+    goTo(target);
+
+    // Без scrollend, или если ехать некуда и его не будет, выручает таймер
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(settled, 1000);
+    requestAnimationFrame(() => track.addEventListener('scrollend', settled, { once: true }));
+  };
+  ['pointerup', 'pointercancel'].forEach(type => track.addEventListener(type, release));
+
+  // Отпускание после перетаскивания не должно сработать кликом по слайду
+  track.addEventListener(
+    'click',
+    event => {
+      if (!dragged) return;
+      dragged = false;
+      event.preventDefault();
+      event.stopPropagation();
+    },
+    { capture: true },
+  );
+
+  // Иначе картинки и ссылки уходят в нативный drag и перетаскивание обрывается
+  track.addEventListener('dragstart', event => event.preventDefault());
+
   videos.forEach((video, index) => {
     video?.addEventListener('ended', () => {
       if (index === active) goTo(active + 1, true);
@@ -134,8 +215,11 @@ const init = root => {
     ).observe(root);
   }
 
-  // Число слайдов в кадре меняется с шириной — вместе с ним едет и упор.
-  if (prev || next) new ResizeObserver(syncArrows).observe(track);
+  // Число слайдов в кадре и отступ привязки меняются с шириной — вместе с ними едет и упор.
+  new ResizeObserver(() => {
+    readSnapPadding();
+    syncArrows();
+  }).observe(track);
 
   bullets[0]?.setAttribute('aria-current', 'true');
   syncArrows();

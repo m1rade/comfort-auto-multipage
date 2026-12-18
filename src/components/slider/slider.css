@@ -50,6 +50,19 @@
   scroll-snap-stop: var(--slider-snap-stop);
 }
 
+/* Пока ленту тащат, привязка и плавность мешают: каждый сдвиг прилипал бы к слайду */
+.slider.is-dragging .slider__track {
+  cursor: grabbing;
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+/* После отпускания скрипт сам плавно доводит ленту до слайда, привязка вернётся по её окончании */
+.slider.is-settling .slider__track {
+  scroll-snap-type: none;
+}
+
 /* --- Буллеты ------------------------------------------------------------ */
 
 .slider__bullets {
