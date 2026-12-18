@@ -8,11 +8,11 @@
 
 {%- if links | length %}
 <nav class="{{ cls }}" {% if id %} id="{{ id }}" {% endif %} aria-label="{{ label }}" {{ attrs | safe }}>
-  <ul class="switcher__list">
+  <ul class="switcher__list" role="list">
     {%- for option in options %}
     {%- set current = (option.value | default(option)) == value %}
-    <li>
-      <a class="switcher__option" href="{{ option.href }}" {%- if current %} aria-current="page"
+    <li class="switcher__option">
+      <a class="switcher__link" href="{{ option.href }}" {%- if current %} aria-current="page"
         {% endif %}>{{ option.label | default(option) }}</a>
     </li>
     {%- endfor %}

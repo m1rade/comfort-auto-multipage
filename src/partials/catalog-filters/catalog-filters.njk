@@ -8,13 +8,14 @@
 {#- Фильтры листинга. Мобилка — ящик «Все фильтры» десктоп —
     колонка из двух карточек и панели действий.
     Разметка одна: карточки до --xl прозрачны -#}
-{% macro catalogFilters(brands=[], bodyTypes=[], options={}, found=none) %}
+{#- type — подборка текущей страницы (new, used, specials), её ссылка подсвечивается в переключателе -#}
+{% macro catalogFilters(brands=[], bodyTypes=[], options={}, found=none, type=none) %}
 <div class="catalog-filters">
   <div class="catalog-filters__card">
-    {{ switcher(name="type", label="Тип автомобиля", value="all", class="catalog-filters__type", options=[
-      { value: "all", label: "Все" },
-      { value: "new", label: "Новые" },
-      { value: "used", label: "С пробегом" }
+    {{ switcher(name="type", label="Тип автомобиля", value="new", class="catalog-filters__type", options=[
+      { value: "new", label: "Новые", href: "https://automall-rnd.ru/new" },
+      { value: "used", label: "С пробегом", href: "https://automall-rnd.ru/used" },
+      { value: "specials", label: "Спецпредложения", href: "https://automall-rnd.ru/specials" }
     ]) }}
 
     <fieldset class="catalog-filters__group">

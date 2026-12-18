@@ -4,7 +4,6 @@
 
 .switcher__list {
   display: flex;
-  align-items: center;
   padding: var(--spacing-5);
   border-radius: var(--radius-20);
   background-color: var(--color-surface-muted);
@@ -38,8 +37,28 @@
     color 0.2s;
 }
 
+/* Оформление и отступы держит <li>, а клик по ним должен уходить в ссылку:
+   её ::after растянут на весь пункт */
+.switcher__option:has(.switcher__link) {
+  position: relative;
+}
+
+.switcher__link {
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  /* Обводку фокуса рисует пункт, иначе вторая ляжет вокруг текста */
+  &:focus-visible {
+    outline: none;
+  }
+}
+
 .switcher__option:has(.switcher__control:checked),
-.switcher__option[aria-current] {
+.switcher__option:has([aria-current]) {
   background-color: var(--color-black);
   color: var(--color-text-light);
 }
@@ -47,7 +66,7 @@
 /* --- Состояния --------------------------------------------------------- */
 
 .switcher__option:has(.switcher__control:focus-visible),
-.switcher__option:focus-visible {
+.switcher__option:has(.switcher__link:focus-visible) {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
@@ -64,12 +83,12 @@
 }
 
 .switcher__option:hover:not( :has(.switcher__control:is(:checked, :disabled)),
-  [aria-current],
+  :has([aria-current]),
   [aria-disabled='true']) {
   background-color: color-mix(in srgb, var(--color-black) 6%, transparent);
 }
 
-.switcher__option:hover:is(:has(.switcher__control:checked), [aria-current]) {
+.switcher__option:hover:is(:has(.switcher__control:checked), :has([aria-current])) {
   background-color: color-mix(in srgb, var(--color-black) 85%, var(--color-white));
 }
 
@@ -86,7 +105,7 @@
   }
 
   .switcher__option:has(.switcher__control:checked),
-  .switcher__option[aria-current] {
+  .switcher__option:has([aria-current]) {
     border-radius: var(--radius-30);
     color: var(--color-text-light);
   }
